@@ -253,9 +253,9 @@
 
     // Initialisation de la carte centrée sur Engis par défaut
     const map = L.map('map').setView([currentLat, currentLon], 15);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '© Esri — OpenStreetMap',
-        maxZoom: 19
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap France',
+        maxZoom: 20
     }).addTo(map);
 
     // Marqueur déplaçable
