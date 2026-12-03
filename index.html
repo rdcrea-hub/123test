@@ -253,9 +253,10 @@
 
     // Initialisation de la carte centrée sur Engis par défaut
     const map = L.map('map').setView([currentLat, currentLon], 15);
-    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap France',
-        maxZoom: 20
+    L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap',
+        maxZoom: 19,
+        updateWhenZooming: false
     }).addTo(map);
 
     // Marqueur déplaçable
@@ -355,9 +356,10 @@
         const recipient = getCommuneEmail(commune);
         const osmLink = `https://www.openstreetmap.org/?mlat=${currentLat}&mlon=${currentLon}#map=18/${currentLat}/${currentLon}`;
         const fullSubject = `${subject} - ${commune}`;
-        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nPrécisions éventuelles : \n\nCordialement,`;
+        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nPrécisions éventuelles : \n\nCordialement,\n\n--\nMessage généré via Signale-le.be, plateforme citoyenne gratuite et sans publicité.`;
 
         return `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
+   
     }
 
     function updateLinks() {
