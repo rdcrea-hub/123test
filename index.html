@@ -159,6 +159,9 @@
             border-radius: 8px;
             font-weight: bold;
             font-size: 1.1rem;
+            border: none;
+            width: 100%;
+            cursor: pointer;
         }
 
         /* Boutons dans les popups Leaflet */
@@ -232,7 +235,7 @@
             </div>
             <div class="secours-actions">
                 <a href="tel:112" class="btn-call-112">📞 Appeler le 112 (Urgences)</a>
-                <a id="btn-sms-proche" href="#" class="btn-sms">💬 Envoyer ma position par SMS</a>
+                <button id="btn-sms-proche" onclick="envoyerPosition()" class="btn-sms">💬 Envoyer ma position à un proche</button>
             </div>
         </div>
     </div>
@@ -243,6 +246,7 @@
     let map = null;
     let userMarker = null;
     let resultsLayer = null;
+    let dernierTexteSecours = "";
 
     function initMap(lat, lon) {
         if (!map) {
@@ -350,7 +354,6 @@
             `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`
         ];
 
-        // On lance les 3 serveurs EN MÊME TEMPS : le plus rapide gagne !
         Promise.any(
             serveurs.map(url =>
                 fetch(url).then(res => {
@@ -402,8 +405,7 @@
             document.getElementById('status-bar').innerText = "Position prête pour les secours";
             document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
 
-            const smsText = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
-            document.getElementById('btn-sms-proche').href = `sms:?body=${encodeURIComponent(smsText)}`;
+            dernierTexteSecours = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
 
             // Recherche de l'adresse exacte (rue + commune)
             fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}`)
@@ -420,6 +422,21 @@
                     document.getElementById('secours-adresse').innerText = "Adresse non trouvée (utilisez le GPS)";
                 });
         });
+    }
+
+    function envoyerPosition() {
+        if (!dernierTexteSecours) {
+            alert("Patientez 2 secondes, le GPS cherche encore votre position...");
+            return;
+        }
+        if (navigator.share) {
+            navigator.share({
+                title: "Besoin d'aide - Ma position",
+                text: dernierTexteSecours
+            }).catch(() => {});
+        } else {
+            window.location.href = `sms:?body=${encodeURIComponent(dernierTexteSecours)}`;
+        }
     }
 </script>
 
