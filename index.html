@@ -20,18 +20,18 @@
         header {
             background-color: #2c3e50;
             color: white;
-            padding: 14px 15px;
-            text-align: center;
+            padding: 12px 15px;
             font-weight: bold;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-            position: relative;
+            gap: 10px;
+        }
+        #header-title {
+            flex: 1;
+            text-align: center;
         }
         .btn-back {
-            position: absolute;
-            left: 12px;
             background: rgba(255,255,255,0.2);
             color: white;
             border: none;
@@ -41,6 +41,7 @@
             font-weight: bold;
             cursor: pointer;
             display: none;
+            flex-shrink: 0;
         }
         .container {
             padding: 15px;
@@ -342,42 +343,48 @@
             `;
         }
 
-        const query = `[out:json][timeout:12];(${queryBody});out center;`;
+        const query = `[out:json][timeout:15];(${queryBody});out center;`;
+        const url1 = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
+        const url2 = `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`;
 
-        fetch("https://overpass-api.de/api/interpreter", {
-            method: "POST",
-            body: query
-        })
-        .then(res => res.json())
-        .then(data => {
-            const elements = data.elements || [];
-            if (elements.length === 0) {
-                status.innerText = "Aucun point trouvé dans ce secteur.";
-                return;
-            }
-            status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
+        fetch(url1)
+            .then(res => {
+                if (!res.ok) throw new Error("Serveur 1 saturé");
+                return res.json();
+            })
+            .catch(() => fetch(url2).then(res => {
+                if (!res.ok) throw new Error("Serveur 2 saturé");
+                return res.json();
+            }))
+            .then(data => {
+                const elements = data.elements || [];
+                if (elements.length === 0) {
+                    status.innerText = "Aucun point trouvé dans ce secteur.";
+                    return;
+                }
+                status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
 
-            elements.forEach(el => {
-                const pLat = el.lat || (el.center && el.center.lat);
-                const pLon = el.lon || (el.center && el.center.lon);
-                if (!pLat || !pLon) return;
+                elements.forEach(el => {
+                    const pLat = el.lat || (el.center && el.center.lat);
+                    const pLon = el.lon || (el.center && el.center.lon);
+                    if (!pLat || !pLon) return;
 
-                const tags = el.tags || {};
-                const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
-                const phone = tags.phone || tags['contact:phone'] || "";
+                    const tags = el.tags || {};
+                    const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
+                    const phone = tags.phone || tags['contact:phone'] || "";
 
-                let popupHtml = `<b>${name}</b>`;
-                if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
-                popupHtml += `<br>`;
-                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
-                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
+                    let popupHtml = `<b>${name}</b>`;
+                    if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
+                    popupHtml += `<br>`;
+                    if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
+                    popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
 
-                L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
+                    L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
+                });
+            })
+            .catch(() => {
+                status.innerText = "Serveurs OSM saturés, réessayez dans quelques secondes.";
             });
-        })
-        .catch(() => {
-            status.innerText = "Erreur de connexion aux données OpenStreetMap.";
-        });
     }
 
     // --- ÉCRAN SECOURS ---
