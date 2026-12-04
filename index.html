@@ -151,70 +151,16 @@
         </div>
 
         <label for="commune-select">Entité communale :</label>
-        <input type="text" 
-               id="commune-select" 
-               class="commune-input"
-               list="liste-communes" 
-               value="Engis"
-               placeholder="Tapez les premières lettres..." 
-               onfocus="this.value=''"
-               oninput="updateLinks()"
-               onchange="updateLinks()">
-        
-        <datalist id="liste-communes">
-<option value="Aiseau-Presles">
-<option value="Amel">
-<option value="Andenne">
-<option value="Anderlues">
-<option value="Anhée">
-<option value="Ans">
-<option value="Anthisnes">
-<option value="Antoing">
-<option value="Arlon">
-<option value="Assesse">
-<option value="Ath">
-<option value="Attert">
-<option value="Aubange">
-<option value="Aubel">
-<option value="Awans">
-<option value="Aywaille">
-<option value="Baelen">
-<option value="Bassenge">
-<option value="Bastogne">
-<option value="Beaumont">
-<option value="Beauraing">
-<option value="Beauvechain">
-<option value="Beloeil">
-<option value="Berloz">
-<option value="Engis">
-<option value="Flémalle">
-<option value="Saint-Georges-sur-Meuse">
-<option value="Amay">
-<option value="Huy">
-<option value="Wanze">
-<option value="Waremme">
-<option value="Nandrin">
-<option value="Villers-le-Bouillet">
-<option value="Seraing">
-<option value="Verlaine">
-<option value="Braives">
-<option value="Clavier">
-<option value="Donceel">
-<option value="Esneux">
-<option value="Faimes">
-<option value="Fexhe-le-Haut-Clocher">
-<option value="Grâce-Hollogne">
-<option value="Hannut">
-<option value="Héron">
-<option value="Liège">
-<option value="Marchin">
-<option value="Modave">
-<option value="Neupré">
-<option value="Ouffet">
-<option value="Remicourt">
-<option value="Saint-Nicolas">
-<option value="Tinlot">
-        </datalist>
+        <div style="position: relative;">
+            <input type="text" 
+                   id="commune-select" 
+                   class="commune-input"
+                   value="Engis"
+                   placeholder="Tapez les premières lettres..." 
+                   autocomplete="off"
+                   oninput="filtrerCommunes()">
+            <ul id="suggestions" style="display:none; position:absolute; left:0; right:0; top:100%; z-index:1000; background:#fff; border:1px solid #ccc; border-top:none; border-radius:0 0 6px 6px; max-height:180px; overflow-y:auto; list-style:none; margin:0; padding:0; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></ul>
+        </div>
     </div>
 
     <div class="notice">
@@ -263,112 +209,112 @@
 <script>
     // 1. Dictionnaire par code postal (regroupe automatiquement tous les villages d'une entité)
     const CODES_POSTAUX = {
-"6250": { commune: "Aiseau-Presles", email: "info@aiseau-presles.be" },
-"4770": { commune: "Amel", email: "info@amel.be" },
-"5300": { commune: "Andenne", email: "info@ac.andenne.be" },
-"6150": { commune: "Anderlues", email: "info@anderlues.be" },
-"5537": { commune: "Anhée", email: "communication@anhee.be" },
-"4430": { commune: "Ans", email: "secretariat@ans-commune.be" },
-"4160": { commune: "Anthisnes", email: "info@anthisnes.be" },
-"7640": { commune: "Antoing", email: "antoing@antoing.net" },
-"6700": { commune: "Arlon", email: "administration@arlon.be" },
-"5330": { commune: "Assesse", email: "contact@assesse.be" },
-"7800": { commune: "Ath", email: "info@ath.be" },
-"6717": { commune: "Attert", email: "administration@attert.be" },
-"6791": { commune: "Aubange", email: "accueil@aubange.be" },
-"4880": { commune: "Aubel", email: "info@aubel.be" },
-"4340": { commune: "Awans", email: "info@awans.be" },
-"4920": { commune: "Aywaille", email: "info@aywaille.be" },
-"4837": { commune: "Baelen", email: "info@baelen.be" },
-"4690": { commune: "Bassenge", email: "administration.communale@bassenge.be" },
-"6600": { commune: "Bastogne", email: "bastogne@bastogne.be" },
-"6500": { commune: "Beaumont", email: "info@beaumont.be" },
-"5570": { commune: "Beauraing", email: "directeur.general@beauraing.be" },
-"1320": { commune: "Beauvechain", email: "info@beauvechain.be" },
-"7972": { commune: "Beloeil", email: "secretariat@beloeil.be" },
-"4257": { commune: "Berloz", email: "commune@berloz.be" },
-"4480": { commune: "Engis", email: "mobilite@engis.be" },
-"4400": { commune: "Flémalle", email: "secretariat.communal@flemalle.be" },
-"4470": { commune: "Saint-Georges-sur-Meuse", email: "cadredevie@saint-georges-sur-meuse.be" },
-"4500": { commune: "Huy", email: "secretariat.communal@huy.be" },
-"4520": { commune: "Wanze", email: "service.secretariat@wanze.be" },
-"4550": { commune: "Nandrin", email: "administration@nandrin.be" },
-"4530": { commune: "Villers-le-Bouillet", email: "info@villers-le-bouillet.be" },
-"4100": { commune: "Seraing", email: "ville.seraing@seraing.be" },
-"4300": { commune: "Waremme", email: "info@waremme.be" },
-"4540": { commune: "Amay", email: "administration.communale@amay.be" },
-"4260": { commune: "Braives", email: "info@braives.be" },
-"4560": { commune: "Clavier", email: "commune@clavier.be" },
-"4357": { commune: "Donceel", email: "info@donceel.be" },
-"4130": { commune: "Esneux", email: "administration@esneux.be" },
-"4317": { commune: "Faimes", email: "info@faimes.be" },
-"4347": { commune: "Fexhe-le-Haut-Clocher", email: "info@fexhe-le-haut-clocher.be" },
-"4460": { commune: "Grâce-Hollogne", email: "info@grace-hollogne.be" },
-"4280": { commune: "Hannut", email: "info@hannut.be" },
-"4217": { commune: "Héron", email: "administration@heron.be" },
-"4000": { commune: "Liège", email: "info@liege.be" },
-"4570": { commune: "Marchin", email: "commune@marchin.be" },
-"4577": { commune: "Modave", email: "info@modave.be" },
-"4120": { commune: "Neupré", email: "info@neupre.be" },
-"4590": { commune: "Ouffet", email: "commune@ouffet.be" },
-"4350": { commune: "Remicourt", email: "info@remicourt.be" },
-"4420": { commune: "Saint-Nicolas", email: "info@saint-nicolas.be" },
-"4557": { commune: "Tinlot", email: "info@tinlot.be" },
+        "6250": { commune: "Aiseau-Presles", email: "info@aiseau-presles.be" },
+        "4770": { commune: "Amel", email: "info@amel.be" },
+        "5300": { commune: "Andenne", email: "info@ac.andenne.be" },
+        "6150": { commune: "Anderlues", email: "info@anderlues.be" },
+        "5537": { commune: "Anhée", email: "communication@anhee.be" },
+        "4430": { commune: "Ans", email: "secretariat@ans-commune.be" },
+        "4160": { commune: "Anthisnes", email: "info@anthisnes.be" },
+        "7640": { commune: "Antoing", email: "antoing@antoing.net" },
+        "6700": { commune: "Arlon", email: "administration@arlon.be" },
+        "5330": { commune: "Assesse", email: "contact@assesse.be" },
+        "7800": { commune: "Ath", email: "info@ath.be" },
+        "6717": { commune: "Attert", email: "administration@attert.be" },
+        "6791": { commune: "Aubange", email: "accueil@aubange.be" },
+        "4880": { commune: "Aubel", email: "info@aubel.be" },
+        "4340": { commune: "Awans", email: "info@awans.be" },
+        "4920": { commune: "Aywaille", email: "info@aywaille.be" },
+        "4837": { commune: "Baelen", email: "info@baelen.be" },
+        "4690": { commune: "Bassenge", email: "administration.communale@bassenge.be" },
+        "6600": { commune: "Bastogne", email: "bastogne@bastogne.be" },
+        "6500": { commune: "Beaumont", email: "info@beaumont.be" },
+        "5570": { commune: "Beauraing", email: "directeur.general@beauraing.be" },
+        "1320": { commune: "Beauvechain", email: "info@beauvechain.be" },
+        "7972": { commune: "Beloeil", email: "secretariat@beloeil.be" },
+        "4257": { commune: "Berloz", email: "commune@berloz.be" },
+        "4480": { commune: "Engis", email: "mobilite@engis.be" },
+        "4400": { commune: "Flémalle", email: "secretariat.communal@flemalle.be" },
+        "4470": { commune: "Saint-Georges-sur-Meuse", email: "cadredevie@saint-georges-sur-meuse.be" },
+        "4500": { commune: "Huy", email: "secretariat.communal@huy.be" },
+        "4520": { commune: "Wanze", email: "service.secretariat@wanze.be" },
+        "4550": { commune: "Nandrin", email: "administration@nandrin.be" },
+        "4530": { commune: "Villers-le-Bouillet", email: "info@villers-le-bouillet.be" },
+        "4100": { commune: "Seraing", email: "ville.seraing@seraing.be" },
+        "4300": { commune: "Waremme", email: "info@waremme.be" },
+        "4540": { commune: "Amay", email: "administration.communale@amay.be" },
+        "4260": { commune: "Braives", email: "info@braives.be" },
+        "4560": { commune: "Clavier", email: "commune@clavier.be" },
+        "4357": { commune: "Donceel", email: "info@donceel.be" },
+        "4130": { commune: "Esneux", email: "administration@esneux.be" },
+        "4317": { commune: "Faimes", email: "info@faimes.be" },
+        "4347": { commune: "Fexhe-le-Haut-Clocher", email: "info@fexhe-le-haut-clocher.be" },
+        "4460": { commune: "Grâce-Hollogne", email: "info@grace-hollogne.be" },
+        "4280": { commune: "Hannut", email: "info@hannut.be" },
+        "4217": { commune: "Héron", email: "administration@heron.be" },
+        "4000": { commune: "Liège", email: "info@liege.be" },
+        "4570": { commune: "Marchin", email: "commune@marchin.be" },
+        "4577": { commune: "Modave", email: "info@modave.be" },
+        "4120": { commune: "Neupré", email: "info@neupre.be" },
+        "4590": { commune: "Ouffet", email: "commune@ouffet.be" },
+        "4350": { commune: "Remicourt", email: "info@remicourt.be" },
+        "4420": { commune: "Saint-Nicolas", email: "info@saint-nicolas.be" },
+        "4557": { commune: "Tinlot", email: "info@tinlot.be" }
     };
 
     // 2. Dictionnaire par nom de commune (utilisé si l'utilisateur tape le nom à la main)
     const COMMUNES_EMAILS = {
-"Aiseau-Presles": "info@aiseau-presles.be",
-"Amel": "info@amel.be",
-"Andenne": "info@ac.andenne.be",
-"Anderlues": "info@anderlues.be",
-"Anhée": "communication@anhee.be",
-"Ans": "secretariat@ans-commune.be",
-"Antoing": "antoing@antoing.net",
-"Anthsines": "info@anthisnes.be",
-"Arlon": "administration@arlon.be",
-"Assesse": "contact@assesse.be",
-"Ath": "info@ath.be",
-"Attert": "administration@attert.be",
-"Aubange": "accueil@aubange.be",
-"Aubel": "info@aubel.be",
-"Awans": "info@awans.be",
-"Aywaille": "info@aywaille.be",
-"Baelen": "info@baelen.be",
-"Bassenge": "administration.communale@bassenge.be",
-"Bastogne": "bastogne@bastogne.be",
-"Beaumont": "info@beaumont.be",
-"Beauraing": "directeur.general@beauraing.be",
-"Beauvechain": "info@beauvechain.be",
-"Beloeil": "secretariat@beloeil.be",
-"Berloz": "commune@berloz.be",
-"Engis": "mobilite@engis.be",
-"Saint-Georges-sur-Meuse": "cadredevie@saint-georges-sur-meuse.be",
-"Flémalle": "secretariat.communal@flemalle.be",
-"Huy": "secretariat.communal@huy.be",
-"Wanze": "service.secretariat@wanze.be",
-"Nandrin": "administration@nandrin.be",
-"Villers-le-Bouillet": "info@villers-le-bouillet.be",
-"Seraing": "ville.seraing@seraing.be",
-"Waremme": "info@waremme.be",
-"Amay": "administration.communale@amay.be",
-"Braives": "info@braives.be",
-"Clavier": "commune@clavier.be",
-"Donceel": "info@donceel.be",
-"Esneux": "administration@esneux.be",
-"Faimes": "info@faimes.be",
-"Fexhe-le-Haut-Clocher": "info@fexhe-le-haut-clocher.be",
-"Grâce-Hollogne": "info@grace-hollogne.be",
-"Hannut": "info@hannut.be",
-"Héron": "administration@heron.be",
-"Liège": "info@liege.be",
-"Marchin": "commune@marchin.be",
-"Modave": "info@modave.be",
-"Neupré": "info@neupre.be",
-"Ouffet": "info@ouffet.be",
-"Remicourt": "info@remicourt.be",
-"Saint-Nicolas": "info@saint-nicolas.be",
-"Tinlot": "info@tinlot.be",
+        "Aiseau-Presles": "info@aiseau-presles.be",
+        "Amel": "info@amel.be",
+        "Andenne": "info@ac.andenne.be",
+        "Anderlues": "info@anderlues.be",
+        "Anhée": "communication@anhee.be",
+        "Ans": "secretariat@ans-commune.be",
+        "Antoing": "antoing@antoing.net",
+        "Anthisnes": "info@anthisnes.be",
+        "Arlon": "administration@arlon.be",
+        "Assesse": "contact@assesse.be",
+        "Ath": "info@ath.be",
+        "Attert": "administration@attert.be",
+        "Aubange": "accueil@aubange.be",
+        "Aubel": "info@aubel.be",
+        "Awans": "info@awans.be",
+        "Aywaille": "info@aywaille.be",
+        "Baelen": "info@baelen.be",
+        "Bassenge": "administration.communale@bassenge.be",
+        "Bastogne": "bastogne@bastogne.be",
+        "Beaumont": "info@beaumont.be",
+        "Beauraing": "directeur.general@beauraing.be",
+        "Beauvechain": "info@beauvechain.be",
+        "Beloeil": "secretariat@beloeil.be",
+        "Berloz": "commune@berloz.be",
+        "Engis": "mobilite@engis.be",
+        "Saint-Georges-sur-Meuse": "cadredevie@saint-georges-sur-meuse.be",
+        "Flémalle": "secretariat.communal@flemalle.be",
+        "Huy": "secretariat.communal@huy.be",
+        "Wanze": "service.secretariat@wanze.be",
+        "Nandrin": "administration@nandrin.be",
+        "Villers-le-Bouillet": "info@villers-le-bouillet.be",
+        "Seraing": "ville.seraing@seraing.be",
+        "Waremme": "info@waremme.be",
+        "Amay": "administration.communale@amay.be",
+        "Braives": "info@braives.be",
+        "Clavier": "commune@clavier.be",
+        "Donceel": "info@donceel.be",
+        "Esneux": "administration@esneux.be",
+        "Faimes": "info@faimes.be",
+        "Fexhe-le-Haut-Clocher": "info@fexhe-le-haut-clocher.be",
+        "Grâce-Hollogne": "info@grace-hollogne.be",
+        "Hannut": "info@hannut.be",
+        "Héron": "administration@heron.be",
+        "Liège": "info@liege.be",
+        "Marchin": "commune@marchin.be",
+        "Modave": "info@modave.be",
+        "Neupré": "info@neupre.be",
+        "Ouffet": "commune@ouffet.be",
+        "Remicourt": "info@remicourt.be",
+        "Saint-Nicolas": "info@saint-nicolas.be",
+        "Tinlot": "info@tinlot.be"
     };
 
     let currentLat = 50.5815;
@@ -435,10 +381,8 @@
                     const postcode = addr.postcode;
                     const town = addr.municipality || addr.city || addr.town || addr.village;
                     
-                    // Entité maître (via code postal si connu, sinon via town)
                     const entite = (postcode && CODES_POSTAUX[postcode]) ? CODES_POSTAUX[postcode].commune : town;
 
-                    // On cherche le nom le plus précis du village/secteur en évitant de répéter l'entité
                     const candidats = [
                         addr.hamlet,
                         addr.suburb,
@@ -452,10 +396,8 @@
                     const input = document.getElementById('commune-select');
                     const secteurEl = document.getElementById('secteur-detecte');
 
-                    // 1. On affiche le secteur exact en haut
                     secteurEl.innerText = postcode ? `${secteur} (${postcode})` : secteur;
 
-                    // 2. On remplit l'entité maître dans la case du bas
                     if (entite) {
                         input.value = entite;
                     }
@@ -474,7 +416,7 @@
         return "";
     }
 
-function buildMailto(subject, bodyText) {
+    function buildMailto(subject, bodyText) {
         const commune = document.getElementById('commune-select').value || "Commune non précisée";
         const recipient = getCommuneEmail(commune);
         const osmLink = `https://www.openstreetmap.org/?mlat=${currentLat}&mlon=${currentLon}#map=18/${currentLat}/${currentLon}`;
@@ -483,6 +425,46 @@ function buildMailto(subject, bodyText) {
 
         return `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
     }
+
+    function filtrerCommunes() {
+        const input = document.getElementById('commune-select');
+        const liste = document.getElementById('suggestions');
+        const texte = input.value.trim().toLowerCase();
+
+        liste.innerHTML = '';
+        updateLinks();
+
+        if (!texte) {
+            liste.style.display = 'none';
+            return;
+        }
+
+        const resultats = Object.keys(COMMUNES_EMAILS)
+            .filter(c => c.toLowerCase().startsWith(texte))
+            .sort();
+
+        resultats.forEach(c => {
+            const li = document.createElement('li');
+            li.textContent = c;
+            li.style.padding = '10px 12px';
+            li.style.cursor = 'pointer';
+            li.style.borderBottom = '1px solid #eee';
+            li.onclick = () => {
+                input.value = c;
+                liste.style.display = 'none';
+                updateLinks();
+            };
+            liste.appendChild(li);
+        });
+
+        liste.style.display = resultats.length ? 'block' : 'none';
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target.id !== 'commune-select') {
+            document.getElementById('suggestions').style.display = 'none';
+        }
+    });
 
     function updateLinks() {
         document.getElementById('link-dechet').href = buildMailto(
