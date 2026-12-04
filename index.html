@@ -378,7 +378,7 @@
         });
     }
 
-    async function chargerPointsLocaux(type, lat, lon) {
+async function chargerPointsLocaux(type, lat, lon) {
         const status = document.getElementById('status-bar');
         status.innerText = "Chargement des points...";
 
@@ -387,19 +387,16 @@
                 await prechargerPoints();
             }
 
-            const rayonMax = 10; // Rayon limité à 10 km
-            const deltaLat = 0.1;  // Pré-filtre rapide (~11 km)
-            const deltaLon = 0.15; // Pré-filtre rapide (~11 km en Belgique)
-
-            let trouves = 0;
-            const bounds = L.latLngBounds([[lat, lon]]); // Inclut la position de l'utilisateur
+            const rayonMax = 10; // Rayon max 10 km
+            const deltaLat = 0.1;
+            const deltaLon = 0.15;
+            const resultats = [];
 
             pointsCache.forEach(el => {
                 const pLat = el.lat || (el.center && el.center.lat);
                 const pLon = el.lon || (el.center && el.center.lon);
                 if (!pLat || !pLon) return;
 
-                // Pré-filtre ultra-rapide avant le calcul de distance
                 if (Math.abs(pLat - lat) > deltaLat || Math.abs(pLon - lon) > deltaLon) return;
 
                 const tags = el.tags || {};
@@ -421,9 +418,23 @@
                 if (!correspond) return;
 
                 const dist = distanceKm(lat, lon, pLat, pLon);
-                if (dist > rayonMax) return;
+                if (dist <= rayonMax) {
+                    resultats.push({ el, pLat, pLon, dist, tags });
+                }
+            });
 
-                trouves++;
+            if (resultats.length === 0) {
+                status.innerText = `Aucun point trouvé dans un rayon de ${rayonMax} km.`;
+                return;
+            }
+
+            // On trie du plus proche au plus loin, et on garde les 12 plus proches max
+            resultats.sort((a, b) => a.dist - b.dist);
+            const aAfficher = resultats.slice(0, 12);
+
+            const bounds = L.latLngBounds([[lat, lon]]);
+
+            aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
                 bounds.extend([pLat, pLon]);
 
                 const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
@@ -438,15 +449,11 @@
                 L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
             });
 
-            if (trouves === 0) {
-                status.innerText = `Aucun point trouvé dans un rayon de ${rayonMax} km.`;
-            } else {
-                status.innerText = `${trouves} point(s) trouvé(s) dans un rayon de ${rayonMax} km.`;
-                // Recadre automatiquement la carte pour voir ta position + les points trouvés
-                setTimeout(() => {
-                    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
-                }, 250);
-            }
+            status.innerText = `${aAfficher.length} point(s) le(s) plus proche(s) affiché(s) (sur ${resultats.length}).`;
+            setTimeout(() => {
+                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+            }, 250);
+
         } catch (e) {
             status.innerText = "Erreur : impossible de lire points.json.";
         }
