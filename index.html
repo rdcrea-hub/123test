@@ -343,55 +343,51 @@
             `;
         }
 
-        const query = `[out:json][timeout:10];(${queryBody});out center;`;
+        const query = `[out:json][timeout:8];(${queryBody});out center;`;
         const serveurs = [
             `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`,
             `https://overpass.private.coffee/api/interpreter?data=${encodeURIComponent(query)}`,
             `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`
         ];
 
-        async function testerServeurs() {
-            for (const url of serveurs) {
-                try {
-                    const res = await fetch(url);
-                    if (res.ok) return await res.json();
-                } catch (e) {
-                    // On passe au serveur suivant
-                }
+        // On lance les 3 serveurs EN MÊME TEMPS : le plus rapide gagne !
+        Promise.any(
+            serveurs.map(url =>
+                fetch(url).then(res => {
+                    if (!res.ok) throw new Error("Erreur serveur");
+                    return res.json();
+                })
+            )
+        )
+        .then(data => {
+            const elements = data.elements || [];
+            if (elements.length === 0) {
+                status.innerText = "Aucun point trouvé dans ce secteur.";
+                return;
             }
-            throw new Error("Tous les serveurs sont saturés");
-        }
+            status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
 
-        testerServeurs()
-            .then(data => {
-                const elements = data.elements || [];
-                if (elements.length === 0) {
-                    status.innerText = "Aucun point trouvé dans ce secteur.";
-                    return;
-                }
-                status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
+            elements.forEach(el => {
+                const pLat = el.lat || (el.center && el.center.lat);
+                const pLon = el.lon || (el.center && el.center.lon);
+                if (!pLat || !pLon) return;
 
-                elements.forEach(el => {
-                    const pLat = el.lat || (el.center && el.center.lat);
-                    const pLon = el.lon || (el.center && el.center.lon);
-                    if (!pLat || !pLon) return;
+                const tags = el.tags || {};
+                const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
+                const phone = tags.phone || tags['contact:phone'] || "";
 
-                    const tags = el.tags || {};
-                    const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
-                    const phone = tags.phone || tags['contact:phone'] || "";
+                let popupHtml = `<b>${name}</b>`;
+                if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
+                popupHtml += `<br>`;
+                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
+                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
 
-                    let popupHtml = `<b>${name}</b>`;
-                    if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
-                    popupHtml += `<br>`;
-                    if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
-                    popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
-
-                    L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
-                });
-            })
-            .catch(() => {
-                status.innerText = "Serveurs OSM saturés, réessayez dans quelques secondes.";
+                L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
             });
+        })
+        .catch(() => {
+            status.innerText = "Serveurs OSM saturés, réessayez dans quelques secondes.";
+        });
     }
 
     // --- ÉCRAN SECOURS ---
