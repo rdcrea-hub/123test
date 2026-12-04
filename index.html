@@ -126,13 +126,22 @@
         }
         .info-box {
             background: #fdf2f2;
-            border-left: 4px solid #c0392b;
-            padding: 10px 12px;
+            border-left: 5px solid #c0392b;
+            padding: 12px 14px;
             border-radius: 4px;
             margin-bottom: 14px;
         }
-        .info-box strong { display: block; font-size: 1.05rem; color: #900; }
-        .info-box span { font-size: 0.9rem; color: #555; }
+        .info-box strong {
+            display: block;
+            font-size: 1.3rem;
+            color: #900;
+            margin-bottom: 4px;
+        }
+        .info-box span {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #333;
+        }
         .secours-actions {
             display: flex;
             flex-direction: column;
@@ -247,6 +256,23 @@
     let userMarker = null;
     let resultsLayer = null;
     let dernierTexteSecours = "";
+    let wakeLock = null;
+
+    async function activerEcranAllume() {
+        if ('wakeLock' in navigator) {
+            try {
+                wakeLock = await navigator.wakeLock.request('screen');
+            } catch (e) {
+                // Ignoré si le téléphone refuse (ex: batterie très faible)
+            }
+        }
+    }
+
+    function desactiverEcranAllume() {
+        if (wakeLock !== null) {
+            wakeLock.release().then(() => { wakeLock = null; }).catch(() => {});
+        }
+    }
 
     function initMap(lat, lon) {
         if (!map) {
@@ -284,6 +310,7 @@
     }
 
     function goHome() {
+        desactiverEcranAllume();
         document.getElementById('map-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'none';
@@ -396,6 +423,7 @@
     // --- ÉCRAN SECOURS ---
     function launchSecours() {
         showMapScreen("Secours", true);
+        activerEcranAllume();
 
         getGPS((lat, lon) => {
             initMap(lat, lon);
@@ -407,15 +435,16 @@
 
             dernierTexteSecours = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
 
-            // Recherche de l'adresse exacte (rue + commune)
+            // Recherche de l'adresse exacte (rue + numéro + commune)
             fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}`)
                 .then(res => res.json())
                 .then(data => {
                     if (data && data.address) {
                         const a = data.address;
                         const rue = a.road || a.pedestrian || a.path || "Hors voirie nommée";
+                        const numero = a.house_number ? ` ${a.house_number}` : "";
                         const ville = a.village || a.town || a.city || a.municipality || "";
-                        document.getElementById('secours-adresse').innerText = ville ? `${rue}, ${ville}` : rue;
+                        document.getElementById('secours-adresse').innerText = ville ? `${rue}${numero}, ${ville}` : `${rue}${numero}`;
                     }
                 })
                 .catch(() => {
