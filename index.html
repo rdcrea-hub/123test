@@ -197,6 +197,23 @@
 <option value="Villers-le-Bouillet">
 <option value="Seraing">
 <option value="Verlaine">
+<option value="Braives">
+<option value="Clavier">
+<option value="Donceel">
+<option value="Esneux">
+<option value="Faimes">
+<option value="Fexhe-le-Haut-Clocher">
+<option value="Grâce-Hollogne">
+<option value="Hannut">
+<option value="Héron">
+<option value="Liège">
+<option value="Marchin">
+<option value="Modave">
+<option value="Neupré">
+<option value="Ouffet">
+<option value="Remicourt">
+<option value="Saint-Nicolas">
+<option value="Tinlot">
         </datalist>
     </div>
 
@@ -279,7 +296,24 @@
 "4530": { commune: "Villers-le-Bouillet", email: "info@villers-le-bouillet.be" },
 "4100": { commune: "Seraing", email: "ville.seraing@seraing.be" },
 "4300": { commune: "Waremme", email: "info@waremme.be" },
-"4540": { commune: "Amay", email: "administration.communale@amay.be" }
+"4540": { commune: "Amay", email: "administration.communale@amay.be" },
+"4260": { commune: "Braives", email: "info@braives.be" },
+"4560": { commune: "Clavier", email: "commune@clavier.be" },
+"4357": { commune: "Donceel", email: "info@donceel.be" },
+"4130": { commune: "Esneux", email: "administration@esneux.be" },
+"4317": { commune: "Faimes", email: "info@faimes.be" },
+"4347": { commune: "Fexhe-le-Haut-Clocher", email: "info@fexhe-le-haut-clocher.be" },
+"4460": { commune: "Grâce-Hollogne", email: "info@grace-hollogne.be" },
+"4280": { commune: "Hannut", email: "info@hannut.be" },
+"4217": { commune: "Héron", email: "administration@heron.be" },
+"4000": { commune: "Liège", email: "info@liege.be" },
+"4570": { commune: "Marchin", email: "commune@marchin.be" },
+"4577": { commune: "Modave", email: "info@modave.be" },
+"4120": { commune: "Neupré", email: "info@neupre.be" },
+"4590": { commune: "Ouffet", email: "commune@ouffet.be" },
+"4350": { commune: "Remicourt", email: "info@remicourt.be" },
+"4420": { commune: "Saint-Nicolas", email: "info@saint-nicolas.be" },
+"4557": { commune: "Tinlot", email: "info@tinlot.be" },
     };
 
     // 2. Dictionnaire par nom de commune (utilisé si l'utilisateur tape le nom à la main)
@@ -317,7 +351,24 @@
 "Villers-le-Bouillet": "info@villers-le-bouillet.be",
 "Seraing": "ville.seraing@seraing.be",
 "Waremme": "info@waremme.be",
-"Amay": "administration.communale@amay.be"
+"Amay": "administration.communale@amay.be",
+"Braives": "info@braives.be",
+"Clavier": "commune@clavier.be",
+"Donceel": "info@donceel.be",
+"Esneux": "administration@esneux.be",
+"Faimes": "info@faimes.be",
+"Fexhe-le-Haut-Clocher": "info@fexhe-le-haut-clocher.be",
+"Grâce-Hollogne": "info@grace-hollogne.be",
+"Hannut": "info@hannut.be",
+"Héron": "administration@heron.be",
+"Liège": "info@liege.be",
+"Marchin": "commune@marchin.be",
+"Modave": "info@modave.be",
+"Neupré": "info@neupre.be",
+"Ouffet": "info@ouffet.be",
+"Remicourt": "info@remicourt.be",
+"Saint-Nicolas": "info@saint-nicolas.be",
+"Tinlot": "info@tinlot.be",
     };
 
     let currentLat = 50.5815;
@@ -428,7 +479,7 @@ function buildMailto(subject, bodyText) {
         const recipient = getCommuneEmail(commune);
         const osmLink = `https://www.openstreetmap.org/?mlat=${currentLat}&mlon=${currentLon}#map=18/${currentLat}/${currentLon}`;
         const fullSubject = `${subject} - ${commune}`;
-        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nCordialement,`;
+        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nSi ce message ne vous est pas directement destiné, merci de le faire suivre au service concerné. \n\nCordialement,`;
 
         return `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
     }
@@ -436,23 +487,23 @@ function buildMailto(subject, bodyText) {
     function updateLinks() {
         document.getElementById('link-dechet').href = buildMailto(
             "Signalement : Dépôt sauvage",
-            "Je souhaite vous signaler un dépôt clandestin constaté ce jour."
+            "Passant par votre commune, je souhaite vous signaler un dépôt clandestin constaté ce jour."
         );
         document.getElementById('link-sentier').href = buildMailto(
             "Signalement : Obstruction de sentier",
-            "Je souhaite vous signaler une obstruction (arbre, végétation, obstacle) rendant le passage difficile ou dangereux."
+            "Passant par votre commune, je souhaite vous signaler une obstruction (arbre, végétation, obstacle) rendant le passage difficile ou dangereux."
         );
         document.getElementById('link-poubelle').href = buildMailto(
             "Signalement : Poubelle publique",
-            "Je souhaite vous signaler une poubelle publique qui déborde ou qui est endommagée."
+            "Passant par votre commune, je souhaite vous signaler une poubelle publique qui déborde ou qui est endommagée."
         );
         document.getElementById('link-noeud').href = buildMailto(
             "Signalement : Réseau RAVeL",
-            "Je souhaite vous signaler un problème constaté sur le réseau RAVeL (revêtement, signalisation, sécurité ou obstacle)."
+            "Passant par votre commune, je souhaite vous signaler un problème constaté sur le réseau RAVeL (revêtement, signalisation, sécurité ou obstacle)."
         );
         document.getElementById('link-autre').href = buildMailto(
             "Signalement citoyen",
-            "Je souhaite vous signaler un problème constaté sur l'espace public."
+            "Passant par votre commune, je souhaite vous signaler un problème constaté sur l'espace public."
         );
     }
 
