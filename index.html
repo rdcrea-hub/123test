@@ -257,14 +257,13 @@
     let resultsLayer = null;
     let dernierTexteSecours = "";
     let wakeLock = null;
+    let pointsCache = null; // Stocke points.json en mémoire
 
     async function activerEcranAllume() {
         if ('wakeLock' in navigator) {
             try {
                 wakeLock = await navigator.wakeLock.request('screen');
-            } catch (e) {
-                // Ignoré si le téléphone refuse (ex: batterie très faible)
-            }
+            } catch (e) {}
         }
     }
 
@@ -335,7 +334,18 @@
         );
     }
 
-    // --- RECHERCHES OVERPASS ---
+    // Calcul de distance en km (formule Haversine)
+    function distanceKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // --- RECHERCHE DANS POINTS.JSON ---
     function launchSearch(type) {
         const titles = {
             atelier: "Atelier & Recharge VAE",
@@ -346,67 +356,56 @@
 
         getGPS((lat, lon) => {
             initMap(lat, lon);
-            queryOverpass(type, lat, lon);
+            chargerPointsLocaux(type, lat, lon);
         });
     }
 
-    function queryOverpass(type, lat, lon) {
+    async function chargerPointsLocaux(type, lat, lon) {
         const status = document.getElementById('status-bar');
-        status.innerText = "Recherche des points autour de vous...";
+        status.innerText = "Chargement des points...";
 
-        let queryBody = "";
-        if (type === 'atelier') {
-            queryBody = `
-                node["shop"="bicycle"](around:6000,${lat},${lon});
-                way["shop"="bicycle"](around:6000,${lat},${lon});
-                node["amenity"="bicycle_repair_station"](around:6000,${lat},${lon});
-                node["amenity"="charging_station"]["bicycle"="yes"](around:6000,${lat},${lon});
-            `;
-        } else if (type === 'ravito') {
-            queryBody = `
-                node["shop"~"bakery|supermarket|convenience"](around:6000,${lat},${lon});
-                way["shop"~"bakery|supermarket|convenience"](around:6000,${lat},${lon});
-            `;
-        } else if (type === 'eau') {
-            queryBody = `
-                node["amenity"="drinking_water"](around:5000,${lat},${lon});
-                node["man_made"="water_tap"]["drinking_water"!="no"](around:5000,${lat},${lon});
-            `;
-        }
-
-        const query = `[out:json][timeout:8];(${queryBody});out center;`;
-        const serveurs = [
-            `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`,
-            `https://overpass.private.coffee/api/interpreter?data=${encodeURIComponent(query)}`,
-            `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`
-        ];
-
-        Promise.any(
-            serveurs.map(url =>
-                fetch(url).then(res => {
-                    if (!res.ok) throw new Error("Erreur serveur");
-                    return res.json();
-                })
-            )
-        )
-        .then(data => {
-            const elements = data.elements || [];
-            if (elements.length === 0) {
-                status.innerText = "Aucun point trouvé dans ce secteur.";
-                return;
+        try {
+            if (!pointsCache) {
+                const res = await fetch('points.json');
+                if (!res.ok) throw new Error("Fichier points.json introuvable");
+                const data = await res.json();
+                pointsCache = data.elements || [];
             }
-            status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
 
-            elements.forEach(el => {
+            const rayonMax = (type === 'eau') ? 5 : 6; // 5 km pour l'eau, 6 km pour le reste
+            let trouves = 0;
+
+            pointsCache.forEach(el => {
+                const tags = el.tags || {};
+                let correspond = false;
+
+                if (type === 'atelier') {
+                    correspond = tags.shop === 'bicycle' ||
+                                 tags.amenity === 'bicycle_repair_station' ||
+                                 (tags.amenity === 'charging_station' && tags.bicycle === 'yes');
+                } else if (type === 'ravito') {
+                    correspond = tags.shop === 'bakery' ||
+                                 tags.shop === 'supermarket' ||
+                                 tags.shop === 'convenience';
+                } else if (type === 'eau') {
+                    correspond = tags.amenity === 'drinking_water' ||
+                                 (tags.man_made === 'water_tap' && tags.drinking_water !== 'no');
+                }
+
+                if (!correspond) return;
+
                 const pLat = el.lat || (el.center && el.center.lat);
                 const pLon = el.lon || (el.center && el.center.lon);
                 if (!pLat || !pLon) return;
 
-                const tags = el.tags || {};
+                const dist = distanceKm(lat, lon, pLat, pLon);
+                if (dist > rayonMax) return;
+
+                trouves++;
                 const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
                 const phone = tags.phone || tags['contact:phone'] || "";
 
-                let popupHtml = `<b>${name}</b>`;
+                let popupHtml = `<b>${name}</b> <small>(${dist.toFixed(1)} km)</small>`;
                 if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
                 popupHtml += `<br>`;
                 if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
@@ -414,10 +413,15 @@
 
                 L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
             });
-        })
-        .catch(() => {
-            status.innerText = "Serveurs OSM saturés, réessayez dans quelques secondes.";
-        });
+
+            if (trouves === 0) {
+                status.innerText = `Aucun point trouvé dans un rayon de ${rayonMax} km.`;
+            } else {
+                status.innerText = `${trouves} point(s) trouvé(s) autour de vous.`;
+            }
+        } catch (e) {
+            status.innerText = "Erreur : impossible de lire points.json.";
+        }
     }
 
     // --- ÉCRAN SECOURS ---
@@ -435,7 +439,6 @@
 
             dernierTexteSecours = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
 
-            // Recherche de l'adresse exacte (rue + numéro + commune)
             fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}`)
                 .then(res => res.json())
                 .then(data => {
