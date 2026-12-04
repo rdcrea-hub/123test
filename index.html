@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kit Secours Vélo & Rando</title>
+    <title>RandoKit</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; }
@@ -193,7 +193,7 @@
 
 <header>
     <button id="btn-back" class="btn-back" onclick="goHome()">← Retour</button>
-    <span id="header-title">Kit Secours Terrain</span>
+    <span id="header-title">RandoKit</span>
 </header>
 
 <div class="container">
@@ -331,7 +331,7 @@
         document.getElementById('map-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'none';
-        document.getElementById('header-title').innerText = 'Kit Secours Terrain';
+        document.getElementById('header-title').innerText = 'RandoKit';
     }
 
     function getGPS(callback) {
