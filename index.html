@@ -326,15 +326,15 @@
         let queryBody = "";
         if (type === 'atelier') {
             queryBody = `
-                node["shop"="bicycle"](around:10000,${lat},${lon});
-                way["shop"="bicycle"](around:10000,${lat},${lon});
-                node["amenity"="bicycle_repair_station"](around:10000,${lat},${lon});
-                node["amenity"="charging_station"]["bicycle"="yes"](around:10000,${lat},${lon});
+                node["shop"="bicycle"](around:6000,${lat},${lon});
+                way["shop"="bicycle"](around:6000,${lat},${lon});
+                node["amenity"="bicycle_repair_station"](around:6000,${lat},${lon});
+                node["amenity"="charging_station"]["bicycle"="yes"](around:6000,${lat},${lon});
             `;
         } else if (type === 'ravito') {
             queryBody = `
-                node["shop"~"bakery|supermarket|convenience"](around:10000,${lat},${lon});
-                way["shop"~"bakery|supermarket|convenience"](around:10000,${lat},${lon});
+                node["shop"~"bakery|supermarket|convenience"](around:6000,${lat},${lon});
+                way["shop"~"bakery|supermarket|convenience"](around:6000,${lat},${lon});
             `;
         } else if (type === 'eau') {
             queryBody = `
@@ -343,19 +343,26 @@
             `;
         }
 
-        const query = `[out:json][timeout:15];(${queryBody});out center;`;
-        const url1 = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
-        const url2 = `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`;
+        const query = `[out:json][timeout:10];(${queryBody});out center;`;
+        const serveurs = [
+            `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`,
+            `https://overpass.private.coffee/api/interpreter?data=${encodeURIComponent(query)}`,
+            `https://overpass.kumi.systems/api/interpreter?data=${encodeURIComponent(query)}`
+        ];
 
-        fetch(url1)
-            .then(res => {
-                if (!res.ok) throw new Error("Serveur 1 saturé");
-                return res.json();
-            })
-            .catch(() => fetch(url2).then(res => {
-                if (!res.ok) throw new Error("Serveur 2 saturé");
-                return res.json();
-            }))
+        async function testerServeurs() {
+            for (const url of serveurs) {
+                try {
+                    const res = await fetch(url);
+                    if (res.ok) return await res.json();
+                } catch (e) {
+                    // On passe au serveur suivant
+                }
+            }
+            throw new Error("Tous les serveurs sont saturés");
+        }
+
+        testerServeurs()
             .then(data => {
                 const elements = data.elements || [];
                 if (elements.length === 0) {
