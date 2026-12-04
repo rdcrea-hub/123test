@@ -3,494 +3,414 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Signale-le.be</title>
+    <title>Kit Secours Vélo & Rando</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
+        * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
             padding: 0;
             background-color: #f4f4f9;
-            color: #333;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
         header {
             background-color: #2c3e50;
             color: white;
-            padding: 12px 15px;
+            padding: 14px 15px;
             text-align: center;
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
-        #map {
-            height: 38vh;
-            width: 100%;
-            border-bottom: 2px solid #ddd;
+        .btn-back {
+            position: absolute;
+            left: 12px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
         }
         .container {
             padding: 15px;
             max-width: 600px;
-            margin: 0 auto;
-        }
-        .gps-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            padding: 10px 12px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 12px;
-        }
-        .btn-gps {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        .commune-box {
-            background: white;
-            padding: 10px 12px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
-        }
-        .commune-box label {
-            display: block;
-            font-size: 0.85rem;
-            color: #666;
-            margin-bottom: 4px;
-        }
-        .commune-input {
             width: 100%;
-            box-sizing: border-box;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-size: 1rem;
-            background: #fff;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
-        .notice {
-            background-color: #fff3cd;
-            color: #856404;
-            padding: 10px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            margin-bottom: 15px;
-            border-left: 4px solid #ffeeba;
+        /* Écran d'accueil : 4 gros boutons */
+        #home-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .big-btn {
             display: flex;
             align-items: center;
-            gap: 10px;
-        }
-        .notice svg {
-            width: 22px;
-            height: 22px;
-            flex-shrink: 0;
-        }
-        .btn-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-        .btn-action {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 14px;
-            border-radius: 8px;
-            text-decoration: none;
+            padding: 22px 18px;
+            border: none;
+            border-radius: 12px;
             color: white;
+            font-size: 1.2rem;
             font-weight: bold;
-            font-size: 1rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.12);
+            transition: transform 0.1s;
+        }
+        .big-btn:active { transform: scale(0.98); }
+        .big-btn .icon {
+            font-size: 2rem;
+            margin-right: 16px;
+            width: 40px;
             text-align: center;
         }
-        .icon-badge {
-            background-color: #ffffff;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 10px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-            flex-shrink: 0;
-        }
-        .icon-badge svg {
-            width: 18px;
-            height: 18px;
+        .big-btn .sub {
             display: block;
+            font-size: 0.85rem;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 3px;
         }
-        .bg-dechet { background-color: #e74c3c; }
-        .bg-sentier { background-color: #27ae60; }
-        .bg-poubelle { background-color: #e67e22; }
-        .bg-noeud { background-color: #8e44ad; }
-        .bg-autre { background-color: #7f8c8d; }
+        .bg-atelier { background-color: #2980b9; }
+        .bg-ravito  { background-color: #27ae60; }
+        .bg-eau     { background-color: #0097a7; }
+        .bg-secours { background-color: #c0392b; margin-top: 10px; }
+
+        /* Écran Carte & Résultats */
+        #map-screen {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+        }
+        #status-bar {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        #map {
+            height: 55vh;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        /* Bloc spécifique Secours */
+        #secours-panel {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .info-box {
+            background: #fdf2f2;
+            border-left: 4px solid #c0392b;
+            padding: 10px 12px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+        .info-box strong { display: block; font-size: 1.05rem; color: #900; }
+        .info-box span { font-size: 0.9rem; color: #555; }
+        .secours-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-call-112 {
+            display: block;
+            text-align: center;
+            background: #c0392b;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+        .btn-sms {
+            display: block;
+            text-align: center;
+            background: #e67e22;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Boutons dans les popups Leaflet */
+        .popup-btn {
+            display: inline-block;
+            margin-top: 6px;
+            margin-right: 5px;
+            padding: 6px 10px;
+            background: #2980b9;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .popup-btn.tel { background: #27ae60; }
     </style>
 </head>
 <body>
 
-<header>Signalement Citoyen</header>
-
-<div id="map"></div>
+<header>
+    <button id="btn-back" class="btn-back" onclick="goHome()">← Retour</button>
+    <span id="header-title">Kit Secours Terrain</span>
+</header>
 
 <div class="container">
-    <div class="gps-bar">
-        <span id="coords-text" style="font-size: 0.85rem; color: #555;">Déplacez le marqueur ou localisez</span>
-        <button class="btn-gps" onclick="locateUser()">📍 Me localiser</button>
+    <!-- ÉCRAN 1 : MENU PRINCIPAL -->
+    <div id="home-screen">
+        <button class="big-btn bg-atelier" onclick="launchSearch('atelier')">
+            <span class="icon">🔧</span>
+            <div>
+                Atelier & Recharge VAE
+                <span class="sub">Vélocistes, bornes de réparation, prises</span>
+            </div>
+        </button>
+
+        <button class="big-btn bg-ravito" onclick="launchSearch('ravito')">
+            <span class="icon">🥖</span>
+            <div>
+                Ravito
+                <span class="sub">Boulangeries, épiceries, supermarchés</span>
+            </div>
+        </button>
+
+        <button class="big-btn bg-eau" onclick="launchSearch('eau')">
+            <span class="icon">💧</span>
+            <div>
+                Point d'eau public
+                <span class="sub">Fontaines, robinets, eau potable</span>
+            </div>
+        </button>
+
+        <button class="big-btn bg-secours" onclick="launchSecours()">
+            <span class="icon">🆘</span>
+            <div>
+                Secours
+                <span class="sub">Ma position exacte, 112 ou SMS à un proche</span>
+            </div>
+        </button>
     </div>
 
-    <div class="commune-box">
-        <div style="margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee; font-size: 0.95rem;">
-            <span style="color: #666;">Votre position : </span>
-            <strong id="secteur-detecte" style="color: #2c3e50;">Engis</strong>
+    <!-- ÉCRAN 2 : CARTE + RÉSULTATS OU SECOURS -->
+    <div id="map-screen">
+        <div id="status-bar">Localisation en cours...</div>
+        <div id="map"></div>
+
+        <div id="secours-panel">
+            <div class="info-box">
+                <strong id="secours-adresse">Recherche de la rue...</strong>
+                <span id="secours-gps">GPS : --, --</span>
+            </div>
+            <div class="secours-actions">
+                <a href="tel:112" class="btn-call-112">📞 Appeler le 112 (Urgences)</a>
+                <a id="btn-sms-proche" href="#" class="btn-sms">💬 Envoyer ma position par SMS</a>
+            </div>
         </div>
-
-        <label for="commune-select">Entité communale :</label>
-        <div style="position: relative;">
-            <input type="text" 
-                   id="commune-select" 
-                   class="commune-input"
-                   value="Engis"
-                   placeholder="Tapez les premières lettres..." 
-                   autocomplete="off"
-                   oninput="filtrerCommunes()">
-            <ul id="suggestions" style="display:none; position:absolute; left:0; right:0; top:100%; z-index:1000; background:#fff; border:1px solid #ccc; border-top:none; border-radius:0 0 6px 6px; max-height:180px; overflow-y:auto; list-style:none; margin:0; padding:0; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></ul>
-        </div>
-    </div>
-
-    <div class="notice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
-        <div><strong>Étape suivante :</strong> N'oubliez pas de joindre votre photo dans l'e-mail qui va s'ouvrir !</div>
-    </div>
-
-    <div class="btn-grid">
-        <a id="link-dechet" href="#" class="btn-action bg-dechet">
-            <span class="icon-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            </span>
-            Dépôt sauvage / Déchets
-        </a>
-        <a id="link-sentier" href="#" class="btn-action bg-sentier">
-            <span class="icon-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
-            </span>
-            Sentier obstrué / Végétation
-        </a>
-        <a id="link-poubelle" href="#" class="btn-action bg-poubelle">
-            <span class="icon-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.5 14a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8L4 6Z"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-            </span>
-            Poubelle pleine / cassée
-        </a>
-        <a id="link-noeud" href="#" class="btn-action bg-noeud">
-            <span class="icon-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
-            </span>
-            Réseau RAVeL
-        </a>
-        <a id="link-autre" href="#" class="btn-action bg-autre">
-            <span class="icon-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#7f8c8d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            </span>
-            Autre problème de voirie
-        </a>
     </div>
 </div>
-<footer style="text-align: center; padding: 15px; font-size: 12px; color: #7f8c8d;">
-    Outil citoyen réalisé par <strong>RDcréa</strong> © 2026<br>
-<a href="mailto:ton-email@...">Signaler une erreur</a>
-</footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    // 1. Dictionnaire par code postal (regroupe automatiquement tous les villages d'une entité)
-    const CODES_POSTAUX = {
-        "6250": { commune: "Aiseau-Presles", email: "info@aiseau-presles.be" },
-        "4770": { commune: "Amel", email: "info@amel.be" },
-        "5300": { commune: "Andenne", email: "info@ac.andenne.be" },
-        "6150": { commune: "Anderlues", email: "info@anderlues.be" },
-        "5537": { commune: "Anhée", email: "communication@anhee.be" },
-        "4430": { commune: "Ans", email: "secretariat@ans-commune.be" },
-        "4160": { commune: "Anthisnes", email: "info@anthisnes.be" },
-        "7640": { commune: "Antoing", email: "antoing@antoing.net" },
-        "6700": { commune: "Arlon", email: "administration@arlon.be" },
-        "5330": { commune: "Assesse", email: "contact@assesse.be" },
-        "7800": { commune: "Ath", email: "info@ath.be" },
-        "6717": { commune: "Attert", email: "administration@attert.be" },
-        "6791": { commune: "Aubange", email: "accueil@aubange.be" },
-        "4880": { commune: "Aubel", email: "info@aubel.be" },
-        "4340": { commune: "Awans", email: "info@awans.be" },
-        "4920": { commune: "Aywaille", email: "info@aywaille.be" },
-        "4837": { commune: "Baelen", email: "info@baelen.be" },
-        "4690": { commune: "Bassenge", email: "administration.communale@bassenge.be" },
-        "6600": { commune: "Bastogne", email: "bastogne@bastogne.be" },
-        "6500": { commune: "Beaumont", email: "info@beaumont.be" },
-        "5570": { commune: "Beauraing", email: "directeur.general@beauraing.be" },
-        "1320": { commune: "Beauvechain", email: "info@beauvechain.be" },
-        "7972": { commune: "Beloeil", email: "secretariat@beloeil.be" },
-        "4257": { commune: "Berloz", email: "commune@berloz.be" },
-        "4480": { commune: "Engis", email: "mobilite@engis.be" },
-        "4400": { commune: "Flémalle", email: "secretariat.communal@flemalle.be" },
-        "4470": { commune: "Saint-Georges-sur-Meuse", email: "cadredevie@saint-georges-sur-meuse.be" },
-        "4500": { commune: "Huy", email: "secretariat.communal@huy.be" },
-        "4520": { commune: "Wanze", email: "service.secretariat@wanze.be" },
-        "4550": { commune: "Nandrin", email: "administration@nandrin.be" },
-        "4530": { commune: "Villers-le-Bouillet", email: "info@villers-le-bouillet.be" },
-        "4100": { commune: "Seraing", email: "ville.seraing@seraing.be" },
-        "4300": { commune: "Waremme", email: "info@waremme.be" },
-        "4540": { commune: "Amay", email: "administration.communale@amay.be" },
-        "4260": { commune: "Braives", email: "info@braives.be" },
-        "4560": { commune: "Clavier", email: "commune@clavier.be" },
-        "4357": { commune: "Donceel", email: "info@donceel.be" },
-        "4130": { commune: "Esneux", email: "administration@esneux.be" },
-        "4317": { commune: "Faimes", email: "info@faimes.be" },
-        "4347": { commune: "Fexhe-le-Haut-Clocher", email: "info@fexhe-le-haut-clocher.be" },
-        "4460": { commune: "Grâce-Hollogne", email: "info@grace-hollogne.be" },
-        "4280": { commune: "Hannut", email: "info@hannut.be" },
-        "4217": { commune: "Héron", email: "administration@heron.be" },
-        "4000": { commune: "Liège", email: "info@liege.be" },
-        "4570": { commune: "Marchin", email: "commune@marchin.be" },
-        "4577": { commune: "Modave", email: "info@modave.be" },
-        "4120": { commune: "Neupré", email: "info@neupre.be" },
-        "4590": { commune: "Ouffet", email: "commune@ouffet.be" },
-        "4350": { commune: "Remicourt", email: "info@remicourt.be" },
-        "4420": { commune: "Saint-Nicolas", email: "info@saint-nicolas.be" },
-        "4557": { commune: "Tinlot", email: "info@tinlot.be" }
-    };
+    let map = null;
+    let userMarker = null;
+    let resultsLayer = null;
 
-    // 2. Dictionnaire par nom de commune (utilisé si l'utilisateur tape le nom à la main)
-    const COMMUNES_EMAILS = {
-        "Aiseau-Presles": "info@aiseau-presles.be",
-        "Amel": "info@amel.be",
-        "Andenne": "info@ac.andenne.be",
-        "Anderlues": "info@anderlues.be",
-        "Anhée": "communication@anhee.be",
-        "Ans": "secretariat@ans-commune.be",
-        "Antoing": "antoing@antoing.net",
-        "Anthisnes": "info@anthisnes.be",
-        "Arlon": "administration@arlon.be",
-        "Assesse": "contact@assesse.be",
-        "Ath": "info@ath.be",
-        "Attert": "administration@attert.be",
-        "Aubange": "accueil@aubange.be",
-        "Aubel": "info@aubel.be",
-        "Awans": "info@awans.be",
-        "Aywaille": "info@aywaille.be",
-        "Baelen": "info@baelen.be",
-        "Bassenge": "administration.communale@bassenge.be",
-        "Bastogne": "bastogne@bastogne.be",
-        "Beaumont": "info@beaumont.be",
-        "Beauraing": "directeur.general@beauraing.be",
-        "Beauvechain": "info@beauvechain.be",
-        "Beloeil": "secretariat@beloeil.be",
-        "Berloz": "commune@berloz.be",
-        "Engis": "mobilite@engis.be",
-        "Saint-Georges-sur-Meuse": "cadredevie@saint-georges-sur-meuse.be",
-        "Flémalle": "secretariat.communal@flemalle.be",
-        "Huy": "secretariat.communal@huy.be",
-        "Wanze": "service.secretariat@wanze.be",
-        "Nandrin": "administration@nandrin.be",
-        "Villers-le-Bouillet": "info@villers-le-bouillet.be",
-        "Seraing": "ville.seraing@seraing.be",
-        "Waremme": "info@waremme.be",
-        "Amay": "administration.communale@amay.be",
-        "Braives": "info@braives.be",
-        "Clavier": "commune@clavier.be",
-        "Donceel": "info@donceel.be",
-        "Esneux": "administration@esneux.be",
-        "Faimes": "info@faimes.be",
-        "Fexhe-le-Haut-Clocher": "info@fexhe-le-haut-clocher.be",
-        "Grâce-Hollogne": "info@grace-hollogne.be",
-        "Hannut": "info@hannut.be",
-        "Héron": "administration@heron.be",
-        "Liège": "info@liege.be",
-        "Marchin": "commune@marchin.be",
-        "Modave": "info@modave.be",
-        "Neupré": "info@neupre.be",
-        "Ouffet": "commune@ouffet.be",
-        "Remicourt": "info@remicourt.be",
-        "Saint-Nicolas": "info@saint-nicolas.be",
-        "Tinlot": "info@tinlot.be"
-    };
+    function initMap(lat, lon) {
+        if (!map) {
+            map = L.map('map').setView([lat, lon], 14);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap',
+                maxZoom: 19
+            }).addTo(map);
+            resultsLayer = L.layerGroup().addTo(map);
+        } else {
+            map.setView([lat, lon], 14);
+            resultsLayer.clearLayers();
+        }
 
-    let currentLat = 50.5815;
-    let currentLon = 5.4055;
+        if (userMarker) map.removeLayer(userMarker);
+        userMarker = L.circleMarker([lat, lon], {
+            radius: 9,
+            fillColor: "#e74c3c",
+            color: "#ffffff",
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 1
+        }).addTo(map).bindPopup("<b>Vous êtes ici</b>").openPopup();
 
-    // Initialisation de la carte centrée sur Engis par défaut
-    const map = L.map('map').setView([currentLat, currentLon], 15);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-        updateWhenZooming: false
-    }).addTo(map);
+        setTimeout(() => map.invalidateSize(), 200);
+    }
 
-    // Marqueur déplaçable
-    const marker = L.marker([currentLat, currentLon], { draggable: true }).addTo(map);
+    function showMapScreen(title, isSecours) {
+        document.getElementById('home-screen').style.display = 'none';
+        document.getElementById('map-screen').style.display = 'flex';
+        document.getElementById('btn-back').style.display = 'block';
+        document.getElementById('header-title').innerText = title;
+        document.getElementById('secours-panel').style.display = isSecours ? 'block' : 'none';
+        document.getElementById('map').style.height = isSecours ? '35vh' : '62vh';
+    }
 
-    marker.on('dragend', function(e) {
-        const pos = marker.getLatLng();
-        updatePosition(pos.lat, pos.lng);
-    });
+    function goHome() {
+        document.getElementById('map-screen').style.display = 'none';
+        document.getElementById('home-screen').style.display = 'flex';
+        document.getElementById('btn-back').style.display = 'none';
+        document.getElementById('header-title').innerText = 'Kit Secours Terrain';
+    }
 
-    map.on('click', function(e) {
-        marker.setLatLng(e.latlng);
-        updatePosition(e.latlng.lat, e.latlng.lng);
-    });
+    function getGPS(callback) {
+        const status = document.getElementById('status-bar');
+        status.innerText = "Recherche de votre position GPS...";
 
-    function locateUser() {
         if (!navigator.geolocation) {
-            alert("La géolocalisation n'est pas supportée par votre navigateur.");
+            status.innerText = "GPS non supporté par ce navigateur.";
             return;
         }
-        document.getElementById('coords-text').innerText = "Recherche GPS...";
+
         navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const lat = pos.coords.latitude;
-                const lon = pos.coords.longitude;
-                map.setView([lat, lon], 17);
-                marker.setLatLng([lat, lon]);
-                updatePosition(lat, lon);
-            },
+            (pos) => callback(pos.coords.latitude, pos.coords.longitude),
             (err) => {
-                alert("Impossible d'obtenir la position GPS. Vérifiez que la page est bien en HTTPS et le GPS activé.");
-                document.getElementById('coords-text').innerText = "Erreur GPS";
+                status.innerText = "Impossible d'obtenir le GPS. Activez la localisation.";
             },
             { enableHighAccuracy: true, timeout: 10000 }
         );
     }
 
-    function updatePosition(lat, lon) {
-        currentLat = lat.toFixed(5);
-        currentLon = lon.toFixed(5);
-        document.getElementById('coords-text').innerText = `GPS : ${currentLat}, ${currentLon}`;
-        detectCommune(currentLat, currentLon);
-        updateLinks();
-    }
+    // --- RECHERCHES OVERPASS ---
+    function launchSearch(type) {
+        const titles = {
+            atelier: "Atelier & Recharge VAE",
+            ravito: "Ravito",
+            eau: "Point d'eau public"
+        };
+        showMapScreen(titles[type], false);
 
-    // Interrogation d'OpenStreetMap Nominatim pour trouver le code postal, la commune et le secteur
-    function detectCommune(lat, lon) {
-        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`)
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.address) {
-                    const addr = data.address;
-                    const postcode = addr.postcode;
-                    const town = addr.municipality || addr.city || addr.town || addr.village;
-                    
-                    const entite = (postcode && CODES_POSTAUX[postcode]) ? CODES_POSTAUX[postcode].commune : town;
-
-                    const candidats = [
-                        addr.hamlet,
-                        addr.suburb,
-                        addr.quarter,
-                        addr.neighbourhood,
-                        addr.city_district,
-                        addr.village
-                    ];
-                    const secteur = candidats.find(c => c && (!entite || c.toLowerCase() !== entite.toLowerCase())) || entite || "Position détectée";
-
-                    const input = document.getElementById('commune-select');
-                    const secteurEl = document.getElementById('secteur-detecte');
-
-                    secteurEl.innerText = postcode ? `${secteur} (${postcode})` : secteur;
-
-                    if (entite) {
-                        input.value = entite;
-                    }
-                    updateLinks();
-                }
-            })
-            .catch(() => console.log("Erreur détection commune"));
-    }
-
-    function getCommuneEmail(communeName) {
-        for (const [key, email] of Object.entries(COMMUNES_EMAILS)) {
-            if (key.toLowerCase() === communeName.trim().toLowerCase()) {
-                return email;
-            }
-        }
-        return "";
-    }
-
-    function buildMailto(subject, bodyText) {
-        const commune = document.getElementById('commune-select').value || "Commune non précisée";
-        const recipient = getCommuneEmail(commune);
-        const osmLink = `https://www.openstreetmap.org/?mlat=${currentLat}&mlon=${currentLon}#map=18/${currentLat}/${currentLon}`;
-        const fullSubject = `${subject} - ${commune}`;
-        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nSi ce message ne vous est pas directement destiné, merci de le faire suivre au service concerné. \n\nCordialement,`;
-
-        return `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
-    }
-
-    function filtrerCommunes() {
-        const input = document.getElementById('commune-select');
-        const liste = document.getElementById('suggestions');
-        const texte = input.value.trim().toLowerCase();
-
-        liste.innerHTML = '';
-        updateLinks();
-
-        if (!texte) {
-            liste.style.display = 'none';
-            return;
-        }
-
-        const resultats = Object.keys(COMMUNES_EMAILS)
-            .filter(c => c.toLowerCase().startsWith(texte))
-            .sort();
-
-        resultats.forEach(c => {
-            const li = document.createElement('li');
-            li.textContent = c;
-            li.style.padding = '10px 12px';
-            li.style.cursor = 'pointer';
-            li.style.borderBottom = '1px solid #eee';
-            li.onclick = () => {
-                input.value = c;
-                liste.style.display = 'none';
-                updateLinks();
-            };
-            liste.appendChild(li);
+        getGPS((lat, lon) => {
+            initMap(lat, lon);
+            queryOverpass(type, lat, lon);
         });
-
-        liste.style.display = resultats.length ? 'block' : 'none';
     }
 
-    document.addEventListener('click', (e) => {
-        if (e.target.id !== 'commune-select') {
-            document.getElementById('suggestions').style.display = 'none';
+    function queryOverpass(type, lat, lon) {
+        const status = document.getElementById('status-bar');
+        status.innerText = "Recherche des points autour de vous...";
+
+        let queryBody = "";
+        if (type === 'atelier') {
+            queryBody = `
+                node["shop"="bicycle"](around:10000,${lat},${lon});
+                way["shop"="bicycle"](around:10000,${lat},${lon});
+                node["amenity"="bicycle_repair_station"](around:10000,${lat},${lon});
+                node["amenity"="charging_station"]["bicycle"="yes"](around:10000,${lat},${lon});
+            `;
+        } else if (type === 'ravito') {
+            queryBody = `
+                node["shop"~"bakery|supermarket|convenience"](around:10000,${lat},${lon});
+                way["shop"~"bakery|supermarket|convenience"](around:10000,${lat},${lon});
+            `;
+        } else if (type === 'eau') {
+            queryBody = `
+                node["amenity"="drinking_water"](around:5000,${lat},${lon});
+                node["man_made"="water_tap"]["drinking_water"!="no"](around:5000,${lat},${lon});
+            `;
         }
-    });
 
-    function updateLinks() {
-        document.getElementById('link-dechet').href = buildMailto(
-            "Signalement : Dépôt sauvage",
-            "Passant par votre commune, je souhaite vous signaler un dépôt clandestin constaté ce jour."
-        );
-        document.getElementById('link-sentier').href = buildMailto(
-            "Signalement : Obstruction de sentier",
-            "Passant par votre commune, je souhaite vous signaler une obstruction (arbre, végétation, obstacle) rendant le passage difficile ou dangereux."
-        );
-        document.getElementById('link-poubelle').href = buildMailto(
-            "Signalement : Poubelle publique",
-            "Passant par votre commune, je souhaite vous signaler une poubelle publique qui déborde ou qui est endommagée."
-        );
-        document.getElementById('link-noeud').href = buildMailto(
-            "Signalement : Réseau RAVeL",
-            "Passant par votre commune, je souhaite vous signaler un problème constaté sur le réseau RAVeL (revêtement, signalisation, sécurité ou obstacle)."
-        );
-        document.getElementById('link-autre').href = buildMailto(
-            "Signalement citoyen",
-            "Passant par votre commune, je souhaite vous signaler un problème constaté sur l'espace public."
-        );
+        const query = `[out:json][timeout:12];(${queryBody});out center;`;
+
+        fetch("https://overpass-api.de/api/interpreter", {
+            method: "POST",
+            body: query
+        })
+        .then(res => res.json())
+        .then(data => {
+            const elements = data.elements || [];
+            if (elements.length === 0) {
+                status.innerText = "Aucun point trouvé dans ce secteur.";
+                return;
+            }
+            status.innerText = `${elements.length} point(s) trouvé(s) autour de vous.`;
+
+            elements.forEach(el => {
+                const pLat = el.lat || (el.center && el.center.lat);
+                const pLon = el.lon || (el.center && el.center.lon);
+                if (!pLat || !pLon) return;
+
+                const tags = el.tags || {};
+                const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
+                const phone = tags.phone || tags['contact:phone'] || "";
+
+                let popupHtml = `<b>${name}</b>`;
+                if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
+                popupHtml += `<br>`;
+                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
+                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
+
+                L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
+            });
+        })
+        .catch(() => {
+            status.innerText = "Erreur de connexion aux données OpenStreetMap.";
+        });
     }
 
-    // Initialisation des liens au chargement
-    updateLinks();
+    // --- ÉCRAN SECOURS ---
+    function launchSecours() {
+        showMapScreen("Secours", true);
+
+        getGPS((lat, lon) => {
+            initMap(lat, lon);
+            const fLat = lat.toFixed(5);
+            const fLon = lon.toFixed(5);
+
+            document.getElementById('status-bar').innerText = "Position prête pour les secours";
+            document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
+
+            const smsText = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
+            document.getElementById('btn-sms-proche').href = `sms:?body=${encodeURIComponent(smsText)}`;
+
+            // Recherche de l'adresse exacte (rue + commune)
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.address) {
+                        const a = data.address;
+                        const rue = a.road || a.pedestrian || a.path || "Hors voirie nommée";
+                        const ville = a.village || a.town || a.city || a.municipality || "";
+                        document.getElementById('secours-adresse').innerText = ville ? `${rue}, ${ville}` : rue;
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('secours-adresse').innerText = "Adresse non trouvée (utilisez le GPS)";
+                });
+        });
+    }
 </script>
 
 </body>
