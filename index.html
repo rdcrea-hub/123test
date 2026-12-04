@@ -423,15 +423,14 @@
         return "";
     }
 
-    function buildMailto(subject, bodyText) {
+function buildMailto(subject, bodyText) {
         const commune = document.getElementById('commune-select').value || "Commune non précisée";
         const recipient = getCommuneEmail(commune);
         const osmLink = `https://www.openstreetmap.org/?mlat=${currentLat}&mlon=${currentLon}#map=18/${currentLat}/${currentLon}`;
         const fullSubject = `${subject} - ${commune}`;
-        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nPrécisions éventuelles : \n\nCordialement,\n\n--\nMessage généré via Signale-le.be, plateforme citoyenne gratuite et sans publicité.`;
+        const fullBody = `Bonjour,\n\n${bodyText}\n\nLocalisation exacte : ${osmLink}\nCoordonnées GPS : ${currentLat}, ${currentLon}\n\nVous trouverez une photo en pièce jointe.\n\nCordialement,`;
 
         return `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
-   
     }
 
     function updateLinks() {
