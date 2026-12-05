@@ -437,7 +437,18 @@ async function chargerPointsLocaux(type, lat, lon) {
             aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
                 bounds.extend([pLat, pLon]);
 
-                const name = tags.name || (type === 'eau' ? "Point d'eau" : "Point de service");
+                let name = tags.name;
+                if (!name) {
+                    if (type === 'eau') {
+                        name = "Point d'eau";
+                    } else if (tags.amenity === 'charging_station') {
+                        name = "Station de recharge";
+                    } else if (tags.amenity === 'bicycle_repair_station') {
+                        name = "Station de réparation";
+                    } else {
+                        name = "Point de service";
+                    }
+                }
                 const phone = tags.phone || tags['contact:phone'] || "";
 
                 let popupHtml = `<b>${name}</b> <small>(${dist.toFixed(1)} km)</small>`;
