@@ -243,16 +243,48 @@
             flex-direction: column;
             gap: 8px;
         }
+        .secours-row {
+            display: flex;
+            gap: 8px;
+        }
         .btn-call-112 {
-            display: block;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             background: #c0392b;
             color: white;
             text-decoration: none;
-            padding: 13px;
+            padding: 13px 8px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 1.05rem;
+            font-size: 1rem;
+        }
+        .btn-ice {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #2980b9;
+            color: white;
+            border: none;
+            padding: 13px 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .btn-ice-edit {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 2px;
+            align-self: center;
         }
         .btn-sms {
             display: block;
@@ -366,8 +398,12 @@
                 <span id="secours-gps">GPS : --, --</span>
             </div>
             <div class="secours-actions">
-                <a href="tel:112" class="btn-call-112" id="t-call-112">📞 Appeler le 112 (Urgences)</a>
+                <div class="secours-row">
+                    <a href="tel:112" class="btn-call-112" id="t-call-112">📞 112</a>
+                    <button id="btn-ice" onclick="appelerICE()" class="btn-ice">📞 ICE</button>
+                </div>
                 <button id="btn-sms-proche" onclick="envoyerPosition()" class="btn-sms">💬 Envoyer ma position à un proche</button>
+                <button id="btn-ice-edit" onclick="configurerICE()" class="btn-ice-edit">⚙️ Configurer le numéro ICE</button>
             </div>
         </div>
     </div>
@@ -408,7 +444,10 @@
             searchingStreet: "Recherche de la rue...",
             offRoad: "Hors voirie nommée",
             addressNotFound: "Adresse non trouvée (utilisez le GPS)",
-            call112: "📞 Appeler le 112 (Urgences)",
+           call112: "📞 112 (Urgences)",
+callIce: "📞 Contact ICE",
+configIce: "⚙️ Configurer / modifier le numéro ICE",
+promptIce: "Entrez le numéro de téléphone de votre contact d'urgence (ICE) :",
             sendPosBtn: "💬 Envoyer ma position à un proche",
             waitGPS: "Patientez 2 secondes, le GPS cherche encore votre position...",
             shareTitle: "Besoin d'aide - Ma position",
@@ -446,7 +485,10 @@
             searchingStreet: "Straat zoeken...",
             offRoad: "Buiten benoemde weg",
             addressNotFound: "Adres niet gevonden (gebruik GPS)",
-            call112: "📞 Bel 112 (Noodnummer)",
+            call112: "📞 112 (Nood)",
+callIce: "📞 ICE-contact",
+configIce: "⚙️ ICE-nummer instellen / wijzigen",
+promptIce: "Voer het telefoonnummer van uw noodcontact (ICE) in:",
             sendPosBtn: "💬 Stuur mijn locatie naar een naaste",
             waitGPS: "Even geduld, GPS zoekt nog naar uw locatie...",
             shareTitle: "Hulp nodig - Mijn locatie",
@@ -484,7 +526,10 @@
             searchingStreet: "Searching street...",
             offRoad: "Off named road",
             addressNotFound: "Address not found (use GPS)",
-            call112: "📞 Call 112 (Emergency)",
+            call112: "📞 112 (Emergency)",
+callIce: "📞 ICE Contact",
+configIce: "⚙️ Set / edit ICE number",
+promptIce: "Enter your emergency contact (ICE) phone number:",
             sendPosBtn: "💬 Send my location to a contact",
             waitGPS: "Please wait 2 seconds, GPS is still locating...",
             shareTitle: "Need help - My location",
@@ -522,14 +567,35 @@
             searchingStreet: "Straße wird gesucht...",
             offRoad: "Außerhalb benannter Straßen",
             addressNotFound: "Adresse nicht gefunden (GPS nutzen)",
-            call112: "📞 112 anrufen (Notruf)",
+            call112: "📞 112 (Notruf)",
+callIce: "📞 ICE-Kontakt",
+configIce: "⚙️ ICE-Nummer festlegen / ändern",
+promptIce: "Geben Sie die Telefonnummer Ihres Notfallkontakts (ICE) ein:",
             sendPosBtn: "💬 Standort an Kontakt senden",
             waitGPS: "Bitte 2 Sekunden warten, GPS sucht noch...",
             shareTitle: "Hilfe benötigt - Mein Standort",
             smsText: (lat, lon) => `Hilfe benötigt! Hier ist meine genaue Position: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
         }
     };
+function configurerICE() {
+        const actuel = localStorage.getItem('kristomap_ice') || "";
+        const nouveau = prompt(t('promptIce'), actuel);
+        if (nouveau !== null && nouveau.trim() !== "") {
+            localStorage.setItem('kristomap_ice', nouveau.trim());
+            return nouveau.trim();
+        }
+        return null;
+    }
 
+    function appelerICE() {
+        let num = localStorage.getItem('kristomap_ice');
+        if (!num) {
+            num = configurerICE();
+        }
+        if (num) {
+            window.location.href = `tel:${num}`;
+        }
+    }
     let currentLang = localStorage.getItem('kristomap_lang');
     if (!currentLang || !TRANSLATIONS[currentLang]) {
         const navLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
@@ -557,6 +623,8 @@
         document.getElementById('t-install-btn').innerText = t('installBtn');
         document.getElementById('t-call-112').innerText = t('call112');
         document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
+        document.getElementById('btn-ice').innerText = t('callIce');
+                     document.getElementById('btn-ice-edit').innerText = t('configIce');
     }
 
     function setLang(lang) {
