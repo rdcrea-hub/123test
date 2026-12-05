@@ -1,0 +1,16 @@
+{
+  "name": "KristoMap",
+  "short_name": "KristoMap",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#4d4d4d",
+  "theme_color": "#4d4d4d",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

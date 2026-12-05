@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KristoMap</title>
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#4d4d4d">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { box-sizing: border-box; }
@@ -22,13 +24,14 @@
         header {
             background-color: #4d4d4d;
             color: white;
-            padding: 18px 15px 8px 15px;
+            padding: 14px 15px 6px 15px;
             font-weight: 800;
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             letter-spacing: 0.5px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
             max-width: 600px;
             width: 100%;
             margin: 0 auto;
@@ -36,6 +39,9 @@
         #header-title {
             flex: 1;
             text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .btn-back {
             background: rgba(255,255,255,0.2);
@@ -43,11 +49,31 @@
             border: none;
             padding: 6px 12px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: bold;
             cursor: pointer;
             display: none;
             flex-shrink: 0;
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.12);
+            color: #ddd;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 4px 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background: #ffffff;
+            color: #4d4d4d;
+            border-color: #ffffff;
         }
         .container {
             padding: 15px;
@@ -63,8 +89,8 @@
         #home-screen {
             display: flex;
             flex-direction: column;
-            gap: 18px;
-            margin-top: 10px;
+            gap: 16px;
+            margin-top: 6px;
         }
         .card-btn {
             display: flex;
@@ -123,6 +149,39 @@
         .bg-eau     { background: linear-gradient(135deg, #0044ff 0%, #00c6ff 100%); }
         .bg-secours { background: linear-gradient(135deg, #ff0044 0%, #a51c78 100%); }
 
+        /* Bouton d'installation sur l'écran d'accueil */
+        #install-wrapper {
+            margin-top: 6px;
+            text-align: center;
+        }
+        #btn-install {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #btn-install:active {
+            background: rgba(255, 255, 255, 0.22);
+        }
+        #install-help {
+            display: none;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #f1f1f1;
+        }
+
         /* Écran Carte & Résultats */
         #map-screen {
             display: none;
@@ -132,53 +191,53 @@
         #status-bar {
             background: white;
             color: #2c3e50;
-            padding: 10px 12px;
+            padding: 8px 12px;
             border-radius: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-size: 0.9rem;
             font-weight: bold;
             text-align: center;
             box-shadow: 0 1px 3px rgba(0,0,0,0.2);
         }
         #map {
-            height: 55vh;
+            height: 62vh;
             width: 100%;
             border-radius: 10px;
             border: 2px solid #666;
         }
 
-        /* Bloc spécifique Secours */
+        /* Bloc spécifique Secours (compact pour tenir sans scroller) */
         #secours-panel {
             display: none;
             background: white;
             color: #2c3e50;
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
-            margin-top: 12px;
+            margin-top: 8px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
         .info-box {
             background: #fdf2f2;
             border-left: 5px solid #c0392b;
-            padding: 12px 14px;
+            padding: 10px 12px;
             border-radius: 4px;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
         .info-box strong {
             display: block;
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             color: #900;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
         .info-box span {
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: bold;
             color: #333;
         }
         .secours-actions {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .btn-call-112 {
             display: block;
@@ -186,10 +245,10 @@
             background: #c0392b;
             color: white;
             text-decoration: none;
-            padding: 16px;
+            padding: 13px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
         }
         .btn-sms {
             display: block;
@@ -197,10 +256,10 @@
             background: #e67e22;
             color: white;
             text-decoration: none;
-            padding: 16px;
+            padding: 13px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border: none;
             width: 100%;
             cursor: pointer;
@@ -227,6 +286,12 @@
 <header>
     <button id="btn-back" class="btn-back" onclick="goHome()">← Retour</button>
     <span id="header-title">KristoMap</span>
+    <div id="lang-switcher" class="lang-switcher">
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="nl" onclick="setLang('nl')">NL</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+    </div>
 </header>
 
 <div class="container">
@@ -234,8 +299,8 @@
     <div id="home-screen">
         <button class="card-btn bg-atelier" onclick="launchSearch('atelier')">
             <div class="card-text">
-                <div class="card-title">Atelier &amp; Recharge VAE</div>
-                <div class="card-sub">Vélocistes, bornes de réparation, prises</div>
+                <div class="card-title" id="t-atelier-title">Atelier &amp; Recharge VAE</div>
+                <div class="card-sub" id="t-atelier-sub">Vélocistes, bornes de réparation, prises</div>
             </div>
             <div class="icon-circle">
                 <svg viewBox="0 0 24 24">
@@ -246,8 +311,8 @@
 
         <button class="card-btn bg-ravito" onclick="launchSearch('ravito')">
             <div class="card-text">
-                <div class="card-title">Ravito</div>
-                <div class="card-sub">Boulangeries, épiceries, supermarchés</div>
+                <div class="card-title" id="t-ravito-title">Ravito</div>
+                <div class="card-sub" id="t-ravito-sub">Boulangeries, épiceries, supermarchés</div>
             </div>
             <div class="icon-circle">
                 <svg viewBox="0 0 24 24">
@@ -258,8 +323,8 @@
 
         <button class="card-btn bg-eau" onclick="launchSearch('eau')">
             <div class="card-text">
-                <div class="card-title">Point d'eau public</div>
-                <div class="card-sub">Fontaines, robinets, eau potable</div>
+                <div class="card-title" id="t-eau-title">Point d'eau public</div>
+                <div class="card-sub" id="t-eau-sub">Fontaines, robinets, eau potable</div>
             </div>
             <div class="icon-circle">
                 <svg viewBox="0 0 24 24">
@@ -270,8 +335,8 @@
 
         <button class="card-btn bg-secours" onclick="launchSecours()">
             <div class="card-text">
-                <div class="card-title">Secours</div>
-                <div class="card-sub">Ma position exacte, 112 ou SMS à un proche</div>
+                <div class="card-title" id="t-secours-title">Secours</div>
+                <div class="card-sub" id="t-secours-sub">Ma position exacte, 112 ou SMS à un proche</div>
             </div>
             <div class="icon-circle">
                 <svg viewBox="0 0 24 24">
@@ -279,6 +344,11 @@
                 </svg>
             </div>
         </button>
+
+        <div id="install-wrapper">
+            <button id="btn-install" onclick="handleInstallClick()">📲 <span id="t-install-btn">Ajouter à l'écran d'accueil</span></button>
+            <div id="install-help"></div>
+        </div>
     </div>
 
     <!-- ÉCRAN 2 : CARTE + RÉSULTATS OU SECOURS -->
@@ -292,7 +362,7 @@
                 <span id="secours-gps">GPS : --, --</span>
             </div>
             <div class="secours-actions">
-                <a href="tel:112" class="btn-call-112">📞 Appeler le 112 (Urgences)</a>
+                <a href="tel:112" class="btn-call-112" id="t-call-112">📞 Appeler le 112 (Urgences)</a>
                 <button id="btn-sms-proche" onclick="envoyerPosition()" class="btn-sms">💬 Envoyer ma position à un proche</button>
             </div>
         </div>
@@ -301,6 +371,227 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+    const TRANSLATIONS = {
+        fr: {
+            back: "← Retour",
+            atelierTitle: "Atelier & Recharge VAE",
+            atelierSub: "Vélocistes, bornes de réparation, prises",
+            ravitoTitle: "Ravito",
+            ravitoSub: "Boulangeries, épiceries, supermarchés",
+            eauTitle: "Point d'eau public",
+            eauSub: "Fontaines, robinets, eau potable",
+            secoursTitle: "Secours",
+            secoursSub: "Ma position exacte, 112 ou SMS à un proche",
+            installBtn: "Ajouter à l'écran d'accueil",
+            installHelpIOS: "Sur iPhone : appuyez sur <b>Partager</b> (en bas) puis sur <b>Sur l'écran d'accueil</b>.",
+            installHelpOther: "Ouvrez le menu du navigateur (⋮) puis appuyez sur <b>Ajouter à l'écran d'accueil</b>.",
+            locating: "Localisation en cours...",
+            searchingGPS: "Recherche de votre position GPS...",
+            gpsUnsupported: "GPS non supporté par ce navigateur.",
+            gpsError: "Impossible d'obtenir le GPS. Activez la localisation.",
+            loadingPoints: "Chargement des points...",
+            youAreHere: "Vous êtes ici",
+            noPoints: (r) => `Aucun point trouvé dans un rayon de ${r} km.`,
+            pointsFound: (shown, total) => `${shown} point(s) le(s) plus proche(s) affiché(s) (sur ${total}).`,
+            readError: "Erreur : impossible de lire points.json.",
+            defEau: "Point d'eau",
+            defCharge: "Station de recharge",
+            defRepair: "Station de réparation",
+            defService: "Point de service",
+            callBtn: "📞 Appeler",
+            goBtn: "🗺️ Y aller",
+            secoursReady: "Position prête pour les secours",
+            searchingStreet: "Recherche de la rue...",
+            offRoad: "Hors voirie nommée",
+            addressNotFound: "Adresse non trouvée (utilisez le GPS)",
+            call112: "📞 Appeler le 112 (Urgences)",
+            sendPosBtn: "💬 Envoyer ma position à un proche",
+            waitGPS: "Patientez 2 secondes, le GPS cherche encore votre position...",
+            shareTitle: "Besoin d'aide - Ma position",
+            smsText: (lat, lon) => `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS : ${lat}, ${lon})`
+        },
+        nl: {
+            back: "← Terug",
+            atelierTitle: "Fietsenmaker & E-bike laden",
+            atelierSub: "Fietsenwinkels, herstelpalen, laadpunten",
+            ravitoTitle: "Bevoorrading",
+            ravitoSub: "Bakkerijen, buurtwinkels, supermarkten",
+            eauTitle: "Openbaar waterpunt",
+            eauSub: "Fonteinen, kranen, drinkwater",
+            secoursTitle: "Noodhulp",
+            secoursSub: "Exacte locatie, 112 of sms naar naaste",
+            installBtn: "Toevoegen aan startscherm",
+            installHelpIOS: "Op iPhone: tik op <b>Delen</b> (onderaan) en kies <b>Zet op beginscherm</b>.",
+            installHelpOther: "Open het browsermenu (⋮) en tik op <b>Toevoegen aan startscherm</b>.",
+            locating: "Locatie bepalen...",
+            searchingGPS: "GPS-locatie zoeken...",
+            gpsUnsupported: "GPS wordt niet ondersteund door deze browser.",
+            gpsError: "Kan GPS niet ophalen. Schakel locatie in.",
+            loadingPoints: "Punten laden...",
+            youAreHere: "U bent hier",
+            noPoints: (r) => `Geen punten gevonden binnen een straal van ${r} km.`,
+            pointsFound: (shown, total) => `${shown} dichtstbijzijnde punt(en) weergegeven (van ${total}).`,
+            readError: "Fout: kan points.json niet lezen.",
+            defEau: "Waterpunt",
+            defCharge: "Laadstation",
+            defRepair: "Herstelpaal",
+            defService: "Servicepunt",
+            callBtn: "📞 Bellen",
+            goBtn: "🗺️ Route",
+            secoursReady: "Locatie klaar voor hulpdiensten",
+            searchingStreet: "Straat zoeken...",
+            offRoad: "Buiten benoemde weg",
+            addressNotFound: "Adres niet gevonden (gebruik GPS)",
+            call112: "📞 Bel 112 (Noodnummer)",
+            sendPosBtn: "💬 Stuur mijn locatie naar een naaste",
+            waitGPS: "Even geduld, GPS zoekt nog naar uw locatie...",
+            shareTitle: "Hulp nodig - Mijn locatie",
+            smsText: (lat, lon) => `Hulp nodig! Dit is mijn exacte locatie: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
+        },
+        en: {
+            back: "← Back",
+            atelierTitle: "Bike Shop & E-Bike Charge",
+            atelierSub: "Bike shops, repair stations, outlets",
+            ravitoTitle: "Food & Supplies",
+            ravitoSub: "Bakeries, grocery stores, supermarkets",
+            eauTitle: "Public Water Point",
+            eauSub: "Fountains, taps, drinking water",
+            secoursTitle: "Emergency",
+            secoursSub: "Exact location, 112 or SMS to a contact",
+            installBtn: "Add to Home Screen",
+            installHelpIOS: "On iPhone: tap <b>Share</b> (bottom) then <b>Add to Home Screen</b>.",
+            installHelpOther: "Open the browser menu (⋮) and tap <b>Add to Home Screen</b>.",
+            locating: "Locating...",
+            searchingGPS: "Searching for your GPS location...",
+            gpsUnsupported: "GPS not supported by this browser.",
+            gpsError: "Unable to get GPS. Please enable location.",
+            loadingPoints: "Loading points...",
+            youAreHere: "You are here",
+            noPoints: (r) => `No points found within ${r} km.`,
+            pointsFound: (shown, total) => `${shown} closest point(s) shown (out of ${total}).`,
+            readError: "Error: unable to read points.json.",
+            defEau: "Water point",
+            defCharge: "Charging station",
+            defRepair: "Repair station",
+            defService: "Service point",
+            callBtn: "📞 Call",
+            goBtn: "🗺️ Directions",
+            secoursReady: "Location ready for emergency",
+            searchingStreet: "Searching street...",
+            offRoad: "Off named road",
+            addressNotFound: "Address not found (use GPS)",
+            call112: "📞 Call 112 (Emergency)",
+            sendPosBtn: "💬 Send my location to a contact",
+            waitGPS: "Please wait 2 seconds, GPS is still locating...",
+            shareTitle: "Need help - My location",
+            smsText: (lat, lon) => `Need help! Here is my exact location: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
+        },
+        de: {
+            back: "← Zurück",
+            atelierTitle: "Werkstatt & E-Bike-Laden",
+            atelierSub: "Fahrradläden, Reparaturstationen, Steckdosen",
+            ravitoTitle: "Verpflegung",
+            ravitoSub: "Bäckereien, Lebensmittelläden, Supermärkte",
+            eauTitle: "Öffentlicher Wasserpunkt",
+            eauSub: "Brunnen, Wasserhähne, Trinkwasser",
+            secoursTitle: "Notruf",
+            secoursSub: "Genaue Position, 112 oder SMS an Kontakt",
+            installBtn: "Zum Startbildschirm hinzufügen",
+            installHelpIOS: "Auf dem iPhone: Tippen Sie auf <b>Teilen</b> (unten) und dann auf <b>Zum Home-Bildschirm</b>.",
+            installHelpOther: "Öffnen Sie das Browser-Menü (⋮) und tippen Sie auf <b>Zum Startbildschirm hinzufügen</b>.",
+            locating: "Standort wird ermittelt...",
+            searchingGPS: "GPS-Position wird gesucht...",
+            gpsUnsupported: "GPS wird von diesem Browser nicht unterstützt.",
+            gpsError: "GPS nicht verfügbar. Bitte Standort aktivieren.",
+            loadingPoints: "Punkte werden geladen...",
+            youAreHere: "Sie sind hier",
+            noPoints: (r) => `Keine Punkte im Umkreis von ${r} km gefunden.`,
+            pointsFound: (shown, total) => `${shown} nächste(r) Punkt(e) angezeigt (von ${total}).`,
+            readError: "Fehler: points.json konnte nicht gelesen werden.",
+            defEau: "Wasserpunkt",
+            defCharge: "Ladestation",
+            defRepair: "Reparaturstation",
+            defService: "Servicepunkt",
+            callBtn: "📞 Anrufen",
+            goBtn: "🗺️ Route",
+            secoursReady: "Position für Notruf bereit",
+            searchingStreet: "Straße wird gesucht...",
+            offRoad: "Außerhalb benannter Straßen",
+            addressNotFound: "Adresse nicht gefunden (GPS nutzen)",
+            call112: "📞 112 anrufen (Notruf)",
+            sendPosBtn: "💬 Standort an Kontakt senden",
+            waitGPS: "Bitte 2 Sekunden warten, GPS sucht noch...",
+            shareTitle: "Hilfe benötigt - Mein Standort",
+            smsText: (lat, lon) => `Hilfe benötigt! Hier ist meine genaue Position: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
+        }
+    };
+
+    let currentLang = localStorage.getItem('kristomap_lang');
+    if (!currentLang || !TRANSLATIONS[currentLang]) {
+        const navLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+        currentLang = TRANSLATIONS[navLang] ? navLang : 'fr';
+    }
+
+    function t(key) {
+        return TRANSLATIONS[currentLang][key];
+    }
+
+    function applyLanguage() {
+        document.documentElement.lang = currentLang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        });
+        document.getElementById('btn-back').innerText = t('back');
+        document.getElementById('t-atelier-title').innerText = t('atelierTitle');
+        document.getElementById('t-atelier-sub').innerText = t('atelierSub');
+        document.getElementById('t-ravito-title').innerText = t('ravitoTitle');
+        document.getElementById('t-ravito-sub').innerText = t('ravitoSub');
+        document.getElementById('t-eau-title').innerText = t('eauTitle');
+        document.getElementById('t-eau-sub').innerText = t('eauSub');
+        document.getElementById('t-secours-title').innerText = t('secoursTitle');
+        document.getElementById('t-secours-sub').innerText = t('secoursSub');
+        document.getElementById('t-install-btn').innerText = t('installBtn');
+        document.getElementById('t-call-112').innerText = t('call112');
+        document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
+    }
+
+    function setLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('kristomap_lang', lang);
+        applyLanguage();
+    }
+
+    // --- INSTALLATION SUR L'ÉCRAN D'ACCUEIL ---
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    function checkStandalone() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+            document.getElementById('install-wrapper').style.display = 'none';
+        }
+    }
+
+    async function handleInstallClick() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                document.getElementById('install-wrapper').style.display = 'none';
+            }
+            deferredPrompt = null;
+        } else {
+            const help = document.getElementById('install-help');
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            help.innerHTML = isIOS ? t('installHelpIOS') : t('installHelpOther');
+            help.style.display = help.style.display === 'block' ? 'none' : 'block';
+        }
+    }
+
+    // --- LOGIQUE CARTE & DONNÉES ---
     let map = null;
     let userMarker = null;
     let resultsLayer = null;
@@ -309,12 +600,11 @@
     let pointsCache = null;
     let chargementEnCours = null;
 
-    // Préchargement discret de points.json dès l'ouverture de la page
     function prechargerPoints() {
         if (!chargementEnCours) {
             chargementEnCours = fetch('points.json')
                 .then(res => {
-                    if (!res.ok) throw new Error("Fichier points.json introuvable");
+                    if (!res.ok) throw new Error("points.json");
                     return res.json();
                 })
                 .then(data => {
@@ -324,7 +614,12 @@
         }
         return chargementEnCours;
     }
-    window.addEventListener('DOMContentLoaded', prechargerPoints);
+
+    window.addEventListener('DOMContentLoaded', () => {
+        applyLanguage();
+        checkStandalone();
+        prechargerPoints();
+    });
 
     async function activerEcranAllume() {
         if ('wakeLock' in navigator) {
@@ -361,7 +656,7 @@
             weight: 3,
             opacity: 1,
             fillOpacity: 1
-        }).addTo(map).bindPopup("<b>Vous êtes ici</b>").openPopup();
+        }).addTo(map).bindPopup(`<b>${t('youAreHere')}</b>`).openPopup();
 
         setTimeout(() => map.invalidateSize(), 200);
     }
@@ -370,9 +665,10 @@
         document.getElementById('home-screen').style.display = 'none';
         document.getElementById('map-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'block';
+        document.getElementById('lang-switcher').style.display = 'none';
         document.getElementById('header-title').innerText = title;
         document.getElementById('secours-panel').style.display = isSecours ? 'block' : 'none';
-        document.getElementById('map').style.height = isSecours ? '35vh' : '62vh';
+        document.getElementById('map').style.height = isSecours ? '24vh' : '62vh';
     }
 
     function goHome() {
@@ -380,28 +676,28 @@
         document.getElementById('map-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'none';
+        document.getElementById('lang-switcher').style.display = 'flex';
         document.getElementById('header-title').innerText = 'KristoMap';
     }
 
     function getGPS(callback) {
         const status = document.getElementById('status-bar');
-        status.innerText = "Recherche de votre position GPS...";
+        status.innerText = t('searchingGPS');
 
         if (!navigator.geolocation) {
-            status.innerText = "GPS non supporté par ce navigateur.";
+            status.innerText = t('gpsUnsupported');
             return;
         }
 
         navigator.geolocation.getCurrentPosition(
             (pos) => callback(pos.coords.latitude, pos.coords.longitude),
-            (err) => {
-                status.innerText = "Impossible d'obtenir le GPS. Activez la localisation.";
+            () => {
+                status.innerText = t('gpsError');
             },
             { enableHighAccuracy: true, timeout: 10000 }
         );
     }
 
-    // Calcul de distance en km (formule Haversine)
     function distanceKm(lat1, lon1, lat2, lon2) {
         const R = 6371;
         const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -412,12 +708,11 @@
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // --- RECHERCHE DANS POINTS.JSON ---
     function launchSearch(type) {
         const titles = {
-            atelier: "Atelier & Recharge VAE",
-            ravito: "Ravito",
-            eau: "Point d'eau public"
+            atelier: t('atelierTitle'),
+            ravito: t('ravitoTitle'),
+            eau: t('eauTitle')
         };
         showMapScreen(titles[type], false);
 
@@ -429,14 +724,14 @@
 
     async function chargerPointsLocaux(type, lat, lon) {
         const status = document.getElementById('status-bar');
-        status.innerText = "Chargement des points...";
+        status.innerText = t('loadingPoints');
 
         try {
             if (!pointsCache) {
                 await prechargerPoints();
             }
 
-            const rayonMax = 10; // Rayon max 10 km
+            const rayonMax = 10;
             const deltaLat = 0.1;
             const deltaLon = 0.15;
             const resultats = [];
@@ -473,11 +768,10 @@
             });
 
             if (resultats.length === 0) {
-                status.innerText = `Aucun point trouvé dans un rayon de ${rayonMax} km.`;
+                status.innerText = t('noPoints')(rayonMax);
                 return;
             }
 
-            // On trie du plus proche au plus loin, et on garde les 12 plus proches max
             resultats.sort((a, b) => a.dist - b.dist);
             const aAfficher = resultats.slice(0, 12);
 
@@ -489,13 +783,13 @@
                 let name = tags.name;
                 if (!name) {
                     if (type === 'eau') {
-                        name = "Point d'eau";
+                        name = t('defEau');
                     } else if (tags.amenity === 'charging_station') {
-                        name = "Station de recharge";
+                        name = t('defCharge');
                     } else if (tags.amenity === 'bicycle_repair_station') {
-                        name = "Station de réparation";
+                        name = t('defRepair');
                     } else {
-                        name = "Point de service";
+                        name = t('defService');
                     }
                 }
                 const phone = tags.phone || tags['contact:phone'] || "";
@@ -503,62 +797,64 @@
                 let popupHtml = `<b>${name}</b> <small>(${dist.toFixed(1)} km)</small>`;
                 if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
                 popupHtml += `<br>`;
-                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">📞 Appeler</a>`;
-                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">🗺️ Y aller</a>`;
+                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">${t('callBtn')}</a>`;
+                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
 
                 L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
             });
 
-            status.innerText = `${aAfficher.length} point(s) le(s) plus proche(s) affiché(s) (sur ${resultats.length}).`;
+            status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
             setTimeout(() => {
                 map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
             }, 250);
 
         } catch (e) {
-            status.innerText = "Erreur : impossible de lire points.json.";
+            status.innerText = t('readError');
         }
     }
 
     // --- ÉCRAN SECOURS ---
     function launchSecours() {
-        showMapScreen("Secours", true);
+        showMapScreen(t('secoursTitle'), true);
         activerEcranAllume();
+        document.getElementById('secours-adresse').innerText = t('searchingStreet');
+        document.getElementById('secours-gps').innerText = "GPS : --, --";
 
         getGPS((lat, lon) => {
             initMap(lat, lon);
             const fLat = lat.toFixed(5);
             const fLon = lon.toFixed(5);
 
-            document.getElementById('status-bar').innerText = "Position prête pour les secours";
+            document.getElementById('status-bar').innerText = t('secoursReady');
             document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
 
-            dernierTexteSecours = `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${fLat}&mlon=${fLon}#map=18/${fLat}/${fLon} (GPS : ${fLat}, ${fLon})`;
+            dernierTexteSecours = t('smsText')(fLat, fLon);
 
-            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}`)
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}&accept-language=${currentLang}`)
                 .then(res => res.json())
                 .then(data => {
                     if (data && data.address) {
                         const a = data.address;
-                        const rue = a.road || a.pedestrian || a.path || "Hors voirie nommée";
+                        const rue = a.road || a.pedestrian || a.path || t('offRoad');
                         const numero = a.house_number ? ` ${a.house_number}` : "";
                         const ville = a.village || a.town || a.city || a.municipality || "";
                         document.getElementById('secours-adresse').innerText = ville ? `${rue}${numero}, ${ville}` : `${rue}${numero}`;
                     }
                 })
                 .catch(() => {
-                    document.getElementById('secours-adresse').innerText = "Adresse non trouvée (utilisez le GPS)";
+                    document.getElementById('secours-adresse').innerText = t('addressNotFound');
                 });
         });
     }
 
     function envoyerPosition() {
         if (!dernierTexteSecours) {
-            alert("Patientez 2 secondes, le GPS cherche encore votre position...");
+            alert(t('waitGPS'));
             return;
         }
         if (navigator.share) {
             navigator.share({
-                title: "Besoin d'aide - Ma position",
+                title: t('shareTitle'),
                 text: dernierTexteSecours
             }).catch(() => {});
         } else {
