@@ -10,17 +10,18 @@
     <meta name="theme-color" content="#4d4d4d">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        .footer-credit {
-            text-align: center;
-            font-size: 12px;
-            color: #ffffff;
-            margin-top: 20px;
-            padding-bottom: 15px;
-        }
-        .footer-credit a {
-            color: #ffffff;
-            text-decoration: underline;
-        }
+.footer-credit {
+  text-align: center;
+  font-size: 12px;
+  color: #ffffff;
+  margin-top: 20px;
+  padding-bottom: 15px;
+}
+
+.footer-credit a {
+  color: #ffffff;
+  text-decoration: underline;
+}
         * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -96,7 +97,7 @@
             flex-direction: column;
         }
 
-        /* Écran d'accueil : gros boutons pilules */
+        /* Écran d'accueil : 4 gros boutons pilules */
         #home-screen {
             display: flex;
             flex-direction: column;
@@ -148,16 +149,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-           .icon-circle {
-            width: 60px;
-            height: 60px;
-            min-width: 60px;
-            background-color: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px #4d4d4d, 0 3px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
         }
         .icon-circle svg {
             width: 32px;
@@ -169,7 +161,6 @@
         .bg-ravito  { background: linear-gradient(135deg, #3ee981 0%, #1ce8d5 100%); }
         .bg-eau     { background: linear-gradient(135deg, #0044ff 0%, #00c6ff 100%); }
         .bg-secours { background: linear-gradient(135deg, #ff0044 0%, #a51c78 100%); }
-        .bg-proposer { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
 
         /* Bouton d'installation sur l'écran d'accueil */
         #install-wrapper {
@@ -179,18 +170,18 @@
         }
         #btn-install {
             background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            height: 58px;
-            padding: 0 24px;
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    height: 58px;
+    padding: 0 24px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
         }
         #btn-install:active {
             background: rgba(255, 255, 255, 0.22);
@@ -231,7 +222,7 @@
             border: 2px solid #666;
         }
 
-        /* Bloc spécifique Secours */
+        /* Bloc spécifique Secours (compact pour tenir sans scroller) */
         #secours-panel {
             display: none;
             background: white;
@@ -336,86 +327,6 @@
             font-weight: bold;
         }
         .popup-btn.tel { background: #27ae60; }
-
-        /* Modale pour proposer un lieu */
-        .suggest-modal {
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.65);
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-        .suggest-content {
-            background: #ffffff;
-            color: #222222;
-            padding: 20px;
-            border-radius: 14px;
-            width: 90%;
-            max-width: 380px;
-            position: relative;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-        .suggest-content h3 {
-            margin-top: 0;
-            margin-bottom: 15px;
-            font-size: 1.15rem;
-            color: #2c3e50;
-        }
-        .suggest-close {
-            position: absolute;
-            right: 15px;
-            top: 10px;
-            font-size: 26px;
-            line-height: 1;
-            color: #666;
-            cursor: pointer;
-        }
-        .suggest-step { margin-bottom: 15px; }
-        .suggest-step label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            color: #333;
-        }
-        .suggest-loc-buttons { display: flex; gap: 8px; }
-        .suggest-loc-buttons button {
-            flex: 1;
-            padding: 10px 8px;
-            cursor: pointer;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            background: #f4f4f4;
-            color: #222;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-        .suggest-loc-buttons button:hover { background: #e2e2e2; }
-        .loc-status { margin-top: 6px; font-size: 0.8rem; color: #555; font-weight: 500; }
-        .suggest-step select, .suggest-step input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-        .btn-send-mail {
-            width: 100%;
-            padding: 12px;
-            background: #6d28d9;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        .btn-send-mail:disabled { background: #aaa; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -482,19 +393,6 @@
             </div>
         </button>
 
-        <!-- 5e BOUTON : PROPOSER UN LIEU -->
-        <button class="card-btn bg-proposer" onclick="openSuggestModal()">
-            <div class="card-text">
-                <div class="card-title" id="t-proposer-title">Proposer un lieu</div>
-                <div class="card-sub" id="t-proposer-sub">Magasin vélo, borne, boulangerie, eau...</div>
-            </div>
-            <div class="icon-circle">
-                <svg viewBox="0 0 24 24">
-                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-                </svg>
-            </div>
-        </button>
-
         <div id="install-wrapper">
             <button id="btn-install" onclick="handleInstallClick()">📲 <span id="t-install-btn">Ajouter à l'écran d'accueil</span></button>
             <div id="install-help"></div>
@@ -521,45 +419,6 @@
             </div>
         </div>
     </div>
-</div>
-
-<!-- MODALE POUR PROPOSER UN POINT MANQUANT -->
-<div id="suggestModal" class="suggest-modal">
-  <div class="suggest-content">
-    <span id="closeSuggest" class="suggest-close">&times;</span>
-    <h3>Proposer un lieu manquant</h3>
-    
-    <div class="suggest-step">
-      <label>1. Où se situe ce lieu ?</label>
-      <div class="suggest-loc-buttons">
-        <button type="button" id="btnUseGps">📍 Ma position GPS</button>
-        <button type="button" id="btnPickMap">🗺️ Pointer sur la carte</button>
-      </div>
-      <div id="locStatus" class="loc-status">Aucune position sélectionnée</div>
-    </div>
-
-    <div class="suggest-step">
-      <label for="poiType">2. Type de point :</label>
-      <select id="poiType">
-        <option value="Magasin vélo">Magasin vélo</option>
-        <option value="Borne de recharge">Borne de recharge</option>
-        <option value="Boulangerie">Boulangerie</option>
-        <option value="Point d'eau">Point d'eau</option>
-        <option value="Café / Ravito">Café / Ravito</option>
-        <option value="Épicerie / Station">Épicerie / Station-service</option>
-        <option value="Autre">Autre</option>
-      </select>
-    </div>
-
-    <div class="suggest-step">
-      <label for="poiName">3. Nom du lieu (et remarque éventuelle) :</label>
-      <input type="text" id="poiName" placeholder="Ex: Vélo Passion, Boulangerie Dupont...">
-    </div>
-<div style="background: #fef3c7; color: #92400e; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
-  📸 <b>Pensez à joindre une photo</b> dans l'e-mail qui va s'ouvrir !
-</div>
-    <button type="button" id="btnSendMail" class="btn-send-mail" disabled>✉️ Préparer l'e-mail</button>
-  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -597,10 +456,10 @@
             searchingStreet: "Recherche de la rue...",
             offRoad: "Hors voirie nommée",
             addressNotFound: "Adresse non trouvée (utilisez le GPS)",
-            call112: "📞 112 (Urgences)",
-            callIce: "📞 Contact ICE",
-            configIce: "⚙️ Configurer / modifier le numéro ICE",
-            promptIce: "Entrez le numéro de téléphone de votre contact d'urgence (ICE) :",
+           call112: "📞 112 (Urgences)",
+callIce: "📞 Contact ICE",
+configIce: "⚙️ Configurer / modifier le numéro ICE",
+promptIce: "Entrez le numéro de téléphone de votre contact d'urgence (ICE) :",
             sendPosBtn: "💬 Envoyer ma position à un proche",
             waitGPS: "Patientez 2 secondes, le GPS cherche encore votre position...",
             shareTitle: "Besoin d'aide - Ma position",
@@ -639,9 +498,9 @@
             offRoad: "Buiten benoemde weg",
             addressNotFound: "Adres niet gevonden (gebruik GPS)",
             call112: "📞 112 (Nood)",
-            callIce: "📞 ICE-contact",
-            configIce: "⚙️ ICE-nummer instellen / wijzigen",
-            promptIce: "Voer het telefoonnummer van uw noodcontact (ICE) in:",
+callIce: "📞 ICE-contact",
+configIce: "⚙️ ICE-nummer instellen / wijzigen",
+promptIce: "Voer het telefoonnummer van uw noodcontact (ICE) in:",
             sendPosBtn: "💬 Stuur mijn locatie naar een naaste",
             waitGPS: "Even geduld, GPS zoekt nog naar uw locatie...",
             shareTitle: "Hulp nodig - Mijn locatie",
@@ -680,9 +539,9 @@
             offRoad: "Off named road",
             addressNotFound: "Address not found (use GPS)",
             call112: "📞 112 (Emergency)",
-            callIce: "📞 ICE Contact",
-            configIce: "⚙️ Set / edit ICE number",
-            promptIce: "Enter your emergency contact (ICE) phone number:",
+callIce: "📞 ICE Contact",
+configIce: "⚙️ Set / edit ICE number",
+promptIce: "Enter your emergency contact (ICE) phone number:",
             sendPosBtn: "💬 Send my location to a contact",
             waitGPS: "Please wait 2 seconds, GPS is still locating...",
             shareTitle: "Need help - My location",
@@ -721,17 +580,16 @@
             offRoad: "Außerhalb benannter Straßen",
             addressNotFound: "Adresse nicht gefunden (GPS nutzen)",
             call112: "📞 112 (Notruf)",
-            callIce: "📞 ICE-Kontakt",
-            configIce: "⚙️ ICE-Nummer festlegen / ändern",
-            promptIce: "Geben Sie die Telefonnummer Ihres Notfallkontakts (ICE) ein:",
+callIce: "📞 ICE-Kontakt",
+configIce: "⚙️ ICE-Nummer festlegen / ändern",
+promptIce: "Geben Sie die Telefonnummer Ihres Notfallkontakts (ICE) ein:",
             sendPosBtn: "💬 Standort an Kontakt senden",
             waitGPS: "Bitte 2 Sekunden warten, GPS sucht noch...",
             shareTitle: "Hilfe benötigt - Mein Standort",
             smsText: (lat, lon) => `Hilfe benötigt! Hier ist meine genaue Position: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
         }
     };
-
-    function configurerICE() {
+function configurerICE() {
         const actuel = localStorage.getItem('kristomap_ice') || "";
         const nouveau = prompt(t('promptIce'), actuel);
         if (nouveau !== null && nouveau.trim() !== "") {
@@ -750,7 +608,6 @@
             window.location.href = `tel:${num}`;
         }
     }
-
     let currentLang = localStorage.getItem('kristomap_lang');
     if (!currentLang || !TRANSLATIONS[currentLang]) {
         const navLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
@@ -779,7 +636,7 @@
         document.getElementById('t-call-112').innerText = t('call112');
         document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
         document.getElementById('btn-ice').innerText = t('callIce');
-        document.getElementById('btn-ice-edit').innerText = t('configIce');
+                     document.getElementById('btn-ice-edit').innerText = t('configIce');
     }
 
     function setLang(lang) {
@@ -870,21 +727,6 @@
                 maxZoom: 19
             }).addTo(map);
             resultsLayer = L.layerGroup().addTo(map);
-
-            // Écouteur pour le mode "Pointer sur la carte"
-            map.on('click', (e) => {
-                if (!pickingMode) return;
-                pickingMode = false;
-                document.getElementById('map').style.cursor = '';
-
-                selectedCoords = {
-                    lat: e.latlng.lat.toFixed(5),
-                    lon: e.latlng.lng.toFixed(5)
-                };
-                locStatus.textContent = `✅ Point sélectionné (${selectedCoords.lat}, ${selectedCoords.lon})`;
-                btnSendMail.disabled = false;
-                modal.style.display = 'flex';
-            });
         } else {
             map.setView([lat, lon], 14);
             resultsLayer.clearLayers();
@@ -914,10 +756,6 @@
     }
 
     function goHome() {
-        pickingMode = false;
-        if (document.getElementById('map')) {
-            document.getElementById('map').style.cursor = '';
-        }
         desactiverEcranAllume();
         document.getElementById('map-screen').style.display = 'none';
         document.getElementById('home-screen').style.display = 'flex';
@@ -1022,21 +860,21 @@
             const aAfficher = resultats.slice(0, 12);
 
             const bounds = L.latLngBounds([[lat, lon]]);
-            function creerIconeCouleur(couleur) {
-                return L.divIcon({
-                    className: "custom-pin",
-                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="28" height="42">
-                             <path fill="${couleur}" stroke="#ffffff" stroke-width="1.5" d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z"/>
-                             <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
-                           </svg>`,
-                    iconSize: [28, 42],
-                    iconAnchor: [14, 42],
-                    popupAnchor: [0, -38]
-                });
-            }
+function creerIconeCouleur(couleur) {
+  return L.divIcon({
+    className: "custom-pin",
+    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="28" height="42">
+             <path fill="${couleur}" stroke="#ffffff" stroke-width="1.5" d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z"/>
+             <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
+           </svg>`,
+    iconSize: [28, 42],
+    iconAnchor: [14, 42],
+    popupAnchor: [0, -38]
+  });
+}
 
-            const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes
-            const iconeAtelier = creerIconeCouleur("#e67e22");  // Orange pour les ateliers
+const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes
+const iconeAtelier = creerIconeCouleur("#e67e22");  // Orange pour les ateliers
             aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
                 bounds.extend([pLat, pLon]);
 
@@ -1061,9 +899,9 @@
                 popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
 
                 const estRecharge = tags.amenity === 'charging_station';
-                const iconeChoisie = estRecharge ? iconeRecharge : iconeAtelier;
+const iconeChoisie = estRecharge ? iconeRecharge : iconeAtelier;
 
-                L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
+L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
             });
 
             status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
@@ -1124,100 +962,10 @@
             window.location.href = `sms:?body=${encodeURIComponent(dernierTexteSecours)}`;
         }
     }
-
-    // --- LOGIQUE PROPOSER UN LIEU ---
-    const MON_EMAIL = "contact.rdcrea@gmail.com";
-    let selectedCoords = null;
-    let pickingMode = false;
-
-    const modal = document.getElementById("suggestModal");
-    const locStatus = document.getElementById("locStatus");
-    const btnSendMail = document.getElementById("btnSendMail");
-
-    function openSuggestModal() {
-        modal.style.display = "flex";
-    }
-
-    document.getElementById("closeSuggest").onclick = () => {
-        modal.style.display = "none";
-    };
-
-    // Option 1 : Position GPS actuelle
-    document.getElementById("btnUseGps").onclick = () => {
-        locStatus.textContent = "Recherche de la position GPS...";
-        if (!navigator.geolocation) {
-            locStatus.textContent = "❌ GPS non supporté. Utilisez la carte.";
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                selectedCoords = {
-                    lat: pos.coords.latitude.toFixed(5),
-                    lon: pos.coords.longitude.toFixed(5)
-                };
-                locStatus.textContent = `✅ Position enregistrée (${selectedCoords.lat}, ${selectedCoords.lon})`;
-                btnSendMail.disabled = false;
-            },
-            () => {
-                locStatus.textContent = "❌ Impossible d'accéder au GPS. Utilisez la carte.";
-            },
-            { enableHighAccuracy: true, timeout: 10000 }
-        );
-    };
-
-    // Option 2 : Pointer sur la carte
-    document.getElementById("btnPickMap").onclick = () => {
-        modal.style.display = "none";
-        pickingMode = true;
-        showMapScreen("Pointer le lieu sur la carte", false);
-        document.getElementById("status-bar").innerText = "👆 Cliquez sur la carte à l'endroit exact du lieu manquant";
-
-        if (!map) {
-            initMap(50.55, 5.45);
-            map.setZoom(10);
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        if (pickingMode) {
-                            initMap(pos.coords.latitude, pos.coords.longitude);
-                        }
-                    },
-                    () => {},
-                    { timeout: 4000 }
-                );
-            }
-        } else {
-            setTimeout(() => map.invalidateSize(), 200);
-        }
-        document.getElementById("map").style.cursor = "crosshair";
-    };
-
-    // Génération du mailto
-    btnSendMail.onclick = () => {
-        if (!selectedCoords) return;
-
-        const type = document.getElementById("poiType").value;
-        const nom = document.getElementById("poiName").value.trim() || "Non précisé";
-        const osmLink = `https://www.openstreetmap.org/?mlat=${selectedCoords.lat}&mlon=${selectedCoords.lon}#map=18/${selectedCoords.lat}/${selectedCoords.lon}`;
-
-        const subject = encodeURIComponent(`[KristoMap] Ajout d'un point manquant : ${type}`);
-       const body = encodeURIComponent(
-            `Bonjour,\n\n` +
-            `Je désire vous proposer l'ajout de ce point manquant sur la carte :\n\n` +
-            `- Type de point : ${type}\n` +
-            `- Nom / Remarque : ${nom}\n` +
-            `- Coordonnées : ${selectedCoords.lat}, ${selectedCoords.lon}\n\n` +
-            `📸 Vous pouvez joindre une photo à cet e-mail si possible.\n\n` +
-            `Lien direct pour l'ajouter sur OpenStreetMap :\n${osmLink}\n`
-        );
-
-        window.location.href = `mailto:${MON_EMAIL}?subject=${subject}&body=${body}`;
-        modal.style.display = "none";
-    };
 </script>
-
 <footer class="footer-credit">
-  Création RDcréa
+  Création RDcréa • 
+  <a href="mailto:contact.rdcrea@gmail.com?subject=Erreur%20KristoMap">Signaler une erreur</a>
 </footer>
 </body>
 </html>
