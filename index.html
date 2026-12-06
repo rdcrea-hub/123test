@@ -1190,12 +1190,13 @@
         const osmLink = `https://www.openstreetmap.org/?mlat=${selectedCoords.lat}&mlon=${selectedCoords.lon}#map=18/${selectedCoords.lat}/${selectedCoords.lon}`;
 
         const subject = encodeURIComponent(`[KristoMap] Ajout d'un point manquant : ${type}`);
-        const body = encodeURIComponent(
+       const body = encodeURIComponent(
             `Bonjour,\n\n` +
             `Je désire vous proposer l'ajout de ce point manquant sur la carte :\n\n` +
             `- Type de point : ${type}\n` +
             `- Nom / Remarque : ${nom}\n` +
             `- Coordonnées : ${selectedCoords.lat}, ${selectedCoords.lon}\n\n` +
+            `📸 Vous pouvez joindre une photo à cet e-mail si possible.\n\n` +
             `Lien direct pour l'ajouter sur OpenStreetMap :\n${osmLink}\n`
         );
 
