@@ -597,8 +597,13 @@
             sendPosBtn: "💬 Envoyer ma position à un proche",
             waitGPS: "Patientez 2 secondes, le GPS cherche encore votre position...",
             shareTitle: "Besoin d'aide - Ma position",
-            smsText: (lat, lon) => `Besoin d'aide ! Voici ma position exacte : https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS : ${lat}, ${lon})`
-        },
+            smsText: (lat, lon, adresse) => {
+    const ligneAdresse = adresse ? `Adresse : ${adresse}\n` : "";
+    return `Besoin d'aide ! Voici ma position exacte :\n` +
+           `${ligneAdresse}` +
+           `GPS : ${lat}, ${lon}\n` +
+           `Itinéraire GPS : https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+},
         nl: {
             back: "← Terug",
             atelierTitle: "Fietsenmaker & E-bike laden",
@@ -638,7 +643,12 @@
             sendPosBtn: "💬 Stuur mijn locatie naar een naaste",
             waitGPS: "Even geduld, GPS zoekt nog naar uw locatie...",
             shareTitle: "Hulp nodig - Mijn locatie",
-            smsText: (lat, lon) => `Hulp nodig! Dit is mijn exacte locatie: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
+            smsText: (lat, lon, adresse) => {
+    const ligneAdresse = adresse ? `Adres: ${adresse}\n` : "";
+    return `Hulp nodig! Dit is mijn exacte locatie:\n` +
+           `${ligneAdresse}` +
+           `GPS: ${lat}, ${lon}\n` +
+           `GPS-route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;`
         },
         en: {
             back: "← Back",
@@ -679,7 +689,12 @@
             sendPosBtn: "💬 Send my location to a contact",
             waitGPS: "Please wait 2 seconds, GPS is still locating...",
             shareTitle: "Need help - My location",
-            smsText: (lat, lon) => `Need help! Here is my exact location: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
+            smsText: (lat, lon, adresse) => {
+    const ligneAdresse = adresse ? `Address: ${adresse}\n` : "";
+    return `Need help! Here is my exact location:\n` +
+           `${ligneAdresse}` +
+           `GPS: ${lat}, ${lon}\n` +
+           `GPS directions: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;`
         },
         de: {
             back: "← Zurück",
@@ -720,8 +735,13 @@
             sendPosBtn: "💬 Standort an Kontakt senden",
             waitGPS: "Bitte 2 Sekunden warten, GPS sucht noch...",
             shareTitle: "Hilfe benötigt - Mein Standort",
-            smsText: (lat, lon) => `Hilfe benötigt! Hier ist meine genaue Position: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon} (GPS: ${lat}, ${lon})`
-        }
+            smsText: (lat, lon, adresse) => {
+    const ligneAdresse = adresse ? `Adresse: ${adresse}\n` : "";
+    return `Hilfe benötigt! Hier ist meine genaue Position:\n` +
+           `${ligneAdresse}` +
+           `GPS: ${lat}, ${lon}\n` +
+           `GPS-Route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+}
     };
 
     function configurerICE() {
@@ -1094,7 +1114,9 @@
                         const rue = a.road || a.pedestrian || a.path || t('offRoad');
                         const numero = a.house_number ? ` ${a.house_number}` : "";
                         const ville = a.village || a.town || a.city || a.municipality || "";
-                        document.getElementById('secours-adresse').innerText = ville ? `${rue}${numero}, ${ville}` : `${rue}${numero}`;
+                        const adresseTrouvee = ville ? `${rue}${numero}, ${ville}` : `${rue}${numero}`;
+document.getElementById('secours-adresse').innerText = adresseTrouvee;
+dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
                     }
                 })
                 .catch(() => {
