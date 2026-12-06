@@ -518,10 +518,10 @@
 <div id="suggestModal" class="suggest-modal">
   <div class="suggest-content">
     <span id="closeSuggest" class="suggest-close">&times;</span>
-    <h3>Proposer un lieu manquant</h3>
+    <h3 id="t-modal-title">Proposer un lieu manquant</h3>
     
     <div class="suggest-step">
-      <label>1. Où se situe ce lieu ?</label>
+      <label id="t-modal-step1">1. Où se situe ce lieu ?</label>
       <div class="suggest-loc-buttons">
         <button type="button" id="btnUseGps">📍 Ma position GPS</button>
         <button type="button" id="btnPickMap">🗺️ Pointer sur la carte</button>
@@ -530,24 +530,24 @@
     </div>
 
     <div class="suggest-step">
-      <label for="poiType">2. Type de point :</label>
+      <label for="poiType" id="t-modal-step2">2. Type de point :</label>
       <select id="poiType">
-        <option value="Magasin vélo">Magasin vélo</option>
-        <option value="Borne de recharge">Borne de recharge</option>
-        <option value="Boulangerie">Boulangerie</option>
-        <option value="Point d'eau">Point d'eau</option>
-        <option value="Café / Ravito">Café / Ravito</option>
-        <option value="Épicerie / Station">Épicerie / Station-service</option>
-        <option value="Autre">Autre</option>
+        <option value="Magasin vélo" id="t-opt-velo">Magasin vélo</option>
+        <option value="Borne de recharge" id="t-opt-borne">Borne de recharge</option>
+        <option value="Boulangerie" id="t-opt-boulangerie">Boulangerie</option>
+        <option value="Point d'eau" id="t-opt-eau">Point d'eau</option>
+        <option value="Café / Ravito" id="t-opt-cafe">Café / Ravito</option>
+        <option value="Épicerie / Station" id="t-opt-epicerie">Épicerie / Station-service</option>
+        <option value="Autre" id="t-opt-autre">Autre</option>
       </select>
     </div>
 
     <div class="suggest-step">
-      <label for="poiName">3. Nom du lieu (et remarque éventuelle) :</label>
+      <label for="poiName" id="t-modal-step3">3. Nom du lieu (et remarque éventuelle) :</label>
       <input type="text" id="poiName" placeholder="Ex: Vélo Passion, Boulangerie Dupont...">
     </div>
 
-    <div style="background: #fef3c7; color: #92400e; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
+    <div id="t-modal-photo" style="background: #fef3c7; color: #92400e; padding: 8px 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
       📸 <b>Pensez à joindre une photo</b> dans l'e-mail qui va s'ouvrir !
     </div>
 
@@ -568,6 +568,25 @@
             eauSub: "Fontaines, robinets, eau potable",
             secoursTitle: "Secours",
             secoursSub: "Ma position exacte, 112 ou SMS à un proche",
+            proposerTitle: "Proposer un lieu",
+            proposerSub: "Magasin vélo, borne, boulangerie, eau...",
+            modalTitle: "Proposer un lieu manquant",
+modalStep1: "1. Où se situe ce lieu ?",
+            btnGps: "📍 Ma position GPS",
+            btnPick: "🗺️ Pointer sur la carte",
+            locNone: "Aucune position sélectionnée",
+            modalStep2: "2. Type de point :",
+            optVelo: "Magasin vélo",
+            optBorne: "Borne de recharge",
+            optBoulangerie: "Boulangerie",
+            optEau: "Point d'eau",
+            optCafe: "Café / Ravito",
+            optEpicerie: "Épicerie / Station-service",
+            optAutre: "Autre",
+            modalStep3: "3. Nom du lieu (et remarque éventuelle) :",
+            modalPlaceholder: "Ex: Vélo Passion, Boulangerie Dupont...",
+            modalPhoto: "📸 <b>Pensez à joindre une photo</b> dans l'e-mail qui va s'ouvrir !",
+            btnMail: "✉️ Préparer l'e-mail",
             installBtn: "Ajouter à l'écran d'accueil",
             installHelpIOS: "Sur iPhone : appuyez sur <b>Partager</b> (en bas) puis sur <b>Sur l'écran d'accueil</b>.",
             installHelpOther: "Ouvrez le menu du navigateur (⋮) puis appuyez sur <b>Ajouter à l'écran d'accueil</b>.",
@@ -615,6 +634,25 @@
             eauSub: "Fonteinen, kranen, drinkwater",
             secoursTitle: "Noodhulp",
             secoursSub: "Exacte locatie, 112 of sms naar naaste",
+proposerTitle: "Een plaats voorstellen",
+            proposerSub: "Fietsenwinkel, laadpaal, bakkerij, water...",
+            modalTitle: "Een ontbrekende plaats voorstellen",
+            modalStep1: "1. Waar bevindt deze plaats zich?",
+            btnGps: "📍 Mijn GPS-locatie",
+            btnPick: "🗺️ Aanduiden op de kaart",
+            locNone: "Geen locatie geselecteerd",
+            modalStep2: "2. Type punt:",
+            optVelo: "Fietsenwinkel",
+            optBorne: "Laadpaal",
+            optBoulangerie: "Bakkerij",
+            optEau: "Waterpunt",
+            optCafe: "Café / Bevoorrading",
+            optEpicerie: "Buurtwinkel / Tankstation",
+            optAutre: "Andere",
+            modalStep3: "3. Naam van de plaats (en eventuele opmerking):",
+            modalPlaceholder: "Bijv: Fietsen Janssens, Bakkerij...",
+            modalPhoto: "📸 <b>Vergeet niet een foto bij te voegen</b> in de e-mail die zo opent!",
+            btnMail: "✉️ E-mail voorbereiden",
             installBtn: "Toevoegen aan startscherm",
             installHelpIOS: "Op iPhone: tik op <b>Delen</b> (onderaan) en kies <b>Zet op beginscherm</b>.",
             installHelpOther: "Open het browsermenu (⋮) en tik op <b>Toevoegen aan startscherm</b>.",
@@ -662,6 +700,25 @@
             eauSub: "Fountains, taps, drinking water",
             secoursTitle: "Emergency",
             secoursSub: "Exact location, 112 or SMS to a contact",
+proposerTitle: "Suggest a place",
+            proposerSub: "Bike shop, charger, bakery, water...",
+            modalTitle: "Suggest a missing place",
+            modalStep1: "1. Where is this place located?",
+            btnGps: "📍 My GPS location",
+            btnPick: "🗺️ Pick on the map",
+            locNone: "No location selected",
+            modalStep2: "2. Type of place:",
+            optVelo: "Bike shop",
+            optBorne: "Charging station",
+            optBoulangerie: "Bakery",
+            optEau: "Water point",
+            optCafe: "Café / Supplies",
+            optEpicerie: "Grocery / Gas station",
+            optAutre: "Other",
+            modalStep3: "3. Name of the place (and any note):",
+            modalPlaceholder: "Ex: Bike Shop, Bakery...",
+            modalPhoto: "📸 <b>Remember to attach a photo</b> to the email that will open!",
+            btnMail: "✉️ Prepare email",
             installBtn: "Add to Home Screen",
             installHelpIOS: "On iPhone: tap <b>Share</b> (bottom) then <b>Add to Home Screen</b>.",
             installHelpOther: "Open the browser menu (⋮) and tap <b>Add to Home Screen</b>.",
@@ -709,6 +766,25 @@
             eauSub: "Brunnen, Wasserhähne, Trinkwasser",
             secoursTitle: "Notruf",
             secoursSub: "Genaue Position, 112 oder SMS an Kontakt",
+proposerTitle: "Einen Ort vorschlagen",
+            proposerSub: "Fahrradladen, Ladestation, Bäckerei, Wasser...",
+            modalTitle: "Fehlenden Ort vorschlagen",
+            modalStep1: "1. Wo befindet sich dieser Ort?",
+            btnGps: "📍 Meine GPS-Position",
+            btnPick: "🗺️ Auf der Karte markieren",
+            locNone: "Kein Standort ausgewählt",
+            modalStep2: "2. Art des Punktes:",
+            optVelo: "Fahrradladen",
+            optBorne: "Ladestation",
+            optBoulangerie: "Bäckerei",
+            optEau: "Wasserpunkt",
+            optCafe: "Café / Verpflegung",
+            optEpicerie: "Lebensmittel / Tankstelle",
+            optAutre: "Andere",
+            modalStep3: "3. Name des Ortes (und eventuelle Bemerkung):",
+            modalPlaceholder: "Z.B.: Fahrradladen, Bäckerei...",
+            modalPhoto: "📸 <b>Denken Sie daran, ein Foto</b> an die E-Mail anzuhängen!",
+            btnMail: "✉️ E-Mail vorbereiten",
             installBtn: "Zum Startbildschirm hinzufügen",
             installHelpIOS: "Auf dem iPhone: Tippen Sie auf <b>Teilen</b> (unten) und dann auf <b>Zum Home-Bildschirm</b>.",
             installHelpOther: "Öffnen Sie das Browser-Menü (⋮) und tippen Sie auf <b>Zum Startbildschirm hinzufügen</b>.",
@@ -797,6 +873,27 @@
         document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
         document.getElementById('btn-ice').innerText = t('callIce');
         document.getElementById('btn-ice-edit').innerText = t('configIce');
+        document.getElementById('t-proposer-title').innerText = t('proposerTitle');
+        document.getElementById('t-proposer-sub').innerText = t('proposerSub');
+        document.getElementById('t-modal-title').innerText = t('modalTitle');
+        document.getElementById('t-modal-step1').innerText = t('modalStep1');
+        document.getElementById('btnUseGps').innerText = t('btnGps');
+        document.getElementById('btnPickMap').innerText = t('btnPick');
+        if (!selectedCoords) {
+            document.getElementById('locStatus').innerText = t('locNone');
+        }
+        document.getElementById('t-modal-step2').innerText = t('modalStep2');
+        document.getElementById('t-opt-velo').innerText = t('optVelo');
+        document.getElementById('t-opt-borne').innerText = t('optBorne');
+        document.getElementById('t-opt-boulangerie').innerText = t('optBoulangerie');
+        document.getElementById('t-opt-eau').innerText = t('optEau');
+        document.getElementById('t-opt-cafe').innerText = t('optCafe');
+        document.getElementById('t-opt-epicerie').innerText = t('optEpicerie');
+        document.getElementById('t-opt-autre').innerText = t('optAutre');
+        document.getElementById('t-modal-step3').innerText = t('modalStep3');
+        document.getElementById('poiName').placeholder = t('modalPlaceholder');
+        document.getElementById('t-modal-photo').innerHTML = t('modalPhoto');
+        document.getElementById('btnSendMail').innerText = t('btnMail');
     }
 
     function setLang(lang) {
