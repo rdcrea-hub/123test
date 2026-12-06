@@ -848,7 +848,21 @@ function configurerICE() {
             const aAfficher = resultats.slice(0, 12);
 
             const bounds = L.latLngBounds([[lat, lon]]);
+function creerIconeCouleur(couleur) {
+  return L.divIcon({
+    className: "custom-pin",
+    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="28" height="42">
+             <path fill="${couleur}" stroke="#ffffff" stroke-width="1.5" d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z"/>
+             <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
+           </svg>`,
+    iconSize: [28, 42],
+    iconAnchor: [14, 42],
+    popupAnchor: [0, -38]
+  });
+}
 
+const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes
+const iconeAtelier = creerIconeCouleur("#e67e22");  // Orange pour les ateliers
             aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
                 bounds.extend([pLat, pLon]);
 
@@ -872,7 +886,10 @@ function configurerICE() {
                 if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">${t('callBtn')}</a>`;
                 popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
 
-                L.marker([pLat, pLon]).addTo(resultsLayer).bindPopup(popupHtml);
+                const estRecharge = tags.amenity === 'charging_station';
+const iconeChoisie = estRecharge ? iconeRecharge : iconeAtelier;
+
+L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
             });
 
             status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
