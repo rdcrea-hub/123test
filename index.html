@@ -598,12 +598,13 @@
             waitGPS: "Patientez 2 secondes, le GPS cherche encore votre position...",
             shareTitle: "Besoin d'aide - Ma position",
             smsText: (lat, lon, adresse) => {
-    const ligneAdresse = adresse ? `Adresse : ${adresse}\n` : "";
-    return `Besoin d'aide ! Voici ma position exacte :\n` +
-           `${ligneAdresse}` +
-           `GPS : ${lat}, ${lon}\n` +
-           `Itinéraire GPS : https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
-},
+                const ligneAdresse = adresse ? `Adresse : ${adresse}\n` : "";
+                return `Besoin d'aide ! Voici ma position exacte :\n` +
+                       `${ligneAdresse}` +
+                       `GPS : ${lat}, ${lon}\n` +
+                       `Itinéraire GPS : https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+            }
+        },
         nl: {
             back: "← Terug",
             atelierTitle: "Fietsenmaker & E-bike laden",
@@ -644,11 +645,12 @@
             waitGPS: "Even geduld, GPS zoekt nog naar uw locatie...",
             shareTitle: "Hulp nodig - Mijn locatie",
             smsText: (lat, lon, adresse) => {
-    const ligneAdresse = adresse ? `Adres: ${adresse}\n` : "";
-    return `Hulp nodig! Dit is mijn exacte locatie:\n` +
-           `${ligneAdresse}` +
-           `GPS: ${lat}, ${lon}\n` +
-           `GPS-route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;`
+                const ligneAdresse = adresse ? `Adres: ${adresse}\n` : "";
+                return `Hulp nodig! Dit is mijn exacte locatie:\n` +
+                       `${ligneAdresse}` +
+                       `GPS: ${lat}, ${lon}\n` +
+                       `GPS-route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+            }
         },
         en: {
             back: "← Back",
@@ -690,11 +692,12 @@
             waitGPS: "Please wait 2 seconds, GPS is still locating...",
             shareTitle: "Need help - My location",
             smsText: (lat, lon, adresse) => {
-    const ligneAdresse = adresse ? `Address: ${adresse}\n` : "";
-    return `Need help! Here is my exact location:\n` +
-           `${ligneAdresse}` +
-           `GPS: ${lat}, ${lon}\n` +
-           `GPS directions: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;`
+                const ligneAdresse = adresse ? `Address: ${adresse}\n` : "";
+                return `Need help! Here is my exact location:\n` +
+                       `${ligneAdresse}` +
+                       `GPS: ${lat}, ${lon}\n` +
+                       `GPS directions: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+            }
         },
         de: {
             back: "← Zurück",
@@ -736,12 +739,13 @@
             waitGPS: "Bitte 2 Sekunden warten, GPS sucht noch...",
             shareTitle: "Hilfe benötigt - Mein Standort",
             smsText: (lat, lon, adresse) => {
-    const ligneAdresse = adresse ? `Adresse: ${adresse}\n` : "";
-    return `Hilfe benötigt! Hier ist meine genaue Position:\n` +
-           `${ligneAdresse}` +
-           `GPS: ${lat}, ${lon}\n` +
-           `GPS-Route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
-}
+                const ligneAdresse = adresse ? `Adresse: ${adresse}\n` : "";
+                return `Hilfe benötigt! Hier ist meine genaue Position:\n` +
+                       `${ligneAdresse}` +
+                       `GPS: ${lat}, ${lon}\n` +
+                       `GPS-Route: https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+            }
+        }
     };
 
     function configurerICE() {
