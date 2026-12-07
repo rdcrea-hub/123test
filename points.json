@@ -2,8 +2,8 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-04T14:02:21Z",
-    "timestamp_areas_base": "2026-12-04T13:35:51Z",
+    "timestamp_osm_base": "2026-12-07T06:11:01Z",
+    "timestamp_areas_base": "2026-12-07T05:45:17Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
@@ -4391,12 +4391,16 @@
         "addr:postcode": "3000",
         "addr:street": "Tiensevest",
         "changing_table": "no",
+        "check_date": "2026-12-05",
         "entrance:kerb:height": "0.12",
         "entrance:ramp": "no",
         "entrance:step_count": "1",
         "entrance:width": "0.9",
         "level": "0",
         "name": "Bultynck",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
         "shop": "bakery",
         "toilets:wheelchair": "no",
         "wheelchair:turning_circle": "yes"
@@ -7243,29 +7247,6 @@
         "service:bicycle:second_hand": "yes",
         "shop": "bicycle",
         "website": "https://fietsenmaes.be/"
-      }
-    },
-    {
-      "type": "node",
-      "id": 977586846,
-      "lat": 51.2973026,
-      "lon": 4.4393112,
-      "tags": {
-        "addr:city": "Ekeren",
-        "addr:postcode": "2180",
-        "addr:street": "Maria-Theresialei",
-        "brand": "Delhaize",
-        "brand:wikidata": "Q1184173",
-        "brand:wikipedia": "fr:Delhaize",
-        "currency:EUR": "yes",
-        "name": "Delhaize",
-        "payment:cards": "yes",
-        "payment:cash": "yes",
-        "payment:coins": "yes",
-        "phone": "+32 3 605 73 26",
-        "shop": "supermarket",
-        "stroller": "yes",
-        "wheelchair": "yes"
       }
     },
     {
@@ -13557,8 +13538,11 @@
       "lat": 51.0756687,
       "lon": 3.5348507,
       "tags": {
-        "name": "Mieke Superette",
-        "shop": "convenience"
+        "name": "Miekes Superetje",
+        "opening_hours": "Mo, We-Fr 08:00-12:15, 14:00-18:30; Sa 08:00-12:15, 14:00-18:00; Su 07:30-12:15",
+        "phone": "+32 9 371 94 94",
+        "shop": "convenience",
+        "website": "https://www.miekessuperetje.be/"
       }
     },
     {
@@ -14205,7 +14189,7 @@
         "addr:postcode": "9850",
         "addr:street": "Grote Merestraat",
         "name": "Bakkerij Deolet",
-        "opening_hours": "Tu-Sa 07:00-18:00",
+        "opening_hours": "Tu-We, Fr-Sa 07:00-18:00",
         "shop": "bakery"
       }
     },
@@ -16519,6 +16503,30 @@
       "lon": 4.7882467,
       "tags": {
         "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1678897466,
+      "lat": 50.5455926,
+      "lon": 5.3126656,
+      "tags": {
+        "addr:city": "Amay",
+        "addr:housenumber": "94",
+        "addr:postcode": "4540",
+        "addr:street": "Chaussée Roosevelt",
+        "amenity": "fuel",
+        "brand": "Esso",
+        "brand:wikidata": "Q867662",
+        "brand:wikipedia": "en:Esso",
+        "fuel:diesel": "yes",
+        "fuel:gasoil": "yes",
+        "fuel:octane_95": "yes",
+        "fuel:octane_98": "yes",
+        "name": "Esso",
+        "operator": "Maes Energy & Mobility",
+        "shop": "convenience",
+        "source": "https://www.maes-oil.be/fr/station-service/amay-esso/"
       }
     },
     {
@@ -22193,30 +22201,6 @@
         "name": "Bakkerij 't Pleintje",
         "opening_hours": "Mo-Fr 07:00-17:00; Sa 07:00-14:00; Su 07:00-13:00",
         "shop": "bakery"
-      }
-    },
-    {
-      "type": "node",
-      "id": 2087307705,
-      "lat": 50.9470895,
-      "lon": 5.348212,
-      "tags": {
-        "addr:housenumber": "21",
-        "addr:postcode": "3500",
-        "addr:street": "Banneuxstraat",
-        "contact:facebook": "slagerjohasselt",
-        "contact:instagram": "slager.jo",
-        "email": "info@slagerjo.be",
-        "entrance:kerb:height": "0",
-        "entrance:step_count": "0",
-        "entrance:width": "1.43",
-        "name": "Slager Jo",
-        "opening_hours": "Mo 10:00-18:30; Tu-Fr 08:00-18:30; Sa 08:00-18:00",
-        "phone": "+32 11 21 16 29",
-        "shop": "butcher;convenience",
-        "toilets:wheelchair": "no",
-        "website": "https://slagerjo.be/",
-        "wheelchair:turning_circle": "yes"
       }
     },
     {
@@ -32463,16 +32447,15 @@
       "lat": 51.07277,
       "lon": 4.7048587,
       "tags": {
-        "addr:city": "Heist-op-den-Berg",
         "addr:country": "BE",
         "addr:housenumber": "35",
-        "addr:postcode": "2220",
         "addr:province": "Antwerpen",
         "addr:street": "Mechelsesteenweg",
-        "name": "Bakkerij Philip",
-        "phone": "+32 15 24 35 02",
+        "name": "Brood en Banketbakkerij B&C",
+        "opening_hours": "Mo,Tu,Sa 06:00-17:00; Su 07:00-18:00",
+        "phone": "+32 15 230 340",
         "shop": "bakery",
-        "website": "https://www.handelsgids.be/heist-op-den-berg/brood-en-banketbakkerij-philip-boexstaens/"
+        "website": "https://bakkerijbc.be/"
       }
     },
     {
@@ -34427,6 +34410,7 @@
         "addr:housenumber": "261",
         "addr:postcode": "3000",
         "addr:street": "Diestsestraat",
+        "check_date": "2026-12-05",
         "level": "0",
         "name": "Sheikh & Sons",
         "shop": "convenience"
@@ -41164,16 +41148,6 @@
     },
     {
       "type": "node",
-      "id": 4352389077,
-      "lat": 50.3520759,
-      "lon": 5.4565599,
-      "tags": {
-        "name": "Boucherie Serge Bodson",
-        "shop": "bakery;butcher"
-      }
-    },
-    {
-      "type": "node",
       "id": 4353775670,
       "lat": 49.813682,
       "lon": 5.0862834,
@@ -43807,20 +43781,6 @@
         "addr:street": "Sint-Jansstraat",
         "name": "Nachtwinkel Deep Karan",
         "shop": "convenience"
-      }
-    },
-    {
-      "type": "node",
-      "id": 4560015497,
-      "lat": 50.5900841,
-      "lon": 5.4422997,
-      "tags": {
-        "addr:housenumber": "57",
-        "addr:postcode": "4400",
-        "addr:street": "Chaussée de Chokier",
-        "name": "Chez Taillard",
-        "opening_hours": "Fr-Su 08:00-17:00",
-        "shop": "bakery"
       }
     },
     {
@@ -49680,7 +49640,14 @@
       "lat": 50.5836262,
       "lon": 5.4262117,
       "tags": {
-        "name": "Boulangerie Lemineur",
+        "addr:city": "Flémalle",
+        "addr:housenumber": "206",
+        "addr:postcode": "4400",
+        "addr:street": "Chaussée de Ramioul",
+        "name": "Le nuage gourmand",
+        "payment:cash": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
         "shop": "bakery"
       }
     },
@@ -52718,7 +52685,7 @@
       "tags": {
         "changing_table": "no",
         "changing_table:adult": "no",
-        "check_date": "2024-07-24",
+        "check_date": "2026-12-06",
         "entrance:kerb:height": "0.2",
         "entrance:ramp": "no",
         "entrance:step_count": "3",
@@ -61980,22 +61947,6 @@
         "toilets:wheelchair": "no",
         "website": "https://www.dekruideniervanaffligem.be/",
         "wheelchair": "limited"
-      }
-    },
-    {
-      "type": "node",
-      "id": 6243944626,
-      "lat": 51.1816403,
-      "lon": 3.5787314,
-      "tags": {
-        "addr:city": "Eeklo",
-        "addr:housenumber": "33",
-        "addr:postcode": "9900",
-        "addr:street": "Oostveldstraat",
-        "name": "Nicolas",
-        "opening_hours": "Tu-Sa 06:30-18:00; Su 06:30-13:00",
-        "shop": "bakery;pastry",
-        "website": "https://www.patisserienicolas.be"
       }
     },
     {
@@ -73117,6 +73068,7 @@
         "addr:housenumber": "19",
         "addr:postcode": "9770",
         "addr:street": "Winston Churchillstraat",
+        "check_date:opening_hours": "2026-12-06",
         "email": "gino.raes@skynet.be",
         "name": "Bakkerij Raes",
         "opening_hours": "Mo-Su 06:00-19:00; Fr off",
@@ -73155,7 +73107,7 @@
         "brand:wikidata": "Q14903417",
         "email": "delhaizekruishoutem@outlook.be",
         "name": "Proxy Delhaize",
-        "opening_hours": "Mo 12:00-19:00; Tu-Sa 08:00-19:00; Su 08:00-12:00",
+        "opening_hours": "Mo 08:00-20:00; Tu-Sa 08:00-20:00; Su 08:00-20:00",
         "phone": "+32 9 383 50 61",
         "shop": "supermarket"
       }
@@ -73254,7 +73206,7 @@
         "brand:wikidata": "Q2689639",
         "fax": "+32 9 222 80 28",
         "name": "Carrefour Market",
-        "opening_hours": "Mo 13:00-19:00; Tu-Sa 07:45-19:00; Su 07:45-13:00",
+        "opening_hours": "Mo 07:45-19:00; Tu-Sa 07:45-19:00; Su 07:45-18:00",
         "phone": "+32 9 222 16 50",
         "shop": "supermarket",
         "website": "https://drive.carrefour.eu/"
@@ -74490,7 +74442,7 @@
         "addr:postcode": "9770",
         "addr:street": "Nieuwstraat",
         "name": "Bakkerij Rogge",
-        "opening_hours": "Mo-Sa 07:00-19:00; Th off; Su 07:00-14:00",
+        "opening_hours": "Mo-Sa 07:00-18:30; Su 07:00-14:00; Th off",
         "shop": "bakery"
       }
     },
@@ -85651,9 +85603,12 @@
         "bicycle": "yes",
         "capacity": "2",
         "check_date": "2025-07-31",
+        "covered": "no",
         "email": "1750@wingene.be",
         "fee": "no",
+        "lockable": "no",
         "mapillary": "972370703526972",
+        "motorcar": "no",
         "no:network": "yes",
         "opening_hours": "24/7",
         "operator": "Gemeente Wingene",
@@ -86204,17 +86159,6 @@
         "name": "Defaaz - Jacquinet",
         "phone": "+32 4 264 23 21",
         "shop": "bakery"
-      }
-    },
-    {
-      "type": "node",
-      "id": 8753980149,
-      "lat": 50.4634286,
-      "lon": 4.0357487,
-      "tags": {
-        "name": "Go Inn",
-        "opening_hours": "Mo-Fr 06:00-22:00; Sa-Su 08:00-22:00",
-        "shop": "convenience;gas"
       }
     },
     {
@@ -91508,6 +91452,10 @@
       "lat": 50.963479,
       "lon": 5.4879332,
       "tags": {
+        "addr:city": "Genk",
+        "addr:housenumber": "172",
+        "addr:postcode": "3600",
+        "addr:street": "Grotestraat",
         "name": "Bakkerij Dana",
         "shop": "bakery"
       }
@@ -105218,8 +105166,8 @@
     {
       "type": "node",
       "id": 10132159475,
-      "lat": 50.6715243,
-      "lon": 5.4916473,
+      "lat": 50.6715816,
+      "lon": 5.4915037,
       "tags": {
         "addr:city": "Ans",
         "addr:housenumber": "291",
@@ -110073,6 +110021,7 @@
         "bicycle": "yes",
         "capacity": "2",
         "capacity:bicycle": "2",
+        "covered": "no",
         "fee": "no",
         "motorcar": "no",
         "operator": "GC De Bosuil"
@@ -114463,6 +114412,7 @@
         "payment:qr_code": "no",
         "phone": "+32 58 46 00 98",
         "self_checkout": "no",
+        "service:bicycle:pump": "no",
         "service:bicycle:repair": "yes",
         "service:bicycle:second_hand": "no",
         "shop": "bicycle",
@@ -114536,17 +114486,6 @@
       "tags": {
         "name": "Karibu Afro Shop",
         "shop": "convenience"
-      }
-    },
-    {
-      "type": "node",
-      "id": 11049510990,
-      "lat": 50.4760932,
-      "lon": 4.2212481,
-      "tags": {
-        "fixme": "shop=video à vérifier",
-        "name": "Ameen's Video Shop",
-        "shop": "video;convenience"
       }
     },
     {
@@ -115433,16 +115372,6 @@
       "tags": {
         "name": "Ruyfflaert A.",
         "shop": "bakery"
-      }
-    },
-    {
-      "type": "node",
-      "id": 11082010748,
-      "lat": 50.4859083,
-      "lon": 4.159423,
-      "tags": {
-        "name": "Librairie City",
-        "shop": "newsagent;convenience"
       }
     },
     {
@@ -116737,18 +116666,6 @@
     },
     {
       "type": "node",
-      "id": 11139754528,
-      "lat": 51.0091211,
-      "lon": 3.8390719,
-      "tags": {
-        "name": "Brieks Broodhoek",
-        "phone": "+32 9 336 30 10",
-        "shop": "newsagent;bakery",
-        "website": "https://www.brieksbroodhoek.be/be-nl/brieksbroodhoekwetteren/"
-      }
-    },
-    {
-      "type": "node",
       "id": 11139867804,
       "lat": 50.8621349,
       "lon": 3.8400519,
@@ -116903,6 +116820,24 @@
         "addr:street": "Kapucijnenvoer",
         "name": "Nachtwinkel Naznin",
         "opening_hours": "Mo-Su 18:00-02:00",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11144578433,
+      "lat": 50.5856228,
+      "lon": 5.4145431,
+      "tags": {
+        "addr:city": "Engis",
+        "addr:housenumber": "73",
+        "addr:postcode": "4480",
+        "addr:street": "Quai du Halage",
+        "amenity": "fuel",
+        "brand": "TotalEnergies",
+        "brand:wikidata": "Q154037",
+        "name": "total",
+        "self_service": "yes",
         "shop": "convenience"
       }
     },
@@ -120869,11 +120804,13 @@
       "tags": {
         "email": "gertjan.de.paepe@hotmail.com",
         "name": "'t Soupaepke",
+        "nobrand": "yes",
         "opening_hours": "Mo-Th 18:00-21:00; Fr 17:30-20:00; Sa 09:00-17:30",
         "phone": "+32 470 86 11 74",
         "ref:vatin": "BE0781745071",
         "service:bicycle:leasing": "yes",
         "service:bicycle:maintenance": "yes",
+        "service:bicycle:rental": "no",
         "service:bicycle:repair": "yes",
         "service:bicycle:retail": "yes",
         "service:bicycle:sales": "yes",
@@ -124989,6 +124926,7 @@
         "bottle": "no",
         "covered": "no",
         "fee": "no",
+        "fountain": "bubbler",
         "indoor": "no",
         "lit": "no"
       }
@@ -127153,6 +127091,7 @@
         "addr:housenumber": "54",
         "addr:postcode": "4802",
         "addr:street": "Chaussée de Theux",
+        "check_date": "2026-12-05",
         "name": "Florentine",
         "opening_hours": "Tu-Su 07:30-16:00",
         "shop": "bakery"
@@ -129739,16 +129678,6 @@
       "tags": {
         "name": "NOH Market",
         "shop": "convenience"
-      }
-    },
-    {
-      "type": "node",
-      "id": 12153701804,
-      "lat": 51.0386451,
-      "lon": 5.2984252,
-      "tags": {
-        "name": "Ugur juwelier;Bakkerij Istanbul",
-        "shop": "jewelry;bakery"
       }
     },
     {
@@ -143244,18 +143173,6 @@
     },
     {
       "type": "node",
-      "id": 13158027678,
-      "lat": 51.0618325,
-      "lon": 4.3611547,
-      "tags": {
-        "diet:halal": "yes",
-        "name": "Keban Market",
-        "operator": "bv Keban",
-        "shop": "butcher;bakery"
-      }
-    },
-    {
-      "type": "node",
       "id": 13158113953,
       "lat": 50.9807243,
       "lon": 5.177385,
@@ -147192,16 +147109,6 @@
         "addr:housenumber": "12",
         "addr:street": "Smedenstraat",
         "shop": "convenience"
-      }
-    },
-    {
-      "type": "node",
-      "id": 13533952701,
-      "lat": 51.2167662,
-      "lon": 2.9058785,
-      "tags": {
-        "old_name": "Bakkerij Didier",
-        "shop": "was:bakery"
       }
     },
     {
@@ -154725,8 +154632,17 @@
       "lat": 50.4812683,
       "lon": 5.5912846,
       "tags": {
+        "addr:city": "Comblain-au-Pont",
+        "addr:housenumber": "28",
+        "addr:postcode": "4170",
+        "addr:street": "Rue de Liotte",
+        "name": "E-Gilkinet",
+        "opening_hours": "Tu-Fr 09:00-12:00,13:00-18:00; Sa 09:00-18:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
         "service:bicycle:retail": "yes",
-        "shop": "bicycle"
+        "shop": "bicycle",
+        "website": "http://www.cycles-gilkinet.be/"
       }
     },
     {
@@ -157360,6 +157276,223 @@
         "amenity": "drinking_water",
         "fountain": "water_tap",
         "panoramax": "7ef98e7d-33cd-4c1e-b0d6-07f447aaf717"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14453219661,
+      "lat": 50.8522904,
+      "lon": 5.2168248,
+      "tags": {
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "capacity": "20",
+        "motorcar": "no",
+        "panoramax": "050423fe-ee27-42a8-8eee-fdba571e1fd3"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14453479053,
+      "lat": 50.8196746,
+      "lon": 4.3915739,
+      "tags": {
+        "branch": "Cim D'Ix",
+        "brand": "Proxy Delhaize",
+        "brand:wikidata": "Q77067040",
+        "contact:phone": "+32 2 203 82 60",
+        "contact:website": "https://stores.delhaize.be/fr/proxy-cimetiere-dixelles",
+        "full_name": "Proxy Delhaize Cim d'Ix",
+        "name": "Proxy Delhaize",
+        "opening_hours": "07:30-20:00",
+        "operator": "Delhaize",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14454137101,
+      "lat": 50.6762568,
+      "lon": 4.3870891,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:postcode": "1420",
+        "addr:street": "Avenue de la Garde Impériale",
+        "check_date": "2026-12-04",
+        "name": "Les Délices de l’Impérial",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14456952112,
+      "lat": 51.0551841,
+      "lon": 3.7236284,
+      "tags": {
+        "brand": "Okay",
+        "brand:wikidata": "Q2159701",
+        "name": "Okay",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14456952307,
+      "lat": 50.5816922,
+      "lon": 5.3567219,
+      "tags": {
+        "addr:city": "Saint-Georges-sur-Meuse",
+        "addr:housenumber": "64",
+        "addr:postcode": "4470",
+        "addr:street": "Rue Reine Astrid",
+        "name": "Boulangerie Liemans",
+        "opening_hours": "Tu-We,Fr 07:00-18:00; Sa 07:00-17:00; Th,Su 07:00-13:00",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457055810,
+      "lat": 50.5578975,
+      "lon": 5.3641086,
+      "tags": {
+        "addr:city": "Hermalle-sous-Huy",
+        "addr:housenumber": "119",
+        "addr:postcode": "4480",
+        "addr:street": "Chaussée Freddy Terwagne",
+        "brand": "Spar Express",
+        "brand:wikidata": "Q12321004",
+        "name": "Spar Express",
+        "opening_hours": "Mo-Fr 08:00-18:30; Sa 08:00-17:00; Su off",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457057647,
+      "lat": 50.5991175,
+      "lon": 5.4697146,
+      "tags": {
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "capacity": "2",
+        "motor_vehicle": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457057664,
+      "lat": 50.4303956,
+      "lon": 5.5337564,
+      "tags": {
+        "amenity": "fuel",
+        "brand": "TotalEnergies",
+        "brand:wikidata": "Q154037",
+        "name": "Total energy",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457110901,
+      "lat": 50.6013508,
+      "lon": 5.4117327,
+      "tags": {
+        "addr:city": "Flémalle",
+        "addr:housenumber": "24/1",
+        "addr:postcode": "4400",
+        "addr:street": "Rue du Palais",
+        "name": "Boulangerie Bouveroux",
+        "opening_hours": "We,Fr 07:00-17:00; Th,Sa-Su 07:00-13:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457124830,
+      "lat": 50.7691804,
+      "lon": 5.4658273,
+      "tags": {
+        "addr:city": "Tongeren-Borgloon",
+        "addr:housenumber": "158",
+        "addr:postcode": "3700",
+        "addr:street": "Luikersteenweg",
+        "name": "Bike Claessens",
+        "opening_hours": "Tu 08:00-18:00; We-Fr 10:00-18:00; Sa 10:00-17:00",
+        "service:bicycle:repair": "yes",
+        "shop": "bicycle",
+        "website": "https://www.bikesclaessens.com/p/home.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457138719,
+      "lat": 50.5386647,
+      "lon": 5.7420526,
+      "tags": {
+        "addr:city": "Louveigné (Sprimont)",
+        "addr:housenumber": "25",
+        "addr:postcode": "4141",
+        "addr:street": "Rue de l'Esplanade",
+        "name": "Bbikes",
+        "opening_hours": "Tu,Th-Fr 10:00-18:00; We 13:30-18:00; Sa 10:00-17:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "service:bicycle:repair": "yes",
+        "shop": "bicycle",
+        "website": "http://www.bbikes.be/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457256821,
+      "lat": 50.5021057,
+      "lon": 5.3934711,
+      "tags": {
+        "addr:city": "Nandrin",
+        "addr:housenumber": "1b",
+        "addr:postcode": "4550",
+        "addr:street": "Route du Condroz",
+        "name": "E.Bike Nandrin",
+        "opening_hours": "Tu-Fr 08:30-12:30, 13:00-17:30; Sa 08:30-12:30, 13:00-17:00; Su,Mo off",
+        "phone": "+32 85 23 63 13",
+        "service:bicycle:repair": "yes",
+        "shop": "bicycle",
+        "website": "http://www.e-bike-nandrin.be/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14457483231,
+      "lat": 50.6214527,
+      "lon": 5.4482008,
+      "tags": {
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "motor_vehicle": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14458140807,
+      "lat": 50.9653245,
+      "lon": 5.5005706,
+      "tags": {
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14458799235,
+      "lat": 50.9246877,
+      "lon": 5.3286153,
+      "tags": {
+        "name": "Demir brood",
+        "shop": "bakery"
       }
     },
     {
@@ -173683,6 +173816,8 @@
         1372492753
       ],
       "tags": {
+        "addr:housenumber": "58",
+        "addr:street": "Rue du Zoning du Brûle",
         "building": "retail",
         "name": "Pino Zaccaria",
         "shop": "convenience",
@@ -175519,6 +175654,8 @@
         12616692041
       ],
       "tags": {
+        "addr:housenumber": "185",
+        "addr:street": "Rue de l'Industrie",
         "brand": "Carrefour Market",
         "brand:wikidata": "Q2689639",
         "building": "supermarket",
@@ -180049,6 +180186,8 @@
         12507468195
       ],
       "tags": {
+        "addr:housenumber": "41",
+        "addr:street": "Rue de la Senne",
         "brand": "Lidl",
         "brand:wikidata": "Q151954",
         "brand:wikipedia": "en:Lidl",
@@ -201363,6 +201502,50 @@
     },
     {
       "type": "way",
+      "id": 272220330,
+      "center": {
+        "lat": 51.2973369,
+        "lon": 4.4391075
+      },
+      "nodes": [
+        2771752282,
+        2771752289,
+        2771752291,
+        2771752296,
+        2771752277,
+        9471346580,
+        9471346579,
+        9471346578,
+        9471346577,
+        9476898894,
+        2771752294,
+        14006131798,
+        7040512850,
+        7040512851,
+        2771752292,
+        2771752288,
+        2771752282
+      ],
+      "tags": {
+        "addr:housenumber": "4",
+        "addr:street": "Maria-Theresialei",
+        "brand": "Delhaize",
+        "brand:wikidata": "Q1184173",
+        "building": "yes",
+        "currency:EUR": "yes",
+        "name": "Delhaize",
+        "operator": "Albert Heijn",
+        "payment:cards": "yes",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "phone": "+32 3 605 73 26",
+        "shop": "supermarket",
+        "stroller": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
       "id": 272798951,
       "center": {
         "lat": 51.3053362,
@@ -213581,34 +213764,6 @@
     },
     {
       "type": "way",
-      "id": 369925709,
-      "center": {
-        "lat": 50.9232539,
-        "lon": 5.6917829
-      },
-      "nodes": [
-        3736630672,
-        3736630673,
-        3736630674,
-        3736630675,
-        4080644110,
-        3736630672
-      ],
-      "tags": {
-        "addr:city": "Rekem",
-        "addr:housenumber": "40",
-        "addr:postcode": "3621",
-        "addr:street": "Populierenlaan",
-        "brand": "Delhaize",
-        "brand:wikidata": "Q1184173",
-        "brand:wikipedia": "fr:Delhaize",
-        "building": "commercial",
-        "name": "Spar",
-        "shop": "supermarket"
-      }
-    },
-    {
-      "type": "way",
       "id": 369925715,
       "center": {
         "lat": 50.9234041,
@@ -220238,24 +220393,26 @@
       "id": 422225539,
       "center": {
         "lat": 50.8956568,
-        "lon": 3.3955058
+        "lon": 3.3954329
       },
       "nodes": [
         5592986828,
         4219536694,
         4219536695,
-        9040004624,
-        9040004623,
+        14458406013,
         2783731949,
+        14458406011,
+        14458406012,
         4219536698,
         4219536699,
         4219536700,
         4219536701,
         12835154857,
-        4219536702,
-        12835154858,
-        12835154859,
         4219536703,
+        14454086882,
+        14454086880,
+        14454086879,
+        14454086881,
         4219536704,
         4219536705,
         5592986844,
@@ -220266,7 +220423,6 @@
         6865135071,
         6402303703,
         5592986829,
-        5592986984,
         5592986828
       ],
       "tags": {
@@ -226391,6 +226547,7 @@
         5058151823
       ],
       "tags": {
+        "check_date": "2026-12-03",
         "check_date:opening_hours": "2025-11-21",
         "indoor": "room",
         "indoor_seating": "no",
@@ -226399,6 +226556,9 @@
         "name": "Panos",
         "opening_hours": "Mo-Fr 06:30-18:45; Sa 07:30-17:30",
         "outdoor_seating": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
         "shop": "bakery",
         "takeaway": "only",
         "wheelchair": "yes"
@@ -228561,6 +228721,41 @@
     },
     {
       "type": "way",
+      "id": 554724830,
+      "center": {
+        "lat": 51.0364093,
+        "lon": 3.7093226
+      },
+      "nodes": [
+        5353282237,
+        5353282236,
+        5353282235,
+        5353282234,
+        5353282237
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "bicycle_parking": "bollard",
+        "capacity": "3",
+        "covered": "yes",
+        "fee": "yes",
+        "layer": "-1",
+        "level": "-1",
+        "maxstay": "3 weeks",
+        "motorcar": "no",
+        "opening_hours": "24/7",
+        "panoramax": "4fb5669d-df9b-4b66-878a-fde7b93ba16e",
+        "payment:app": "no",
+        "payment:cards": "no",
+        "payment:cash": "no",
+        "payment:membership_card": "yes",
+        "socket:typee": "1"
+      }
+    },
+    {
+      "type": "way",
       "id": 555274388,
       "center": {
         "lat": 51.084143,
@@ -229991,39 +230186,6 @@
         "operator": "Carrefour",
         "shop": "supermarket",
         "website": "https://winkels.carrefour.be/nl/s/carrefour/hypermarkt-carrefour-st-eloois-vijve/653"
-      }
-    },
-    {
-      "type": "way",
-      "id": 585476963,
-      "center": {
-        "lat": 50.8844379,
-        "lon": 3.3698922
-      },
-      "nodes": [
-        5594883796,
-        5594883797,
-        5594883798,
-        5594883799,
-        5594883800,
-        5594883796
-      ],
-      "tags": {
-        "addr:city": "Waregem",
-        "addr:housenumber": "134",
-        "addr:postcode": "8792",
-        "addr:street": "Gentseweg",
-        "addr:suburb": "Desselgem",
-        "brand": "Carrefour Market",
-        "brand:wikidata": "Q2689639",
-        "building": "yes",
-        "fax": "+32 56 70 44 02",
-        "name": "Carrefour Market",
-        "opening_hours": "Mo,We-Su 08:00-20:00",
-        "operator": "Carrefour",
-        "phone": "+32 56 71 48 69",
-        "shop": "supermarket",
-        "source": "https://winkels.carrefour.eu/nl/s/carrefour/carrefour-market-desselgem/1745"
       }
     },
     {
@@ -235839,6 +236001,7 @@
         "name": "Cycles Bodart & Fils - Baillonville",
         "opening_hours": "Mo,We-Sa 09:00-12:00,13:00-18:30",
         "operator": "Bodart Vincent",
+        "service:bicycle:repair": "yes",
         "shop": "bicycle"
       }
     },
@@ -236300,6 +236463,8 @@
         12887689557
       ],
       "tags": {
+        "addr:housenumber": "9",
+        "addr:street": "Quartier de la Gare",
         "brand": "Carrefour Market",
         "brand:wikidata": "Q2689639",
         "brand:wikipedia": "fr:Carrefour Market",
@@ -246599,33 +246764,6 @@
     },
     {
       "type": "way",
-      "id": 871395537,
-      "center": {
-        "lat": 50.689336,
-        "lon": 4.0673565
-      },
-      "nodes": [
-        8116640068,
-        8116640069,
-        8116640070,
-        8116640071,
-        8116640072,
-        8116640073,
-        8116640074,
-        8116640068
-      ],
-      "tags": {
-        "addr:housenumber": "282",
-        "addr:street": "Chaussée de Bruxelles - Brusselsesteenweg",
-        "building": "yes",
-        "name": "Stephen Vandeparre",
-        "payment:cash": "yes",
-        "payment:debit_cards": "yes",
-        "shop": "bakery;chocolate;glacier;pastry"
-      }
-    },
-    {
-      "type": "way",
       "id": 871608815,
       "center": {
         "lat": 50.8526035,
@@ -248246,8 +248384,9 @@
         "addr:postcode": "3010",
         "addr:street": "Platte-Lostraat",
         "building": "retail",
-        "name": "Paul Jaubin",
-        "shop": "bakery"
+        "name": "Au Flan Breton",
+        "shop": "bakery",
+        "website": "https://www.auflanbreton.be/onze-boetieks/bakkerij-kessel-lo/"
       }
     },
     {
@@ -251183,6 +251322,7 @@
         "addr:street": "Rue de Huy",
         "building": "yes",
         "name": "S'By bikes",
+        "service:bicycle:repair": "yes",
         "shop": "bicycle",
         "website": "https://www.sbybikes.be/"
       }
@@ -262238,6 +262378,49 @@
     },
     {
       "type": "way",
+      "id": 1346451925,
+      "center": {
+        "lat": 50.9417502,
+        "lon": 3.0567298
+      },
+      "nodes": [
+        696751454,
+        1298328020,
+        1016322394,
+        12453758708,
+        696751454
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "bus": "yes",
+        "capacity": "22",
+        "fee": "yes",
+        "hgv": "yes",
+        "motorcar": "yes",
+        "name": "Laadplein Voeders Decadt",
+        "network": "Powerland",
+        "opening_hours": "24/7",
+        "panoramax": "23f8e941-db1a-4945-a67a-7eb9cf0ef4e6",
+        "parking:fee": "no",
+        "payment:app": "yes",
+        "payment:cards": "yes",
+        "payment:cash": "no",
+        "payment:membership_card": "yes",
+        "payment:qr_code": "no",
+        "scooter": "yes",
+        "socket:type2": "14",
+        "socket:type2_combo": "6",
+        "socket:type2_combo:current": "500A",
+        "socket:type2_combo:output": "300kW",
+        "socket:type2_combo:voltage": "1000V",
+        "socket:typee": "2",
+        "website": "https://www.powerland.be/nl/realisaties/detail/laadplein-voeders-decadt"
+      }
+    },
+    {
+      "type": "way",
       "id": 1346520472,
       "center": {
         "lat": 50.4677775,
@@ -262704,11 +262887,13 @@
         12624500841
       ],
       "tags": {
-        "brand": "ALDI",
+        "addr:housenumber": "48",
+        "addr:street": "Rue Notre-Dame de Grâces",
+        "brand": "Aldi",
         "brand:wikidata": "Q41171373",
         "brand:wikipedia": "en:Aldi",
         "building": "supermarket",
-        "name": "ALDI",
+        "name": "Aldi",
         "shop": "supermarket",
         "source:geometry:date": "2016-11-09",
         "source:geometry:ref": "Picc/1064699"
@@ -263914,6 +264099,30 @@
     },
     {
       "type": "way",
+      "id": 1448277706,
+      "center": {
+        "lat": 50.9975077,
+        "lon": 5.7064408
+      },
+      "nodes": [
+        13287918273,
+        13287918270,
+        13287918271,
+        13287918272,
+        13287918273
+      ],
+      "tags": {
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "bicycle_parking": "handlebar_holder",
+        "building": "roof",
+        "capacity": "8",
+        "covered": "yes",
+        "motorcar": "no"
+      }
+    },
+    {
+      "type": "way",
       "id": 1450060899,
       "center": {
         "lat": 50.9964633,
@@ -264083,6 +264292,30 @@
         "shop": "supermarket",
         "toilets:wheelchair": "no",
         "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1467668550,
+      "center": {
+        "lat": 50.3778411,
+        "lon": 4.8689552
+      },
+      "nodes": [
+        13461078613,
+        13461078612,
+        13461078611,
+        13461078610,
+        13461078613
+      ],
+      "tags": {
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "bicycle_parking": "safe_loops",
+        "building": "roof",
+        "capacity": "5",
+        "covered": "yes",
+        "motorcar": "no"
       }
     },
     {
@@ -264761,6 +264994,273 @@
       "tags": {
         "building": "commercial",
         "shop": "convenience"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1590369066,
+      "center": {
+        "lat": 50.5372884,
+        "lon": 5.2007446
+      },
+      "nodes": [
+        14457250928,
+        14457250929,
+        14457250930,
+        14457250931,
+        14457250928
+      ],
+      "tags": {
+        "addr:city": "Wanze",
+        "addr:housenumber": "215",
+        "addr:postcode": "4520",
+        "addr:street": "Chaussée de Wavre",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/p/Cycles-Ebroin-100057152002873/?locale=fr_FR",
+        "name": "Cycles Ebroin",
+        "opening_hours": "Tu-Sa 10:00-18:00; Su,Mo off",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "phone": "+32 85 21 39 98",
+        "service:bicycle:repair": "yes",
+        "shop": "bicycle"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1590487608,
+      "center": {
+        "lat": 50.8844351,
+        "lon": 3.3698957
+      },
+      "nodes": [
+        14458405963,
+        5594883798,
+        5594883799,
+        5594883800,
+        14458405965,
+        14458405963
+      ],
+      "tags": {
+        "addr:city": "Waregem",
+        "addr:housenumber": "134",
+        "addr:postcode": "8792",
+        "addr:street": "Gentseweg",
+        "addr:suburb": "Desselgem",
+        "brand": "Carrefour Market",
+        "brand:wikidata": "Q2689639",
+        "building": "yes",
+        "fax": "+32 56 70 44 02",
+        "name": "Carrefour Market",
+        "opening_hours": "Mo,We-Su 08:00-20:00",
+        "operator": "Carrefour",
+        "phone": "+32 56 71 48 69",
+        "shop": "supermarket",
+        "source": "https://winkels.carrefour.eu/nl/s/carrefour/carrefour-market-desselgem/1745"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 6366289,
+      "center": {
+        "lat": 51.1358436,
+        "lon": 4.563911
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 139933264,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 428031477,
+          "role": "inner"
+        }
+      ],
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Leopoldplein",
+        "building": "yes",
+        "name": "Velocity",
+        "shop": "bicycle",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 9307610,
+      "center": {
+        "lat": 50.6355566,
+        "lon": 5.1555867
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 181264771,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 669130409,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "addr:housenumber": "6A",
+        "addr:street": "Chaussée de Tirlemont",
+        "brand": "Proxy Delhaize",
+        "brand:wikidata": "Q14903417",
+        "brand:wikipedia": "en:Delhaize Group",
+        "building": "yes",
+        "name": "Proxy Delhaize",
+        "shop": "supermarket",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11265527,
+      "center": {
+        "lat": 50.8449221,
+        "lon": 2.8907578
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 822278784,
+          "role": "inner"
+        },
+        {
+          "type": "way",
+          "ref": 566390488,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "addr:housenumber": "143",
+        "addr:street": "Rijselstraat",
+        "building": "retail",
+        "name": "Fijnbakker Bart",
+        "shop": "bakery",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12875052,
+      "center": {
+        "lat": 50.6379238,
+        "lon": 4.2047208
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 957256639,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 957256640,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 701824736,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "addr:city": "Virginal-Samme",
+        "addr:housenumber": "37",
+        "addr:postcode": "1460",
+        "addr:street": "Rue Bruyère de Virginal",
+        "building": "yes",
+        "name": "Nobile",
+        "opening_hours": "Mo-Fr 13:00-18:00; Sa 09:00-12:00,13:00-16:00",
+        "operator": "Antonio Nobile",
+        "shop": "bicycle",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 13212779,
+      "center": {
+        "lat": 50.5901806,
+        "lon": 5.3624189
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 977140811,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 361555092,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "addr:city": "Saint-Georges-sur-Meuse",
+        "addr:housenumber": "21",
+        "addr:postcode": "4470",
+        "addr:street": "Rue Eloi Fouarge",
+        "brand": "Carrefour",
+        "brand:wikidata": "Q217599",
+        "brand:wikipedia": "fr:Carrefour (enseigne)",
+        "building": "yes",
+        "internet_access": "no",
+        "name": "Carrefour",
+        "opening_hours": "Tu-Sa 08:00-19:30; Su 09:00-18:00; Mo off",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:maestro": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "phone": "+32 4 275 78 66",
+        "shop": "supermarket",
+        "type": "multipolygon",
+        "website": "https://magasins.carrefour.eu/fr/s/carrefour/carrefour-market-stockay-saint-georges/710",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 20802205,
+      "center": {
+        "lat": 50.9404325,
+        "lon": 4.0043584
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 950011472,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 1525327117,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "addr:city": "Aalst",
+        "addr:housenumber": "410",
+        "addr:street": "Gentse steenweg",
+        "brand": "AD Delhaize",
+        "brand:wikidata": "Q1184173",
+        "building": "commercial",
+        "name": "AD Delhaize",
+        "shop": "supermarket",
+        "source:geometry:date": "2012-12-18",
+        "source:geometry:ref": "Gbg/3772138",
+        "type": "multipolygon",
+        "website": "https://stores.delhaize.be/fr/delhaize-ter-linden-aalst"
       }
     }
   ]
