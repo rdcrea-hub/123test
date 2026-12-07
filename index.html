@@ -1067,8 +1067,7 @@ proposerTitle: "Einen Ort vorschlagen",
                   Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
-
-    function launchSearch(type) {
+function launchSearch(type) {
         const titles = {
             atelier: t('atelierTitle'),
             ravito: t('ravitoTitle'),
@@ -1080,6 +1079,15 @@ proposerTitle: "Einen Ort vorschlagen",
             initMap(lat, lon);
             chargerPointsLocaux(type, lat, lon);
         });
+    }
+
+    function getNavUrl(lat, lon) {
+        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isApple) {
+            return `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=b`;
+        }
+        return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
     }
 
     async function chargerPointsLocaux(type, lat, lon) {
@@ -1172,8 +1180,7 @@ proposerTitle: "Einen Ort vorschlagen",
                 if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
                 popupHtml += `<br>`;
                 if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">${t('callBtn')}</a>`;
-                popupHtml += `<a href="https://www.google.com/maps/dir/?api=1&destination=${pLat},${pLon}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
-
+                popupHtml += `<a href="${getNavUrl(pLat, pLon)}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
                 const estRecharge = tags.amenity === 'charging_station';
                 const iconeChoisie = estRecharge ? iconeRecharge : iconeAtelier;
 
