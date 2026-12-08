@@ -472,7 +472,15 @@
                     <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1zM19 12h2a9 9 0 0 0-9-9v2c3.9 0 7 3.1 7 7zm-4 0h2c0-2.8-2.2-5-5-5v2c1.7 0 3 1.3 3 3z"/>
                 </svg>
             </div>
-        </button>
+        </button><button class="card-btn" onclick="launchRadar()" style="background: #2563eb;">
+    <div class="card-text">
+        <div class="card-title">Radar Météo</div>
+        <div class="card-sub">Précipitations en direct autour de moi</div>
+    </div>
+    <div class="icon-circle">
+        🌧️
+    </div>
+</button>
 
         <!-- 5e BOUTON : PROPOSER UN LIEU -->
         <button class="card-btn bg-proposer" onclick="openSuggestModal()">
@@ -1051,18 +1059,20 @@ modalStep1: "1. Où se situe ce lieu ?",
         document.getElementById('map').style.height = isSecours ? '24vh' : '68vh';
     }
 
-    function goHome() {
-        pickingMode = false;
-        if (document.getElementById('map')) {
-            document.getElementById('map').style.cursor = '';
-        }
-        desactiverEcranAllume();
-        document.getElementById('map-screen').style.display = 'none';
-        document.getElementById('home-screen').style.display = 'flex';
-        document.getElementById('btn-back').style.display = 'none';
-        document.getElementById('lang-switcher').style.display = 'flex';
-        document.getElementById('header-title').innerText = 'KristoMap';
+   function goHome() {
+    pickingMode = false;
+    if (document.getElementById('map')) {
+        document.getElementById('map').style.cursor = '';
     }
+    desactiverEcranAllume();
+    document.getElementById('map-screen').style.display = 'none';
+    document.getElementById('home-screen').style.display = 'flex';
+    document.getElementById('btn-back').style.display = 'none';
+    document.getElementById('lang-switcher').style.display = 'flex';
+    document.getElementById('header-title').innerText = 'KristoMap';
+
+    if (radarLayer) { map.removeLayer(radarLayer); radarLayer = null; }
+}
 
     function getGPS(callback) {
         const status = document.getElementById('status-bar');
@@ -1222,6 +1232,41 @@ function launchSearch(type) {
     }
 
     // --- ÉCRAN SECOURS ---
+
+let radarLayer = null;
+
+function launchRadar() {
+    // 1. Ouvre l'écran carte avec le titre (false = pas l'écran secours)
+    showMapScreen("Radar Météo", false);
+    document.getElementById('status-bar').innerText = "Chargement du radar pluie...";
+
+    // 2. Utilise ta fonction GPS existante
+    getGPS(async (lat, lon) => {
+        initMap(lat, lon);
+        
+        // Dézoom à 9 pour voir les nuages arriver sur la région
+        map.setView([lat, lon], 9);
+
+        // 3. Ajoute la couche de pluie RainViewer par-dessus
+        try {
+            const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
+            const data = await res.json();
+            const frames = data.radar.past;
+            const latest = frames[frames.length - 1];
+
+            if (radarLayer) map.removeLayer(radarLayer);
+
+            radarLayer = L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+                opacity: 0.65,
+                zIndex: 500
+            }).addTo(map);
+
+            document.getElementById('status-bar').innerText = "Radar pluie en direct";
+        } catch (err) {
+            document.getElementById('status-bar').innerText = "Erreur de chargement radar";
+        }
+    });
+}
     function launchSecours() {
         showMapScreen(t('secoursTitle'), true);
         activerEcranAllume();
