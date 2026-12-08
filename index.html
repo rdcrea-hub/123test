@@ -1257,9 +1257,11 @@ function launchRadar() {
             if (radarLayer) map.removeLayer(radarLayer);
 
             radarLayer = L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-                opacity: 0.65,
-                zIndex: 500
-            }).addTo(map);
+    opacity: 0.65,
+    zIndex: 500,
+    maxNativeZoom: 7,
+    maxZoom: 18
+}).addTo(map);
 
             document.getElementById('status-bar').innerText = "Radar pluie en direct";
         } catch (err) {
