@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KristoMap</title>
+    <title>KristoMap - Carte vélo, points d'eau, secours et radar pluie en Belgique</title>
+    <meta name="description" content="L'outil gratuit et rapide pour les cyclistes en Belgique : localisez les points d'eau, réparateurs vélo, radar de pluie en direct et position GPS d'urgence.">
+    <meta property="og:title" content="KristoMap - Le couteau suisse du cycliste">
+    <meta property="og:description" content="Points d'eau, réparateurs, radar pluie en direct et bouton secours GPS.">
+    <meta property="og:type" content="website">
+
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
@@ -594,6 +599,12 @@
             chasseSub: "Vérifier les bois fermés (ChasseOnWeb)",
             proposerTitle: "Proposer un lieu",
             proposerSub: "Magasin vélo, borne, boulangerie, eau...",
+            radarTitle: "Radar Météo",
+            radarSub: "Précipitations en direct autour de moi",
+            radarLoading: "Chargement de l'animation radar...",
+            radarPast: "Passé",
+            radarForecast: "Prévision",
+            radarError: "Erreur de chargement radar",
             modalTitle: "Proposer un lieu manquant",
 modalStep1: "1. Où se situe ce lieu ?",
             btnGps: "📍 Ma position GPS",
@@ -662,6 +673,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             chasseSub: "Gesloten bossen controleren (ChasseOnWeb)",
             proposerTitle: "Een plaats voorstellen",
             proposerSub: "Fietsenwinkel, laadpaal, bakkerij, water...",
+            radarTitle: "Buienradar",
+            radarSub: "Live neerslag om me heen",
+            radarLoading: "Radaranimatie laden...",
+            radarPast: "Verleden",
+            radarForecast: "Voorspelling",
+            radarError: "Fout bij het laden van de radar",
             modalTitle: "Een ontbrekende plaats voorstellen",
             modalStep1: "1. Waar bevindt deze plaats zich?",
             btnGps: "📍 Mijn GPS-locatie",
@@ -730,6 +747,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             chasseSub: "Check closed woods (ChasseOnWeb)",
             proposerTitle: "Suggest a place",
             proposerSub: "Bike shop, charger, bakery, water...",
+            radarTitle: "Weather Radar",
+            radarSub: "Live rain around me",
+            radarLoading: "Loading radar animation...",
+            radarPast: "Past",
+            radarForecast: "Forecast",
+            radarError: "Radar loading error",
             modalTitle: "Suggest a missing place",
             modalStep1: "1. Where is this place located?",
             btnGps: "📍 My GPS location",
@@ -798,6 +821,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             chasseSub: "Gesperrte Wälder prüfen (ChasseOnWeb)",
             proposerTitle: "Einen Ort vorschlagen",
             proposerSub: "Fahrradladen, Ladestation, Bäckerei, Wasser...",
+            radarTitle: "Wetterradar",
+            radarSub: "Live-Niederschlag in meiner Nähe",
+            radarLoading: "Radaranimation wird geladen...",
+            radarPast: "Vergangenheit",
+            radarForecast: "Vorhersage",
+            radarError: "Fehler beim Laden des Radars",
             modalTitle: "Fehlenden Ort vorschlagen",
             modalStep1: "1. Wo befindet sich dieser Ort?",
             btnGps: "📍 Meine GPS-Position",
@@ -1239,8 +1268,8 @@ let radarLayers = [];
 let radarTimer = null;
 
 function launchRadar() {
-    showMapScreen("Radar Météo", false);
-    document.getElementById('status-bar').innerText = "Chargement de l'animation radar...";
+    showMapScreen(t('radarTitle'), false);
+    document.getElementById('status-bar').innerText = t('radarLoading');
 
     getGPS(async (lat, lon) => {
         initMap(lat, lon);
@@ -1250,17 +1279,14 @@ function launchRadar() {
             const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
             const data = await res.json();
 
-            // Combine les 2h passées + les prévisions (nowcast)
             const past = data.radar.past || [];
             const nowcast = data.radar.nowcast || [];
             const allFrames = [...past, ...nowcast];
 
-            // Nettoie d'anciennes couches si besoin
             if (radarTimer) clearInterval(radarTimer);
-            radarLayers.forEach(l => map.removeLayer(l));
+            radarLayers.forEach(item => map.removeLayer(item.layer));
             radarLayers = [];
 
-            // Prépare toutes les images sur la carte (invisibles au départ)
             radarLayers = allFrames.map(frame => {
                 const layer = L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
                     opacity: 0,
@@ -1271,34 +1297,30 @@ function launchRadar() {
                 return { layer, time: frame.time, isForecast: frame.time > past[past.length - 1].time };
             });
 
-            // Lance la boucle d'animation
             let index = 0;
             const updateFrame = () => {
-                // Cache toutes les images sauf celle en cours
                 radarLayers.forEach((item, i) => {
                     item.layer.setOpacity(i === index ? 0.65 : 0);
                 });
 
-                // Affiche l'heure de l'image dans ta barre du haut
                 const current = radarLayers[index];
                 const date = new Date(current.time * 1000);
                 const heure = date.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
-                const label = current.isForecast ? "Prévision" : "Passé";
+                const label = current.isForecast ? t('radarForecast') : t('radarPast');
                 
                 document.getElementById('status-bar').innerText = `Radar : ${heure} (${label})`;
 
                 index = (index + 1) % radarLayers.length;
             };
 
-            updateFrame(); // Affiche la première image tout de suite
-            radarTimer = setInterval(updateFrame, 600); // Change toutes les 0.6 sec
+            updateFrame();
+            radarTimer = setInterval(updateFrame, 600);
 
         } catch (err) {
-            document.getElementById('status-bar').innerText = "Erreur de chargement radar";
+            document.getElementById('status-bar').innerText = t('radarError');
         }
     });
-}
-    function launchSecours() {
+}    function launchSecours() {
         showMapScreen(t('secoursTitle'), true);
         activerEcranAllume();
         document.getElementById('secours-adresse').innerText = t('searchingStreet');
