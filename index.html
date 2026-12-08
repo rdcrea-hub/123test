@@ -1071,9 +1071,9 @@ modalStep1: "1. Où se situe ce lieu ?",
     document.getElementById('lang-switcher').style.display = 'flex';
     document.getElementById('header-title').innerText = 'KristoMap';
 
-    if (radarLayer) { map.removeLayer(radarLayer); radarLayer = null; }
-}
-
+    if (radarTimer) { clearInterval(radarTimer); radarTimer = null; }
+radarLayers.forEach(item => map.removeLayer(item.layer));
+radarLayers = []; }
     function getGPS(callback) {
         const status = document.getElementById('status-bar');
         status.innerText = t('searchingGPS');
@@ -1235,35 +1235,64 @@ function launchSearch(type) {
 
 let radarLayer = null;
 
-function launchRadar() {
-    // 1. Ouvre l'écran carte avec le titre (false = pas l'écran secours)
-    showMapScreen("Radar Météo", false);
-    document.getElementById('status-bar').innerText = "Chargement du radar pluie...";
+let radarLayers = [];
+let radarTimer = null;
 
-    // 2. Utilise ta fonction GPS existante
+function launchRadar() {
+    showMapScreen("Radar Météo", false);
+    document.getElementById('status-bar').innerText = "Chargement de l'animation radar...";
+
     getGPS(async (lat, lon) => {
         initMap(lat, lon);
-        
-        // Dézoom à 9 pour voir les nuages arriver sur la région
-        map.setView([lat, lon], 9);
+        map.setView([lat, lon], 8);
 
-        // 3. Ajoute la couche de pluie RainViewer par-dessus
         try {
             const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
             const data = await res.json();
-            const frames = data.radar.past;
-            const latest = frames[frames.length - 1];
 
-            if (radarLayer) map.removeLayer(radarLayer);
+            // Combine les 2h passées + les prévisions (nowcast)
+            const past = data.radar.past || [];
+            const nowcast = data.radar.nowcast || [];
+            const allFrames = [...past, ...nowcast];
 
-            radarLayer = L.tileLayer(`${data.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-    opacity: 0.65,
-    zIndex: 500,
-    maxNativeZoom: 7,
-    maxZoom: 18
-}).addTo(map);
+            // Nettoie d'anciennes couches si besoin
+            if (radarTimer) clearInterval(radarTimer);
+            radarLayers.forEach(l => map.removeLayer(l));
+            radarLayers = [];
 
-            document.getElementById('status-bar').innerText = "Radar pluie en direct";
+            // Prépare toutes les images sur la carte (invisibles au départ)
+            radarLayers = allFrames.map(frame => {
+                const layer = L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+                    opacity: 0,
+                    zIndex: 500,
+                    maxNativeZoom: 7,
+                    maxZoom: 18
+                }).addTo(map);
+                return { layer, time: frame.time, isForecast: frame.time > past[past.length - 1].time };
+            });
+
+            // Lance la boucle d'animation
+            let index = 0;
+            const updateFrame = () => {
+                // Cache toutes les images sauf celle en cours
+                radarLayers.forEach((item, i) => {
+                    item.layer.setOpacity(i === index ? 0.65 : 0);
+                });
+
+                // Affiche l'heure de l'image dans ta barre du haut
+                const current = radarLayers[index];
+                const date = new Date(current.time * 1000);
+                const heure = date.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
+                const label = current.isForecast ? "Prévision" : "Passé";
+                
+                document.getElementById('status-bar').innerText = `Radar : ${heure} (${label})`;
+
+                index = (index + 1) % radarLayers.length;
+            };
+
+            updateFrame(); // Affiche la première image tout de suite
+            radarTimer = setInterval(updateFrame, 600); // Change toutes les 0.6 sec
+
         } catch (err) {
             document.getElementById('status-bar').innerText = "Erreur de chargement radar";
         }
