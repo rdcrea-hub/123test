@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tovoz - Carte vélo, points d'eau, secours et radar pluie en Belgique</title>
-    <meta name="description" content="L'outil gratuit et rapide pour les cyclistes en Belgique : localisez les points d'eau, réparateurs vélo, radar de pluie en direct et position GPS d'urgence.">
-    <meta property="og:title" content="Tovoz - Le couteau suisse du cycliste">
-    <meta property="og:description" content="Points d'eau, réparateurs, radar pluie en direct et bouton secours GPS.">
+    <title>Tovoz - Carte ravitaillement, points d'eau, secours et radar pluie</title>
+    <meta name="description" content="L'outil gratuit et sans inscription pour vos sorties en extérieur : localisez les ravitaillements, points d'eau, radar de pluie en direct et position GPS d'urgence.">
+    <meta property="og:title" content="Tovoz - L'outil des sorties en extérieur">
+    <meta property="og:description" content="Ravitaillements, points d'eau, radar pluie en direct et bouton secours GPS.">
     <meta property="og:type" content="website">
 
     <link rel="manifest" href="manifest.json">
@@ -439,6 +439,44 @@
 <div class="container">
     <!-- ÉCRAN 1 : MENU PRINCIPAL -->
     <div id="home-screen">
+        <!-- 1. RAVITO & EAU (Bleu dégradé) -->
+        <button class="card-btn bg-eau" onclick="launchSearch('ravito')">
+            <div class="card-text">
+                <div class="card-title" id="t-ravito-title">Ravito &amp; Point d'eau</div>
+                <div class="card-sub" id="t-ravito-sub">Boulangeries, épiceries, fontaines, eau potable</div>
+            </div>
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2z"/>
+                </svg>
+            </div>
+        </button>
+
+        <!-- 2. RADAR MÉTÉO (Gris ardoise) -->
+        <button class="card-btn" onclick="launchRadar()" style="background: linear-gradient(135deg, #334155, #64748b);">
+            <div class="card-text">
+                <div class="card-title" id="t-radar-title">Radar Météo</div>
+                <div class="card-sub" id="t-radar-sub">Précipitations en direct autour de moi</div>
+            </div>
+            <div class="icon-circle" style="font-size: 28px; line-height: 1;">
+                🌧️
+            </div>
+        </button>
+
+        <!-- 3. SECOURS (Rouge) -->
+        <button class="card-btn bg-secours" onclick="launchSecours()">
+            <div class="card-text">
+                <div class="card-title" id="t-secours-title">Secours</div>
+                <div class="card-sub" id="t-secours-sub">Ma position exacte, 112 ou SMS à un proche</div>
+            </div>
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1zM19 12h2a9 9 0 0 0-9-9v2c3.9 0 7 3.1 7 7zm-4 0h2c0-2.8-2.2-5-5-5v2c1.7 0 3 1.3 3 3z"/>
+                </svg>
+            </div>
+        </button>
+
+        <!-- 4. ATELIER & RECHARGE VAE (Orange) -->
         <button class="card-btn bg-atelier" onclick="launchSearch('atelier')">
             <div class="card-text">
                 <div class="card-title" id="t-atelier-title">Atelier &amp; Recharge VAE</div>
@@ -451,51 +489,7 @@
             </div>
         </button>
 
-        <button class="card-btn bg-ravito" onclick="launchSearch('ravito')">
-            <div class="card-text">
-                <div class="card-title" id="t-ravito-title">Ravito</div>
-                <div class="card-sub" id="t-ravito-sub">Boulangeries, épiceries, supermarchés</div>
-            </div>
-            <div class="icon-circle">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 2C9.8 2 8 3.8 8 6s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm0 10c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4zm-7-2.5L2.5 7 1 8.5 4.5 12H7v-2.5zm14 0V12h2.5L23 8.5 21.5 7 19 9.5z"/>
-                </svg>
-            </div>
-        </button>
-
-        <button class="card-btn bg-eau" onclick="launchSearch('eau')">
-            <div class="card-text">
-                <div class="card-title" id="t-eau-title">Point d'eau public</div>
-                <div class="card-sub" id="t-eau-sub">Fontaines, robinets, eau potable</div>
-            </div>
-            <div class="icon-circle">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2z"/>
-                </svg>
-            </div>
-        </button>
-
-        <button class="card-btn bg-secours" onclick="launchSecours()">
-            <div class="card-text">
-                <div class="card-title" id="t-secours-title">Secours</div>
-                <div class="card-sub" id="t-secours-sub">Ma position exacte, 112 ou SMS à un proche</div>
-            </div>
-            <div class="icon-circle">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1zM19 12h2a9 9 0 0 0-9-9v2c3.9 0 7 3.1 7 7zm-4 0h2c0-2.8-2.2-5-5-5v2c1.7 0 3 1.3 3 3z"/>
-                </svg>
-            </div>
-        <button class="card-btn" onclick="launchRadar()" style="background: linear-gradient(135deg, #334155, #64748b);">
-    <div class="card-text">
-        <div class="card-title" id="t-radar-title">Radar Météo</div>
-        <div class="card-sub" id="t-radar-sub">Précipitations en direct autour de moi</div>
-    </div>
-    <div class="icon-circle" style="font-size: 28px; line-height: 1;">
-        🌧️
-    </div>
-</button>
-
-        <!-- 5e BOUTON : PROPOSER UN LIEU -->
+        <!-- 5. PROPOSER UN LIEU (Violet) -->
         <button class="card-btn bg-proposer" onclick="openSuggestModal()">
             <div class="card-text">
                 <div class="card-title" id="t-proposer-title">Proposer un lieu</div>
@@ -508,7 +502,7 @@
             </div>
         </button>
 
-<!-- 6e BOUTON : CHASSES EN COURS (CHASSEONWEB) -->
+        <!-- 6. CHASSES EN COURS (Jaune/Ocre) -->
         <button class="card-btn bg-chasse" onclick="window.open('https://www.chasseonweb.be/', '_blank', 'noopener,noreferrer')">
             <div class="card-text">
                 <div class="card-title" id="t-chasse-title">Chasses en cours</div>
@@ -597,8 +591,8 @@
             back: "← Retour",
             atelierTitle: "Atelier & Recharge VAE",
             atelierSub: "Vélocistes, bornes de réparation, prises",
-            ravitoTitle: "Ravito",
-            ravitoSub: "Boulangeries, épiceries, supermarchés",
+            ravitoTitle: "Ravito & Point d'eau",
+            ravitoSub: "Boulangeries, épiceries, fontaines, eau potable",
             eauTitle: "Point d'eau public",
             eauSub: "Fontaines, robinets, eau potable",
             secoursTitle: "Secours",
@@ -671,8 +665,8 @@ modalStep1: "1. Où se situe ce lieu ?",
             back: "← Terug",
             atelierTitle: "Fietsenmaker & E-bike laden",
             atelierSub: "Fietsenwinkels, herstelpalen, laadpunten",
-            ravitoTitle: "Bevoorrading",
-            ravitoSub: "Bakkerijen, buurtwinkels, supermarkten",
+            ravitoTitle: "Bevoorrading & Waterpunt",
+            ravitoSub: "Bakkerijen, buurtwinkels, fonteinen, drinkwater",
             eauTitle: "Openbaar waterpunt",
             eauSub: "Fonteinen, kranen, drinkwater",
             secoursTitle: "Noodhulp",
@@ -745,8 +739,8 @@ modalStep1: "1. Où se situe ce lieu ?",
             back: "← Back",
             atelierTitle: "Bike Shop & E-Bike Charge",
             atelierSub: "Bike shops, repair stations, outlets",
-            ravitoTitle: "Food & Supplies",
-            ravitoSub: "Bakeries, grocery stores, supermarkets",
+            ravitoTitle: "Supplies & Water Point",
+            ravitoSub: "Bakeries, grocery stores, fountains, drinking water",
             eauTitle: "Public Water Point",
             eauSub: "Fountains, taps, drinking water",
             secoursTitle: "Emergency",
@@ -819,8 +813,8 @@ modalStep1: "1. Où se situe ce lieu ?",
             back: "← Zurück",
             atelierTitle: "Werkstatt & E-Bike-Laden",
             atelierSub: "Fahrradläden, Reparaturstationen, Steckdosen",
-            ravitoTitle: "Verpflegung",
-            ravitoSub: "Bäckereien, Lebensmittelläden, Supermärkte",
+            ravitoTitle: "Verpflegung & Wasserpunkt",
+            ravitoSub: "Bäckereien, Lebensmittelläden, Brunnen, Trinkwasser",
             eauTitle: "Öffentlicher Wasserpunkt",
             eauSub: "Brunnen, Wasserhähne, Trinkwasser",
             secoursTitle: "Notruf",
@@ -931,12 +925,10 @@ modalStep1: "1. Où se situe ce lieu ?",
         document.getElementById('t-atelier-sub').innerText = t('atelierSub');
         document.getElementById('t-ravito-title').innerText = t('ravitoTitle');
         document.getElementById('t-ravito-sub').innerText = t('ravitoSub');
-        document.getElementById('t-eau-title').innerText = t('eauTitle');
-        document.getElementById('t-eau-sub').innerText = t('eauSub');
         document.getElementById('t-secours-title').innerText = t('secoursTitle');
-                     document.getElementById('t-secours-sub').innerText = t('secoursSub');
-                    document.getElementById('t-radar-title').innerText = t('radarTitle');
-                    document.getElementById('t-radar-sub').innerText = t('radarSub');
+        document.getElementById('t-secours-sub').innerText = t('secoursSub');
+        document.getElementById('t-radar-title').innerText = t('radarTitle');
+        document.getElementById('t-radar-sub').innerText = t('radarSub');
         document.getElementById('t-chasse-title').innerText = t('chasseTitle');
         document.getElementById('t-chasse-sub').innerText = t('chasseSub');
         document.getElementById('t-install-btn').innerText = t('installBtn');
@@ -1191,12 +1183,11 @@ function launchSearch(type) {
                     correspond = tags.shop === 'bicycle' ||
                                  tags.amenity === 'bicycle_repair_station' ||
                                  (tags.amenity === 'charging_station' && tags.bicycle === 'yes');
-                } else if (type === 'ravito') {
+               } else if (type === 'ravito') {
                     correspond = tags.shop === 'bakery' ||
                                  tags.shop === 'supermarket' ||
-                                 tags.shop === 'convenience';
-                } else if (type === 'eau') {
-                    correspond = tags.amenity === 'drinking_water' ||
+                                 tags.shop === 'convenience' ||
+                                 tags.amenity === 'drinking_water' ||
                                  (tags.man_made === 'water_tap' && tags.drinking_water !== 'no');
                 }
 
@@ -1230,16 +1221,22 @@ function launchSearch(type) {
                 });
             }
 
-            const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes
+            const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes et commerces
             const iconeAtelier = creerIconeCouleur("#e67e22");  // Orange pour les ateliers
+            const iconeEau = creerIconeCouleur("#2980b9");      // Bleu pour les points d'eau
+
             aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
                 bounds.extend([pLat, pLon]);
 
+                const estEau = tags.amenity === 'drinking_water' || tags.man_made === 'water_tap';
+                const estRecharge = tags.amenity === 'charging_station';
+                const estRavito = tags.shop === 'bakery' || tags.shop === 'supermarket' || tags.shop === 'convenience';
+
                 let name = tags.name;
                 if (!name) {
-                    if (type === 'eau') {
+                    if (estEau) {
                         name = t('defEau');
-                    } else if (tags.amenity === 'charging_station') {
+                    } else if (estRecharge) {
                         name = t('defCharge');
                     } else if (tags.amenity === 'bicycle_repair_station') {
                         name = t('defRepair');
@@ -1254,8 +1251,10 @@ function launchSearch(type) {
                 popupHtml += `<br>`;
                 if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">${t('callBtn')}</a>`;
                 popupHtml += `<a href="${getNavUrl(pLat, pLon)}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
-                const estRecharge = tags.amenity === 'charging_station';
-                const iconeChoisie = estRecharge ? iconeRecharge : iconeAtelier;
+
+                let iconeChoisie = iconeAtelier;
+                if (estEau) iconeChoisie = iconeEau;
+                else if (estRecharge || estRavito) iconeChoisie = iconeRecharge;
 
                 L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
             });
