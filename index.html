@@ -53,11 +53,17 @@
             margin: 0 auto;
         }
         #header-title {
-            flex: 1;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#header-title img {
+    height: 38px; /* Ajuste la hauteur selon tes préférences (ex: entre 35px et 42px) */
+    width: auto;
+    display: block;
+    object-fit: contain;
         }
         .btn-back {
             background: rgba(255,255,255,0.2);
@@ -419,7 +425,9 @@
 
 <header>
     <button id="btn-back" class="btn-back" onclick="goHome()">← Retour</button>
-    <span id="header-title">Tovoz</span>
+    <div id="header-title">
+    <img src="tovoz-logo.png" alt="Tovoz">
+</div>
     <div id="lang-switcher" class="lang-switcher">
         <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
         <button class="lang-btn" data-lang="nl" onclick="setLang('nl')">NL</button>
@@ -1085,7 +1093,7 @@ modalStep1: "1. Où se situe ce lieu ?",
         document.getElementById('map-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'block';
         document.getElementById('lang-switcher').style.display = 'none';
-        document.getElementById('header-title').innerText = title;
+        document.getElementById('header-title').innerHTML = '<img src="tovoz-logo.png" alt="Tovoz">';
         document.getElementById('secours-panel').style.display = isSecours ? 'block' : 'none';
         document.getElementById('map').style.height = isSecours ? '24vh' : '68vh';
     }
@@ -1100,7 +1108,7 @@ modalStep1: "1. Où se situe ce lieu ?",
     document.getElementById('home-screen').style.display = 'flex';
     document.getElementById('btn-back').style.display = 'none';
     document.getElementById('lang-switcher').style.display = 'flex';
-    document.getElementById('header-title').innerText = 'Tovoz';
+    //document.getElementById('header-title').innerText = 'Tovoz';
 
     if (radarTimer) { clearInterval(radarTimer); radarTimer = null; }
 radarLayers.forEach(item => map.removeLayer(item.layer));
