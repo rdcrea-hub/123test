@@ -524,6 +524,7 @@
     <!-- ÉCRAN 2 : CARTE + RÉSULTATS OU SECOURS -->
     <div id="map-screen">
         <div id="status-bar">Localisation en cours...</div>
+        <div id="meteo-forecast" style="display:none; background:#1e293b; color:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:8px; font-size:0.88rem; font-weight:600; text-align:center; border-left:4px solid #38bdf8;"></div>
         <div id="map"></div>
 
         <div id="secours-panel">
@@ -607,6 +608,10 @@
             radarPast: "Passé",
             radarForecast: "Prévision",
             radarError: "Erreur de chargement radar",
+            rainNone: "Prochaines 2h : Temps sec (0% de risque)",
+            rainLow: "Prochaines 2h : Risque de pluie faible",
+            rainMod: "Prochaines 2h : Risque de pluie modéré",
+            rainHigh: "Prochaines 2h : Pluie probable",
             modalTitle: "Proposer un lieu manquant",
 modalStep1: "1. Où se situe ce lieu ?",
             btnGps: "📍 Ma position GPS",
@@ -681,6 +686,10 @@ modalStep1: "1. Où se situe ce lieu ?",
             radarPast: "Verleden",
             radarForecast: "Voorspelling",
             radarError: "Fout bij het laden van de radar",
+            rainNone: "Komende 2u: Droog weer (0% kans)",
+            rainLow: "Komende 2u: Kleine kans op regen",
+            rainMod: "Komende 2u: Matige kans op regen",
+            rainHigh: "Komende 2u: Regen waarschijnlijk",
             modalTitle: "Een ontbrekende plaats voorstellen",
             modalStep1: "1. Waar bevindt deze plaats zich?",
             btnGps: "📍 Mijn GPS-locatie",
@@ -755,6 +764,10 @@ modalStep1: "1. Où se situe ce lieu ?",
             radarPast: "Past",
             radarForecast: "Forecast",
             radarError: "Radar loading error",
+            rainNone: "Next 2h: Dry weather (0% risk)",
+            rainLow: "Next 2h: Low risk of rain",
+            rainMod: "Next 2h: Moderate risk of rain",
+            rainHigh: "Next 2h: Rain likely",
             modalTitle: "Suggest a missing place",
             modalStep1: "1. Where is this place located?",
             btnGps: "📍 My GPS location",
@@ -829,6 +842,10 @@ modalStep1: "1. Où se situe ce lieu ?",
             radarPast: "Vergangenheit",
             radarForecast: "Vorhersage",
             radarError: "Fehler beim Laden des Radars",
+            rainNone: "Nächste 2 Std.: Trocken (0% Risiko)",
+            rainLow: "Nächste 2 Std.: Geringes Regenrisiko",
+            rainMod: "Nächste 2 Std.: Mäßiges Regenrisiko",
+            rainHigh: "Nächste 2 Std.: Regen wahrscheinlich",
             modalTitle: "Fehlenden Ort vorschlagen",
             modalStep1: "1. Wo befindet sich dieser Ort?",
             btnGps: "📍 Meine GPS-Position",
@@ -1081,6 +1098,7 @@ modalStep1: "1. Où se situe ce lieu ?",
     }
 
     function showMapScreen(title, isSecours) {
+        document.getElementById('meteo-forecast').style.display = 'none';
         document.getElementById('home-screen').style.display = 'none';
         document.getElementById('map-screen').style.display = 'flex';
         document.getElementById('btn-back').style.display = 'block';
@@ -1283,6 +1301,33 @@ function launchRadar() {
     getGPS(async (lat, lon) => {
         initMap(lat, lon);
         map.setView([lat, lon], 8);
+// Prévision pluie 2h via Open-Meteo (gratuit, sans clé)
+        const forecastBox = document.getElementById('meteo-forecast');
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,precipitation&forecast_hours=3&timezone=auto`)
+            .then(r => r.json())
+            .then(meteo => {
+                if (!meteo.hourly) return;
+                const probs = meteo.hourly.precipitation_probability.slice(0, 3);
+                const rains = meteo.hourly.precipitation.slice(0, 3);
+                const maxProb = Math.max(...probs);
+                const maxRain = Math.max(...rains);
+
+                if (maxRain >= 1.0 || maxProb >= 70) {
+                    forecastBox.innerText = `☔ ${t('rainHigh')} (${maxProb}%)`;
+                    forecastBox.style.borderLeftColor = "#ef4444";
+                } else if (maxRain >= 0.2 || maxProb >= 35) {
+                    forecastBox.innerText = `🌦️ ${t('rainMod')} (${maxProb}%)`;
+                    forecastBox.style.borderLeftColor = "#f59e0b";
+                } else if (maxProb >= 15) {
+                    forecastBox.innerText = `☁️ ${t('rainLow')} (${maxProb}%)`;
+                    forecastBox.style.borderLeftColor = "#38bdf8";
+                } else {
+                    forecastBox.innerText = `☀️ ${t('rainNone')}`;
+                    forecastBox.style.borderLeftColor = "#22c55e";
+                }
+                forecastBox.style.display = 'block';
+            })
+            .catch(() => {});
 
         try {
             const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
