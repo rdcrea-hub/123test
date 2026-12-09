@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KristoMap - Carte vélo, points d'eau, secours et radar pluie en Belgique</title>
+    <title>Tovoz - Carte vélo, points d'eau, secours et radar pluie en Belgique</title>
     <meta name="description" content="L'outil gratuit et rapide pour les cyclistes en Belgique : localisez les points d'eau, réparateurs vélo, radar de pluie en direct et position GPS d'urgence.">
-    <meta property="og:title" content="KristoMap - Le couteau suisse du cycliste">
+    <meta property="og:title" content="Tovoz - Le couteau suisse du cycliste">
     <meta property="og:description" content="Points d'eau, réparateurs, radar pluie en direct et bouton secours GPS.">
     <meta property="og:type" content="website">
 
@@ -419,7 +419,7 @@
 
 <header>
     <button id="btn-back" class="btn-back" onclick="goHome()">← Retour</button>
-    <span id="header-title">KristoMap</span>
+    <span id="header-title">Tovoz</span>
     <div id="lang-switcher" class="lang-switcher">
         <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
         <button class="lang-btn" data-lang="nl" onclick="setLang('nl')">NL</button>
@@ -884,17 +884,17 @@ modalStep1: "1. Où se situe ce lieu ?",
     };
 
     function configurerICE() {
-        const actuel = localStorage.getItem('kristomap_ice') || "";
+        const actuel = localStorage.getItem('Tovoz_ice') || "";
         const nouveau = prompt(t('promptIce'), actuel);
         if (nouveau !== null && nouveau.trim() !== "") {
-            localStorage.setItem('kristomap_ice', nouveau.trim());
+            localStorage.setItem('Tovoz_ice', nouveau.trim());
             return nouveau.trim();
         }
         return null;
     }
 
     function appelerICE() {
-        let num = localStorage.getItem('kristomap_ice');
+        let num = localStorage.getItem('Tovoz_ice');
         if (!num) {
             num = configurerICE();
         }
@@ -903,7 +903,7 @@ modalStep1: "1. Où se situe ce lieu ?",
         }
     }
 
-    let currentLang = localStorage.getItem('kristomap_lang');
+    let currentLang = localStorage.getItem('Tovoz_lang');
     if (!currentLang || !TRANSLATIONS[currentLang]) {
         const navLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
         currentLang = TRANSLATIONS[navLang] ? navLang : 'fr';
@@ -961,7 +961,7 @@ modalStep1: "1. Où se situe ce lieu ?",
 
     function setLang(lang) {
         currentLang = lang;
-        localStorage.setItem('kristomap_lang', lang);
+        localStorage.setItem('Tovoz_lang', lang);
         applyLanguage();
     }
 
@@ -1100,7 +1100,7 @@ modalStep1: "1. Où se situe ce lieu ?",
     document.getElementById('home-screen').style.display = 'flex';
     document.getElementById('btn-back').style.display = 'none';
     document.getElementById('lang-switcher').style.display = 'flex';
-    document.getElementById('header-title').innerText = 'KristoMap';
+    document.getElementById('header-title').innerText = 'Tovoz';
 
     if (radarTimer) { clearInterval(radarTimer); radarTimer = null; }
 radarLayers.forEach(item => map.removeLayer(item.layer));
@@ -1447,7 +1447,7 @@ dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
         const nom = document.getElementById("poiName").value.trim() || "Non précisé";
         const osmLink = `https://www.openstreetmap.org/?mlat=${selectedCoords.lat}&mlon=${selectedCoords.lon}#map=18/${selectedCoords.lat}/${selectedCoords.lon}`;
 
-        const subject = encodeURIComponent(`[KristoMap] Ajout d'un point manquant : ${type}`);
+        const subject = encodeURIComponent(`[Tovoz] Ajout d'un point manquant : ${type}`);
         const body = encodeURIComponent(
             `Bonjour,\n\n` +
             `Je désire vous proposer l'ajout de ce point manquant sur la carte :\n\n` +
