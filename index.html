@@ -1279,8 +1279,9 @@ if (type === 'atelier') {
                 L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
             });
 
-            status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
+status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
             setTimeout(() => {
+                map.invalidateSize();
                 map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
             }, 250);
 
