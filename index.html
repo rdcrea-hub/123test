@@ -647,7 +647,7 @@ modalStep1: "1. Où se situe ce lieu ?",
             defService: "Point de service",
             callBtn: "📞 Appeler",
             goBtn: "🗺️ Y aller",
-            secoursReady: "Position prête pour les secours",
+            secoursReady: "💊 Pharmacies autour de vous",
             searchingStreet: "Recherche de la rue...",
             offRoad: "Hors voirie nommée",
             addressNotFound: "Adresse non trouvée (utilisez le GPS)",
@@ -725,7 +725,7 @@ modalStep1: "1. Où se situe ce lieu ?",
             defService: "Servicepunt",
             callBtn: "📞 Bellen",
             goBtn: "🗺️ Route",
-            secoursReady: "Locatie klaar voor hulpdiensten",
+            secoursReady: "💊 Apotheken in de buurt",
             searchingStreet: "Straat zoeken...",
             offRoad: "Buiten benoemde weg",
             addressNotFound: "Adres niet gevonden (gebruik GPS)",
@@ -803,7 +803,7 @@ modalStep1: "1. Où se situe ce lieu ?",
             defService: "Service point",
             callBtn: "📞 Call",
             goBtn: "🗺️ Directions",
-            secoursReady: "Location ready for emergency",
+            secoursReady: "💊 Pharmacies around you",
             searchingStreet: "Searching street...",
             offRoad: "Off named road",
             addressNotFound: "Address not found (use GPS)",
@@ -881,7 +881,7 @@ modalStep1: "1. Où se situe ce lieu ?",
             defService: "Servicepunkt",
             callBtn: "📞 Anrufen",
             goBtn: "🗺️ Route",
-            secoursReady: "Position für Notruf bereit",
+            secoursReady: "💊 Apotheken in der Nähe",
             searchingStreet: "Straße wird gesucht...",
             offRoad: "Außerhalb benannter Straßen",
             addressNotFound: "Adresse nicht gefunden (GPS nutzen)",
@@ -1197,17 +1197,15 @@ function launchSearch(type) {
                 const tags = el.tags || {};
                 let correspond = false;
 
-                if (type === 'atelier') {
-                    correspond = tags.shop === 'bicycle' ||
-                                 tags.amenity === 'bicycle_repair_station' ||
-                                 (tags.amenity === 'charging_station' && tags.bicycle === 'yes');
-               } else if (type === 'ravito') {
-                    correspond = tags.shop === 'bakery' ||
-                                 tags.shop === 'supermarket' ||
-                                 tags.shop === 'convenience' ||
-                                 tags.amenity === 'drinking_water' ||
-                                 (tags.man_made === 'water_tap' && tags.drinking_water !== 'no');
-                }
+                } else if (type === 'ravito') {
+    correspond = tags.shop === 'bakery' ||
+                 tags.shop === 'supermarket' ||
+                 tags.shop === 'convenience' ||
+                 tags.amenity === 'drinking_water' ||
+                 (tags.man_made === 'water_tap' && tags.drinking_water !== 'no');
+} else if (type === 'secours') {
+    correspond = tags.amenity === 'pharmacy';
+}
 
                 if (!correspond) return;
 
@@ -1381,12 +1379,14 @@ function launchRadar() {
         document.getElementById('secours-gps').innerText = "GPS : --, --";
 
         getGPS((lat, lon) => {
-            initMap(lat, lon);
-            const fLat = lat.toFixed(5);
-            const fLon = lon.toFixed(5);
+    initMap(lat, lon);
+    chargerPointsLocaux('secours', lat, lon);
 
-            document.getElementById('status-bar').innerText = t('secoursReady');
-            document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
+    const fLat = lat.toFixed(5);
+    const fLon = lon.toFixed(5);
+
+    document.getElementById('status-bar').innerText = t('secoursReady');
+    document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
 
             dernierTexteSecours = t('smsText')(fLat, fLon);
 
