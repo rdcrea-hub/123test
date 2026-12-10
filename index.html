@@ -1105,7 +1105,7 @@ modalStep1: "1. Où se situe ce lieu ?",
         document.getElementById('lang-switcher').style.display = 'none';
         document.getElementById('header-title').innerHTML = '<img src="tovoz-logo.png" alt="Tovoz">';
         document.getElementById('secours-panel').style.display = isSecours ? 'block' : 'none';
-        document.getElementById('map').style.height = isSecours ? '24vh' : '68vh';
+        document.getElementById('map').style.height = isSecours ? '38vh' : '68vh';
     }
 
    function goHome() {
@@ -1160,7 +1160,7 @@ function launchSearch(type) {
 
         getGPS((lat, lon) => {
             initMap(lat, lon);
-            chargerPointsLocaux(type, lat, lon);
+            chargerPointsLocaux('secours', lat, lon);
         });
     }
 
