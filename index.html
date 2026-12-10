@@ -1382,13 +1382,12 @@ function launchRadar() {
             document.getElementById('status-bar').innerText = t('radarError');
         }
     });
-}    function launchSecours() {
+}   
+ function launchSecours() {
         showMapScreen(t('secoursTitle'), true);
         activerEcranAllume();
         document.getElementById('secours-adresse').innerText = t('searchingStreet');
         document.getElementById('secours-gps').innerText = "GPS : --, --";
-}
-
         getGPS((lat, lon) => {
     initMap(lat, lon);
     chargerPointsLocaux('secours', lat, lon);
