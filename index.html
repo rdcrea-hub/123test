@@ -1105,7 +1105,7 @@ window.addEventListener('popstate', function(event) {
         document.getElementById('meteo-forecast').style.display = 'none';
         document.getElementById('home-screen').style.display = 'none';
         document.getElementById('map-screen').style.display = 'flex';
-        history.pushState({ page: 'map' }, '', '#carte');
+        history.pushState({ page: 'map' }, '');
         document.getElementById('btn-back').style.display = 'block';
         document.getElementById('lang-switcher').style.display = 'none';
         document.getElementById('header-title').innerHTML = '<img src="tovoz-logo.png" alt="Tovoz">';
