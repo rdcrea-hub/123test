@@ -1414,10 +1414,10 @@ document.getElementById('secours-adresse').innerText = adresseTrouvee;
 dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
                     }
                 })
-                .catch(() => {
+.catch(() => {
                     document.getElementById('secours-adresse').innerText = t('addressNotFound');
                 });
-    }
+    });
 
     function envoyerPosition() {
         if (!dernierTexteSecours) {
