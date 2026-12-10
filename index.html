@@ -1160,7 +1160,7 @@ function launchSearch(type) {
 
         getGPS((lat, lon) => {
             initMap(lat, lon);
-            chargerPointsLocaux('atelier', lat, lon);
+            chargerPointsLocaux(type, lat, lon);
         });
     }
 
