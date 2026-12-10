@@ -1195,9 +1195,13 @@ function launchSearch(type) {
                 if (Math.abs(pLat - lat) > deltaLat || Math.abs(pLon - lon) > deltaLon) return;
 
                 const tags = el.tags || {};
-                let correspond = false;
+let correspond = false;
 
-                } else if (type === 'ravito') {
+if (type === 'atelier') {
+    correspond = tags.shop === 'bicycle' ||
+                 tags.amenity === 'bicycle_repair_station' ||
+                 (tags.amenity === 'charging_station' && tags.bicycle === 'yes');
+} else if (type === 'ravito') {
     correspond = tags.shop === 'bakery' ||
                  tags.shop === 'supermarket' ||
                  tags.shop === 'convenience' ||
