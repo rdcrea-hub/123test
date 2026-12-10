@@ -1416,7 +1416,8 @@ dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
 .catch(() => {
                     document.getElementById('secours-adresse').innerText = t('addressNotFound');
                 });
-    });
+        });
+    }
 
     function envoyerPosition() {
         if (!dernierTexteSecours) {
