@@ -901,8 +901,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             }
         }
     };
-
-    function configurerICE() {
+window.addEventListener('popstate', function(event) {
+    if (document.getElementById('map-screen').style.display !== 'none') {
+        goHome(); 
+    }
+});
+        function configurerICE() {
         const actuel = localStorage.getItem('Tovoz_ice') || "";
         const nouveau = prompt(t('promptIce'), actuel);
         if (nouveau !== null && nouveau.trim() !== "") {
@@ -1101,6 +1105,7 @@ modalStep1: "1. Où se situe ce lieu ?",
         document.getElementById('meteo-forecast').style.display = 'none';
         document.getElementById('home-screen').style.display = 'none';
         document.getElementById('map-screen').style.display = 'flex';
+        history.pushState({ page: 'map' }, '', '#carte');
         document.getElementById('btn-back').style.display = 'block';
         document.getElementById('lang-switcher').style.display = 'none';
         document.getElementById('header-title').innerHTML = '<img src="tovoz-logo.png" alt="Tovoz">';
@@ -1382,6 +1387,7 @@ function launchRadar() {
         activerEcranAllume();
         document.getElementById('secours-adresse').innerText = t('searchingStreet');
         document.getElementById('secours-gps').innerText = "GPS : --, --";
+}
 
         getGPS((lat, lon) => {
     initMap(lat, lon);
