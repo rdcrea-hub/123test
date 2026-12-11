@@ -1027,7 +1027,7 @@ window.addEventListener('popstate', function(event) {
 
     function prechargerPoints() {
         if (!chargementEnCours) {
-            chargementEnCours = fetch('points.json', { cache: 'no-store' })
+            chargementEnCours = fetch('points.json', { cache: 'no-cache' })
                 .then(res => {
                     if (!res.ok) throw new Error("points.json");
                     return res.json();
