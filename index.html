@@ -1025,20 +1025,22 @@ window.addEventListener('popstate', function(event) {
     let pointsCache = null;
     let chargementEnCours = null;
 
-    function prechargerPoints() {
-        if (!chargementEnCours) {
-            chargementEnCours = fetch('points.json', { cache: 'no-cache' })
-                .then(res => {
-                    if (!res.ok) throw new Error("points.json");
-                    return res.json();
-                })
-                .then(data => {
-                    pointsCache = data.elements || [];
-                    return pointsCache;
-                });
-        }
-        return chargementEnCours;
+    const VERSION_POINTS = "2026-12-12"; // À modifier uniquement quand tu publies un nouveau points.json
+
+function prechargerPoints() {
+    if (!chargementEnCours) {
+        chargementEnCours = fetch(`points.json?v=${VERSION_POINTS}`, { cache: 'force-cache' })
+            .then(res => {
+                if (!res.ok) throw new Error("points.json");
+                return res.json();
+            })
+            .then(data => {
+                pointsCache = data.elements || [];
+                return pointsCache;
+            });
     }
+    return chargementEnCours;
+}
 
     window.addEventListener('DOMContentLoaded', () => {
         applyLanguage();
