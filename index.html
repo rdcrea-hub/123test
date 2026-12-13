@@ -37,6 +37,110 @@
             flex-direction: column;
             min-height: 100vh;
         }
+.tovoz-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tovoz-modal.open {
+  display: flex;
+}
+
+.tovoz-modal-card {
+  background: #1f2226;
+  color: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.tovoz-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.tovoz-modal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tovoz-modal-sub {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: #b0b6be;
+}
+
+.tovoz-modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tovoz-modal-info {
+  background: rgba(26, 135, 65, 0.22);
+  border: 1px solid rgba(46, 184, 92, 0.45);
+  color: #b7f5cb;
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.tovoz-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tovoz-region-btn {
+  display: flex;
+  flex-direction: column;
+  background: #2b3036;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 13px 16px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.tovoz-region-btn:active,
+.tovoz-region-btn:hover {
+  background: #187a3c;
+  transform: scale(0.99);
+}
+
+.tovoz-region-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tovoz-region-desc {
+  font-size: 0.82rem;
+  color: #cfd5dc;
+  margin-top: 2px;
+}
         header {
             background-color: #4d4d4d;
             color: white;
@@ -503,10 +607,10 @@
         </button>
 
         <!-- 6. CHASSES EN COURS (Jaune/Ocre) -->
-        <button class="card-btn bg-chasse" onclick="window.open('https://www.chasseonweb.be/', '_blank', 'noopener,noreferrer')">
+        <button class="card-btn bg-chasse" onclick="ouvrirModalChasse()">
             <div class="card-text">
                 <div class="card-title" id="t-chasse-title">Chasses en cours</div>
-                <div class="card-sub" id="t-chasse-sub">Vérifier les bois fermés (ChasseOnWeb)</div>
+                <div class="card-sub" id="t-chasse-sub">Vérifier les bois fermés (Benelux)</div>
             </div>
             <div class="icon-circle">
                 <svg viewBox="0 0 24 24" style="transform: translateY(-2px);">
@@ -599,7 +703,14 @@
             secoursTitle: "Secours & Pharmacies",
             secoursSub: "Ma position exacte, 112 ou SMS à un proche",
             chasseTitle: "Chasses en cours",
-            chasseSub: "Vérifier les bois fermés (ChasseOnWeb)",
+            chasseSub: "Vérifier les bois fermés (Benelux)",
+"m-chasse-title": "Chasses & Bois fermés",
+"m-chasse-sub": "Choisissez la région de votre sortie",
+"m-chasse-info": "Période principale des battues : <strong>1er oct. au 31 janv.</strong>",
+"m-chasse-wal": "Carte officielle des battues (ChasseOnWeb)",
+"m-chasse-lux": "Carte des battues (Géoportail.lu — couche Chasse)",
+"m-chasse-vla": "Accès forêts & périodes de chasse (ANB)",
+"m-chasse-nl": "Alertes & fermetures locales (Staatsbosbeheer)",
             proposerTitle: "Proposer un lieu",
             proposerSub: "Magasin vélo, borne, boulangerie, eau...",
             radarTitle: "Radar Météo",
@@ -677,7 +788,14 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursTitle: "Noodhulp & Apotheken",
             secoursSub: "Exacte locatie, 112 of sms naar naaste",
             chasseTitle: "Lopende jachten",
-            chasseSub: "Gesloten bossen controleren (ChasseOnWeb)",
+            chasseSub: "Afgesloten bossen controleren (Benelux)",
+"m-chasse-title": "Jacht & Afgesloten bossen",
+"m-chasse-sub": "Kies de regio van je tocht",
+"m-chasse-info": "Belangrijkste drijfjachtperiode: <strong>1 okt. t/m 31 jan.</strong>",
+"m-chasse-wal": "Officiële kaart van drijfjachten (ChasseOnWeb)",
+"m-chasse-lux": "Kaart van drijfjachten (Géoportail.lu — laag Jacht)",
+"m-chasse-vla": "Toegang tot bossen & jachtperiodes (ANB)",
+"m-chasse-nl": "Lokale meldingen & afsluitingen (Staatsbosbeheer)",
             proposerTitle: "Een plaats voorstellen",
             proposerSub: "Fietsenwinkel, laadpaal, bakkerij, water...",
             radarTitle: "Buienradar",
@@ -755,7 +873,14 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursTitle: "Emergency & Pharmacies",
             secoursSub: "Exact location, 112 or SMS to a contact",
             chasseTitle: "Active hunts",
-            chasseSub: "Check closed woods (ChasseOnWeb)",
+            chasseSub: "Check closed woods (Benelux)",
+"m-chasse-title": "Hunting & Closed Woods",
+"m-chasse-sub": "Choose the region of your outing",
+"m-chasse-info": "Main driven hunt season: <strong>Oct 1 to Jan 31</strong>",
+"m-chasse-wal": "Official hunting map (ChasseOnWeb)",
+"m-chasse-lux": "Hunting map (Géoportail.lu — Hunting layer)",
+"m-chasse-vla": "Forest access & hunting periods (ANB)",
+"m-chasse-nl": "Local alerts & closures (Staatsbosbeheer)",
             proposerTitle: "Suggest a place",
             proposerSub: "Bike shop, charger, bakery, water...",
             radarTitle: "Weather Radar",
@@ -833,7 +958,14 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursTitle: "Notruf & Apotheken",
             secoursSub: "Genaue Position, 112 oder SMS an Kontakt",
             chasseTitle: "Aktuelle Jagden",
-            chasseSub: "Gesperrte Wälder prüfen (ChasseOnWeb)",
+            chasseSub: "Gesperrte Wälder prüfen (Benelux)",
+"m-chasse-title": "Jagd & Gesperrte Wälder",
+"m-chasse-sub": "Wählen Sie die Region Ihrer Tour",
+"m-chasse-info": "Hauptzeit der Treibjagden: <strong>1. Okt. bis 31. Jan.</strong>",
+"m-chasse-wal": "Offizielle Jagdkarte (ChasseOnWeb)",
+"m-chasse-lux": "Jagdkarte (Géoportail.lu — Ebene Jagd)",
+"m-chasse-vla": "Waldzugang & Jagdzeiten (ANB)",
+"m-chasse-nl": "Lokale Hinweise & Sperrungen (Staatsbosbeheer)",
             proposerTitle: "Einen Ort vorschlagen",
             proposerSub: "Fahrradladen, Ladestation, Bäckerei, Wasser...",
             radarTitle: "Wetterradar",
@@ -935,6 +1067,13 @@ window.addEventListener('popstate', function(event) {
     function t(key) {
         return TRANSLATIONS[currentLang][key];
     }
+function ouvrirModalChasse() {
+  document.getElementById('modal-chasse').classList.add('open');
+}
+
+function fermerModalChasse() {
+  document.getElementById('modal-chasse').classList.remove('open');
+}
 
     function applyLanguage() {
         document.documentElement.lang = currentLang;
@@ -951,6 +1090,13 @@ window.addEventListener('popstate', function(event) {
         document.getElementById('t-radar-title').innerText = t('radarTitle');
         document.getElementById('t-radar-sub').innerText = t('radarSub');
         document.getElementById('t-chasse-title').innerText = t('chasseTitle');
+        document.getElementById('m-chasse-title').innerText = t('m-chasse-title');
+                    document.getElementById('m-chasse-sub').innerText = t('m-chasse-sub');
+                   document.getElementById('m-chasse-info').innerHTML = t('m-chasse-info');
+                  document.getElementById('m-chasse-wal').innerText = t('m-chasse-wal');
+                  document.getElementById('m-chasse-lux').innerText = t('m-chasse-lux');
+                 document.getElementById('m-chasse-vla').innerText = t('m-chasse-vla');
+                  document.getElementById('m-chasse-nl').innerText = t('m-chasse-nl');
         document.getElementById('t-chasse-sub').innerText = t('chasseSub');
         document.getElementById('t-install-btn').innerText = t('installBtn');
         document.getElementById('t-call-112').innerText = t('call112');
@@ -1565,5 +1711,43 @@ dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
 </footer>
 <script data-goatcounter="https://tovoz.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<!-- Fenêtre modale sélecteur Chasses Benelux -->
+<div id="modal-chasse" class="tovoz-modal" onclick="if(event.target === this) fermerModalChasse()">
+  <div class="tovoz-modal-card">
+    <div class="tovoz-modal-header">
+      <div>
+        <h3>Chasses &amp; Bois fermés</h3>
+        <p class="tovoz-modal-sub">Choisissez la région de votre sortie</p>
+      </div>
+      <button type="button" class="tovoz-modal-close" onclick="fermerModalChasse()" aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="tovoz-modal-info">
+      Période principale des battues : <strong>1er oct. au 31 janv.</strong>
+    </div>
+
+    <div class="tovoz-modal-list">
+      <a href="https://chasseonweb.be" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
+        <span class="tovoz-region-title">🇧🇪 Wallonie</span>
+        <span class="tovoz-region-desc">Carte officielle des battues (ChasseOnWeb)</span>
+      </a>
+
+      <a href="https://map.geoportail.lu" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
+        <span class="tovoz-region-title">🇱🇺 Luxembourg (Grand-Duché)</span>
+        <span class="tovoz-region-desc">Carte des battues (Géoportail.lu — couche Chasse)</span>
+      </a>
+
+      <a href="https://www.natuurenbos.be/jacht" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
+        <span class="tovoz-region-title">🇧🇪 Flandre</span>
+        <span class="tovoz-region-desc">Accès forêts &amp; périodes de chasse (ANB)</span>
+      </a>
+
+      <a href="https://www.staatsbosbeheer.nl" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
+        <span class="tovoz-region-title">🇳🇱 Pays-Bas</span>
+        <span class="tovoz-region-desc">Alertes &amp; fermetures locales (Staatsbosbeheer)</span>
+      </a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
