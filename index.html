@@ -1090,14 +1090,15 @@ function fermerModalChasse() {
         document.getElementById('t-radar-title').innerText = t('radarTitle');
         document.getElementById('t-radar-sub').innerText = t('radarSub');
         document.getElementById('t-chasse-title').innerText = t('chasseTitle');
-        document.getElementById('m-chasse-title').innerText = t('m-chasse-title');
-                    document.getElementById('m-chasse-sub').innerText = t('m-chasse-sub');
-                   document.getElementById('m-chasse-info').innerHTML = t('m-chasse-info');
-                  document.getElementById('m-chasse-wal').innerText = t('m-chasse-wal');
-                  document.getElementById('m-chasse-lux').innerText = t('m-chasse-lux');
-                 document.getElementById('m-chasse-vla').innerText = t('m-chasse-vla');
-                  document.getElementById('m-chasse-nl').innerText = t('m-chasse-nl');
         document.getElementById('t-chasse-sub').innerText = t('chasseSub');
+   const setEl = (id, prop, val) => { const el = document.getElementById(id); if (el) el[prop] = val; };
+        setEl('m-chasse-title', 'innerText', t('m-chasse-title'));
+        setEl('m-chasse-sub', 'innerText', t('m-chasse-sub'));
+        setEl('m-chasse-info', 'innerHTML', t('m-chasse-info'));
+        setEl('m-chasse-wal', 'innerText', t('m-chasse-wal'));
+        setEl('m-chasse-lux', 'innerText', t('m-chasse-lux'));
+        setEl('m-chasse-vla', 'innerText', t('m-chasse-vla'));
+        setEl('m-chasse-nl', 'innerText', t('m-chasse-nl'));
         document.getElementById('t-install-btn').innerText = t('installBtn');
         document.getElementById('t-call-112').innerText = t('call112');
         document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
@@ -1716,35 +1717,35 @@ dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
   <div class="tovoz-modal-card">
     <div class="tovoz-modal-header">
       <div>
-        <h3>Chasses &amp; Bois fermés</h3>
-        <p class="tovoz-modal-sub">Choisissez la région de votre sortie</p>
+        <h3 id="m-chasse-title">Chasses &amp; Bois fermés</h3>
+        <p class="tovoz-modal-sub" id="m-chasse-sub">Choisissez la région de votre sortie</p>
       </div>
       <button type="button" class="tovoz-modal-close" onclick="fermerModalChasse()" aria-label="Fermer">✕</button>
     </div>
 
-    <div class="tovoz-modal-info">
+    <div class="tovoz-modal-info" id="m-chasse-info">
       Période principale des battues : <strong>1er oct. au 31 janv.</strong>
     </div>
 
     <div class="tovoz-modal-list">
       <a href="https://chasseonweb.be" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
         <span class="tovoz-region-title">🇧🇪 Wallonie</span>
-        <span class="tovoz-region-desc">Carte officielle des battues (ChasseOnWeb)</span>
+        <span class="tovoz-region-desc" id="m-chasse-wal">Carte officielle des battues (ChasseOnWeb)</span>
       </a>
 
       <a href="https://battues.bambi.lu/battues/" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
         <span class="tovoz-region-title">🇱🇺 Luxembourg (Grand-Duché)</span>
-        <span class="tovoz-region-desc">Carte des battues (Géoportail.lu — couche Chasse)</span>
+        <span class="tovoz-region-desc" id="m-chasse-lux">Carte des battues (battues.bambi.lu)</span>
       </a>
 
-<a href="https://hvv.be/kaarten/jachtplannen/" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
-  <span class="tovoz-region-title">🇧🇪 Flandre</span>
-  <span class="tovoz-region-desc" id="m-chasse-vla">Plans de chasse (Hubertus Vereniging)</span>
-</a>
+      <a href="https://hvv.be/kaarten/jachtplannen/" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
+        <span class="tovoz-region-title">🇧🇪 Flandre</span>
+        <span class="tovoz-region-desc" id="m-chasse-vla">Plans de chasse (Hubertus Vereniging)</span>
+      </a>
 
       <a href="https://www.staatsbosbeheer.nl" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
         <span class="tovoz-region-title">🇳🇱 Pays-Bas</span>
-        <span class="tovoz-region-desc">Alertes &amp; fermetures locales (Staatsbosbeheer)</span>
+        <span class="tovoz-region-desc" id="m-chasse-nl">Alertes &amp; fermetures locales (Staatsbosbeheer)</span>
       </a>
     </div>
   </div>
