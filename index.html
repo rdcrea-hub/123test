@@ -28,15 +28,15 @@
         }
         * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #4d4d4d;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #4d4d4d;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
 .tovoz-modal {
   display: none;
   position: fixed;
@@ -1297,7 +1297,9 @@ function prechargerPoints() {
         document.getElementById('lang-switcher').style.display = 'none';
         document.getElementById('header-title').innerHTML = '<img src="tovoz-logo.png" alt="Tovoz">';
         document.getElementById('secours-panel').style.display = isSecours ? 'block' : 'none';
-        document.getElementById('map').style.height = isSecours ? '38vh' : '68vh';
+        document.getElementById('map').style.height = 'auto';
+        document.getElementById('map').style.flex = '1';
+        document.getElementById('map').style.minHeight = isSecours ? '220px' : '350px';
     }
 
    function goHome() {
