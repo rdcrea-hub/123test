@@ -141,6 +141,17 @@
   color: #cfd5dc;
   margin-top: 2px;
 }
+
+.tovoz-modal-note {
+  margin-top: 4px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.83rem;
+  color: #b8c0c8;
+  line-height: 1.45;
+}
         header {
             background-color: #4d4d4d;
             color: white;
@@ -164,7 +175,7 @@
 }
 
 #header-title img {
-    height: 38px; /* Ajuste la hauteur selon tes préférences (ex: entre 35px et 42px) */
+    height: 38px;
     width: auto;
     display: block;
     object-fit: contain;
@@ -271,12 +282,12 @@
             fill: #4d4d4d;
         }
 
-.bg-atelier  { background: linear-gradient(135deg, #c2410c 0%, #fb923c 100%); } /* Orange profond -> Orange vif */
-.bg-ravito   { background: linear-gradient(135deg, #2e7d32 0%, #84cc16 100%); } /* Vert forêt -> Vert pomme */
-.bg-eau      { background: linear-gradient(135deg, #1e3a8a 0%, #38bdf8 100%); } /* Bleu roi -> Bleu ciel */
-.bg-secours  { background: linear-gradient(135deg, #990000 0%, #ff2a55 100%); } /* Rouge sombre -> Rouge vif */
-.bg-proposer { background: linear-gradient(135deg, #3b0764 0%, #9333ea 100%); } /* Violet foncé -> Violet lumineux */
-.bg-chasse   { background: linear-gradient(135deg, #14532d 0%, #16a34a 100%); } /* Vert bois -> Vert plus clair */
+.bg-atelier  { background: linear-gradient(135deg, #c2410c 0%, #fb923c 100%); }
+.bg-ravito   { background: linear-gradient(135deg, #2e7d32 0%, #84cc16 100%); }
+.bg-eau      { background: linear-gradient(135deg, #1e3a8a 0%, #38bdf8 100%); }
+.bg-secours  { background: linear-gradient(135deg, #990000 0%, #ff2a55 100%); }
+.bg-proposer { background: linear-gradient(135deg, #3b0764 0%, #9333ea 100%); }
+.bg-chasse   { background: linear-gradient(135deg, #14532d 0%, #16a34a 100%); }
 
         /* Bouton d'installation sur l'écran d'accueil */
         #install-wrapper {
@@ -570,7 +581,7 @@
         <!-- 3. SECOURS (Rouge) -->
         <button class="card-btn bg-secours" onclick="launchSecours()">
     <div class="card-text">
-        <div class="card-title" id="t-secours-title">Secours & Pharmacies</div>
+        <div class="card-title" id="t-secours-title">Secours &amp; Pharmacies</div>
         <div class="card-sub" id="t-secours-sub">Ma position exacte, 112 ou SMS à un proche</div>
     </div>
             <div class="icon-circle">
@@ -606,7 +617,7 @@
             </div>
         </button>
 
-        <!-- 6. CHASSES EN COURS (Jaune/Ocre) -->
+        <!-- 6. CHASSES EN COURS (Vert bois) -->
         <button class="card-btn bg-chasse" onclick="ouvrirModalChasse()">
             <div class="card-text">
                 <div class="card-title" id="t-chasse-title">Chasses en cours</div>
@@ -704,13 +715,12 @@
             secoursSub: "Ma position exacte, 112 ou SMS à un proche",
             chasseTitle: "Chasses en cours",
             chasseSub: "Vérifier les bois fermés (Benelux)",
-"m-chasse-title": "Chasses & Bois fermés",
-"m-chasse-sub": "Choisissez la région de votre sortie",
-"m-chasse-info": "Période principale des battues : <strong>1er oct. au 31 janv.</strong>",
-"m-chasse-wal": "Carte officielle des battues (ChasseOnWeb)",
-"m-chasse-lux": "Carte des battues (battues.bambi.lu — couche Chasse)",
-"m-chasse-vla": "Accès forêts & périodes de chasse (Hubertus Vereniging)",
-"m-chasse-nl": "Sentiers & bois fermés (Staatsbosbeheer)",
+            "m-chasse-title": "Chasses & Bois fermés",
+            "m-chasse-sub": "Choisissez la région de votre sortie",
+            "m-chasse-info": "Période principale des battues : <strong>1er oct. au 31 janv.</strong>",
+            "m-chasse-wal": "Carte officielle des battues (ChasseOnWeb)",
+            "m-chasse-lux": "Carte des battues (battues.bambi.lu — couche Chasse)",
+            "m-chasse-note": "🇧🇪 Flandre & 🇳🇱 Pays-Bas : il n'existe pas de carte interactive des battues du jour (les bois restent généralement ouverts ; restez attentifs aux panneaux locaux).",
             proposerTitle: "Proposer un lieu",
             proposerSub: "Magasin vélo, borne, boulangerie, eau...",
             radarTitle: "Radar Météo",
@@ -724,7 +734,7 @@
             rainMod: "Prochaines 2h : Risque de pluie modéré",
             rainHigh: "Prochaines 2h : Pluie probable",
             modalTitle: "Proposer un lieu manquant",
-modalStep1: "1. Où se situe ce lieu ?",
+            modalStep1: "1. Où se situe ce lieu ?",
             btnGps: "📍 Ma position GPS",
             btnPick: "🗺️ Pointer sur la carte",
             locNone: "Aucune position sélectionnée",
@@ -789,13 +799,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursSub: "Exacte locatie, 112 of sms naar naaste",
             chasseTitle: "Lopende jachten",
             chasseSub: "Afgesloten bossen controleren (Benelux)",
-"m-chasse-title": "Jacht & Afgesloten bossen",
-"m-chasse-sub": "Kies de regio van je tocht",
-"m-chasse-info": "Belangrijkste drijfjachtperiode: <strong>1 okt. t/m 31 jan.</strong>",
-"m-chasse-wal": "Officiële kaart van drijfjachten (ChasseOnWeb)",
-"m-chasse-lux": "Kaart van drijfjachten (battues.bambi.lu — laag Jacht)",
-"m-chasse-vla": "Toegang tot bossen & jachtperiodes (Hubertus Vereniging)",
-"m-chasse-nl": "Afgesloten paden & boswerk (Staatsbosbeheer)",
+            "m-chasse-title": "Jacht & Afgesloten bossen",
+            "m-chasse-sub": "Kies de regio van je tocht",
+            "m-chasse-info": "Belangrijkste drijfjachtperiode: <strong>1 okt. t/m 31 jan.</strong>",
+            "m-chasse-wal": "Officiële kaart van drijfjachten (ChasseOnWeb)",
+            "m-chasse-lux": "Kaart van drijfjachten (battues.bambi.lu — laag Chasse)",
+            "m-chasse-note": "🇧🇪 Vlaanderen & 🇳🇱 Nederland: er bestaat geen interactieve kaart met dagelijkse drijfjachten (bossen blijven doorgaans open; let op lokale borden).",
             proposerTitle: "Een plaats voorstellen",
             proposerSub: "Fietsenwinkel, laadpaal, bakkerij, water...",
             radarTitle: "Buienradar",
@@ -874,13 +883,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursSub: "Exact location, 112 or SMS to a contact",
             chasseTitle: "Active hunts",
             chasseSub: "Check closed woods (Benelux)",
-"m-chasse-title": "Hunting & Closed Woods",
-"m-chasse-sub": "Choose the region of your outing",
-"m-chasse-info": "Main driven hunt season: <strong>Oct 1 to Jan 31</strong>",
-"m-chasse-wal": "Official hunting map (ChasseOnWeb)",
-"m-chasse-lux": "Hunting map (battues.bambi.lu — Hunting layer)",
-"m-chasse-vla": "Forest access & hunting periods (Hubertus Vereniging)",
-"m-chasse-nl": "Closed trails & forestry work (Staatsbosbeheer)",
+            "m-chasse-title": "Hunting & Closed Woods",
+            "m-chasse-sub": "Choose the region of your outing",
+            "m-chasse-info": "Main driven hunt season: <strong>Oct 1 to Jan 31</strong>",
+            "m-chasse-wal": "Official hunting map (ChasseOnWeb)",
+            "m-chasse-lux": "Hunting map (battues.bambi.lu — Chasse layer)",
+            "m-chasse-note": "🇧🇪 Flanders & 🇳🇱 Netherlands: no interactive daily hunt map exists (woods generally remain open; watch for local warning signs).",
             proposerTitle: "Suggest a place",
             proposerSub: "Bike shop, charger, bakery, water...",
             radarTitle: "Weather Radar",
@@ -959,13 +967,12 @@ modalStep1: "1. Où se situe ce lieu ?",
             secoursSub: "Genaue Position, 112 oder SMS an Kontakt",
             chasseTitle: "Aktuelle Jagden",
             chasseSub: "Gesperrte Wälder prüfen (Benelux)",
-"m-chasse-title": "Jagd & Gesperrte Wälder",
-"m-chasse-sub": "Wählen Sie die Region Ihrer Tour",
-"m-chasse-info": "Hauptzeit der Treibjagden: <strong>1. Okt. bis 31. Jan.</strong>",
-"m-chasse-wal": "Offizielle Jagdkarte (ChasseOnWeb)",
-"m-chasse-lux": "Jagdkarte (battues.bambi.lu — Ebene Jagd)",
-"m-chasse-vla": "Waldzugang & Jagdzeiten (Hubertus Vereniging)",
-"m-chasse-nl": "Gesperrte Wege & Forstarbeiten (Staatsbosbeheer)",
+            "m-chasse-title": "Jagd & Gesperrte Wälder",
+            "m-chasse-sub": "Wählen Sie die Region Ihrer Tour",
+            "m-chasse-info": "Hauptzeit der Treibjagden: <strong>1. Okt. bis 31. Jan.</strong>",
+            "m-chasse-wal": "Offizielle Jagdkarte (ChasseOnWeb)",
+            "m-chasse-lux": "Jagdkarte (battues.bambi.lu — Ebene Chasse)",
+            "m-chasse-note": "🇧🇪 Flandern & 🇳🇱 Niederlande: Es gibt keine interaktive Karte für tägliche Treibjagden (Wälder bleiben meist offen; lokale Hinweisschilder beachten).",
             proposerTitle: "Einen Ort vorschlagen",
             proposerSub: "Fahrradladen, Ladestation, Bäckerei, Wasser...",
             radarTitle: "Wetterradar",
@@ -1091,14 +1098,13 @@ function fermerModalChasse() {
         document.getElementById('t-radar-sub').innerText = t('radarSub');
         document.getElementById('t-chasse-title').innerText = t('chasseTitle');
         document.getElementById('t-chasse-sub').innerText = t('chasseSub');
-   const setEl = (id, prop, val) => { const el = document.getElementById(id); if (el) el[prop] = val; };
+        const setEl = (id, prop, val) => { const el = document.getElementById(id); if (el) el[prop] = val; };
         setEl('m-chasse-title', 'innerText', t('m-chasse-title'));
         setEl('m-chasse-sub', 'innerText', t('m-chasse-sub'));
         setEl('m-chasse-info', 'innerHTML', t('m-chasse-info'));
         setEl('m-chasse-wal', 'innerText', t('m-chasse-wal'));
         setEl('m-chasse-lux', 'innerText', t('m-chasse-lux'));
-        setEl('m-chasse-vla', 'innerText', t('m-chasse-vla'));
-        setEl('m-chasse-nl', 'innerText', t('m-chasse-nl'));
+        setEl('m-chasse-note', 'innerText', t('m-chasse-note'));
         document.getElementById('t-install-btn').innerText = t('installBtn');
         document.getElementById('t-call-112').innerText = t('call112');
         document.getElementById('btn-sms-proche').innerText = t('sendPosBtn');
@@ -1210,7 +1216,6 @@ function prechargerPoints() {
                     });
             })
             .catch(() => {
-                // Secours si IndexedDB est bloqué (navigation privée)
                 return fetch(`points.json?v=${VERSION_POINTS}`)
                     .then(res => res.json())
                     .then(data => {
@@ -1305,11 +1310,12 @@ function prechargerPoints() {
     document.getElementById('home-screen').style.display = 'flex';
     document.getElementById('btn-back').style.display = 'none';
     document.getElementById('lang-switcher').style.display = 'flex';
-    //document.getElementById('header-title').innerText = 'Tovoz';
 
     if (radarTimer) { clearInterval(radarTimer); radarTimer = null; }
-radarLayers.forEach(item => map.removeLayer(item.layer));
-radarLayers = []; }
+    radarLayers.forEach(item => map.removeLayer(item.layer));
+    radarLayers = [];
+   }
+
     function getGPS(callback) {
         const status = document.getElementById('status-bar');
         status.innerText = t('searchingGPS');
@@ -1333,422 +1339,4 @@ radarLayers = []; }
         const dLat = (lat2 - lat1) * Math.PI / 180;
         const dLon = (lon2 - lon1) * Math.PI / 180;
         const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-function launchSearch(type) {
-        const titles = {
-            atelier: t('atelierTitle'),
-            ravito: t('ravitoTitle'),
-            eau: t('eauTitle')
-        };
-        showMapScreen(titles[type], false);
-
-        getGPS((lat, lon) => {
-            initMap(lat, lon);
-            chargerPointsLocaux(type, lat, lon);
-        });
-    }
-
-    function getNavUrl(lat, lon) {
-        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-                        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        if (isApple) {
-            return `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=b`;
-        }
-        return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
-    }
-
-    async function chargerPointsLocaux(type, lat, lon) {
-        const status = document.getElementById('status-bar');
-        status.innerText = t('loadingPoints');
-
-        try {
-            if (!pointsCache) {
-                await prechargerPoints();
-            }
-
-            const rayonMax = 10;
-            const deltaLat = 0.1;
-            const deltaLon = 0.15;
-            const resultats = [];
-
-            pointsCache.forEach(el => {
-                const pLat = el.lat || (el.center && el.center.lat);
-                const pLon = el.lon || (el.center && el.center.lon);
-                if (!pLat || !pLon) return;
-
-                if (Math.abs(pLat - lat) > deltaLat || Math.abs(pLon - lon) > deltaLon) return;
-
-                const tags = el.tags || {};
-let correspond = false;
-
-if (type === 'atelier') {
-    correspond = tags.shop === 'bicycle' ||
-                 tags.amenity === 'bicycle_repair_station' ||
-                 (tags.amenity === 'charging_station' && tags.bicycle === 'yes');
-} else if (type === 'ravito') {
-    correspond = tags.shop === 'bakery' ||
-                 tags.shop === 'supermarket' ||
-                 tags.shop === 'convenience' ||
-                 tags.amenity === 'drinking_water' ||
-                 (tags.man_made === 'water_tap' && tags.drinking_water !== 'no');
-} else if (type === 'secours') {
-    correspond = tags.amenity === 'pharmacy';
-}
-
-                if (!correspond) return;
-
-                const dist = distanceKm(lat, lon, pLat, pLon);
-                if (dist <= rayonMax) {
-                    resultats.push({ el, pLat, pLon, dist, tags });
-                }
-            });
-
-            if (resultats.length === 0) {
-                status.innerText = t('noPoints')(rayonMax);
-                return;
-            }
-
-            resultats.sort((a, b) => a.dist - b.dist);
-            const aAfficher = resultats.slice(0, 12);
-
-            const bounds = L.latLngBounds([[lat, lon]]);
-            function creerIconeCouleur(couleur) {
-                return L.divIcon({
-                    className: "custom-pin",
-                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="28" height="42">
-                             <path fill="${couleur}" stroke="#ffffff" stroke-width="1.5" d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z"/>
-                             <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
-                           </svg>`,
-                    iconSize: [28, 42],
-                    iconAnchor: [14, 42],
-                    popupAnchor: [0, -38]
-                });
-            }
-
-            const iconeRecharge = creerIconeCouleur("#27ae60"); // Vert pour les bornes et commerces
-            const iconeAtelier = creerIconeCouleur("#e67e22");  // Orange pour les ateliers
-            const iconeEau = creerIconeCouleur("#2980b9");      // Bleu pour les points d'eau
-
-            aAfficher.forEach(({ pLat, pLon, dist, tags }) => {
-                bounds.extend([pLat, pLon]);
-
-                const estEau = tags.amenity === 'drinking_water' || tags.man_made === 'water_tap';
-                const estRecharge = tags.amenity === 'charging_station';
-                const estRavito = tags.shop === 'bakery' || tags.shop === 'supermarket' || tags.shop === 'convenience';
-
-                let name = tags.name;
-                if (!name) {
-                    if (estEau) {
-                        name = t('defEau');
-                    } else if (estRecharge) {
-                        name = t('defCharge');
-                    } else if (tags.amenity === 'bicycle_repair_station') {
-                        name = t('defRepair');
-                    } else {
-                        name = t('defService');
-                    }
-                }
-                const phone = tags.phone || tags['contact:phone'] || "";
-
-                let popupHtml = `<b>${name}</b> <small>(${dist.toFixed(1)} km)</small>`;
-                if (tags.opening_hours) popupHtml += `<br><small>🕒 ${tags.opening_hours}</small>`;
-                popupHtml += `<br>`;
-                if (phone) popupHtml += `<a href="tel:${phone}" class="popup-btn tel">${t('callBtn')}</a>`;
-                popupHtml += `<a href="${getNavUrl(pLat, pLon)}" target="_blank" class="popup-btn">${t('goBtn')}</a>`;
-
-                let iconeChoisie = iconeAtelier;
-                if (estEau) iconeChoisie = iconeEau;
-                else if (estRecharge || estRavito) iconeChoisie = iconeRecharge;
-
-                L.marker([pLat, pLon], { icon: iconeChoisie }).addTo(resultsLayer).bindPopup(popupHtml);
-            });
-
-status.innerText = t('pointsFound')(aAfficher.length, resultats.length);
-setTimeout(() => {
-    map.invalidateSize(false);
-    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15, animate: false });
-}, 350);
-
-        } catch (e) {
-            status.innerText = t('readError');
-        }
-    }
-
-    // --- ÉCRAN SECOURS ---
-
-let radarLayer = null;
-
-let radarLayers = [];
-let radarTimer = null;
-
-function launchRadar() {
-    showMapScreen(t('radarTitle'), false);
-    document.getElementById('status-bar').innerText = t('radarLoading');
-
-    getGPS(async (lat, lon) => {
-        initMap(lat, lon);
-        map.setView([lat, lon], 8);
-// Prévision pluie 2h via Open-Meteo (gratuit, sans clé)
-        const forecastBox = document.getElementById('meteo-forecast');
-        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,precipitation&forecast_hours=3&timezone=auto`)
-            .then(r => r.json())
-            .then(meteo => {
-                if (!meteo.hourly) return;
-                const probs = meteo.hourly.precipitation_probability.slice(0, 3);
-                const rains = meteo.hourly.precipitation.slice(0, 3);
-                const maxProb = Math.max(...probs);
-                const maxRain = Math.max(...rains);
-
-                if (maxRain >= 1.0 || maxProb >= 70) {
-                    forecastBox.innerText = `☔ ${t('rainHigh')} (${maxProb}%)`;
-                    forecastBox.style.borderLeftColor = "#ef4444";
-                } else if (maxRain >= 0.2 || maxProb >= 35) {
-                    forecastBox.innerText = `🌦️ ${t('rainMod')} (${maxProb}%)`;
-                    forecastBox.style.borderLeftColor = "#f59e0b";
-                } else if (maxProb >= 15) {
-                    forecastBox.innerText = `☁️ ${t('rainLow')} (${maxProb}%)`;
-                    forecastBox.style.borderLeftColor = "#38bdf8";
-                } else {
-                    forecastBox.innerText = `☀️ ${t('rainNone')}`;
-                    forecastBox.style.borderLeftColor = "#22c55e";
-                }
-                forecastBox.style.display = 'block';
-            })
-            .catch(() => {});
-
-        try {
-            const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
-            const data = await res.json();
-
-            const past = data.radar.past || [];
-            const nowcast = data.radar.nowcast || [];
-            const allFrames = [...past, ...nowcast];
-
-            if (radarTimer) clearInterval(radarTimer);
-            radarLayers.forEach(item => map.removeLayer(item.layer));
-            radarLayers = [];
-
-            radarLayers = allFrames.map(frame => {
-                const layer = L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-                    opacity: 0,
-                    zIndex: 500,
-                    maxNativeZoom: 7,
-                    maxZoom: 18
-                }).addTo(map);
-                return { layer, time: frame.time, isForecast: frame.time > past[past.length - 1].time };
-            });
-
-            let index = 0;
-            const updateFrame = () => {
-                radarLayers.forEach((item, i) => {
-                    item.layer.setOpacity(i === index ? 0.65 : 0);
-                });
-
-                const current = radarLayers[index];
-                const date = new Date(current.time * 1000);
-                const heure = date.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
-                const label = current.isForecast ? t('radarForecast') : t('radarPast');
-                
-                document.getElementById('status-bar').innerText = `Radar : ${heure} (${label})`;
-
-                index = (index + 1) % radarLayers.length;
-            };
-
-            updateFrame();
-            radarTimer = setInterval(updateFrame, 600);
-
-        } catch (err) {
-            document.getElementById('status-bar').innerText = t('radarError');
-        }
-    });
-}   
- function launchSecours() {
-        showMapScreen(t('secoursTitle'), true);
-        activerEcranAllume();
-        document.getElementById('secours-adresse').innerText = t('searchingStreet');
-        document.getElementById('secours-gps').innerText = "GPS : --, --";
-        getGPS((lat, lon) => {
-    initMap(lat, lon);
-    chargerPointsLocaux('secours', lat, lon);
-
-    const fLat = lat.toFixed(5);
-    const fLon = lon.toFixed(5);
-
-    document.getElementById('status-bar').innerText = t('secoursReady');
-    document.getElementById('secours-gps').innerText = `GPS : ${fLat}, ${fLon}`;
-
-            dernierTexteSecours = t('smsText')(fLat, fLon);
-
-            fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${fLat}&lon=${fLon}&accept-language=${currentLang}`)
-                .then(res => res.json())
-                .then(data => {
-                    if (data && data.address) {
-                        const a = data.address;
-                        const rue = a.road || a.pedestrian || a.path || t('offRoad');
-                        const numero = a.house_number ? ` ${a.house_number}` : "";
-                        const ville = a.village || a.town || a.city || a.municipality || "";
-                        const adresseTrouvee = ville ? `${rue}${numero}, ${ville}` : `${rue}${numero}`;
-document.getElementById('secours-adresse').innerText = adresseTrouvee;
-dernierTexteSecours = t('smsText')(fLat, fLon, adresseTrouvee);
-                    }
-                })
-.catch(() => {
-                    document.getElementById('secours-adresse').innerText = t('addressNotFound');
-                });
-        });
-    }
-
-    function envoyerPosition() {
-        if (!dernierTexteSecours) {
-            alert(t('waitGPS'));
-            return;
-        }
-        if (navigator.share) {
-            navigator.share({
-                title: t('shareTitle'),
-                text: dernierTexteSecours
-            }).catch(() => {});
-        } else {
-            window.location.href = `sms:?body=${encodeURIComponent(dernierTexteSecours)}`;
-        }
-    }
-
-    // --- LOGIQUE PROPOSER UN LIEU ---
-    const MON_EMAIL = "contact.rdcrea@gmail.com";
-    let selectedCoords = null;
-    let pickingMode = false;
-
-    const modal = document.getElementById("suggestModal");
-    const locStatus = document.getElementById("locStatus");
-    const btnSendMail = document.getElementById("btnSendMail");
-
-    function openSuggestModal() {
-        modal.style.display = "flex";
-    }
-
-    document.getElementById("closeSuggest").onclick = () => {
-        modal.style.display = "none";
-    };
-
-    // Option 1 : Position GPS actuelle
-    document.getElementById("btnUseGps").onclick = () => {
-        locStatus.textContent = "Recherche de la position GPS...";
-        if (!navigator.geolocation) {
-            locStatus.textContent = "❌ GPS non supporté. Utilisez la carte.";
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                selectedCoords = {
-                    lat: pos.coords.latitude.toFixed(5),
-                    lon: pos.coords.longitude.toFixed(5)
-                };
-                locStatus.textContent = `✅ Position enregistrée (${selectedCoords.lat}, ${selectedCoords.lon})`;
-                btnSendMail.disabled = false;
-            },
-            () => {
-                locStatus.textContent = "❌ Impossible d'accéder au GPS. Utilisez la carte.";
-            },
-            { enableHighAccuracy: true, timeout: 10000 }
-        );
-    };
-
-    // Option 2 : Pointer sur la carte
-    document.getElementById("btnPickMap").onclick = () => {
-        modal.style.display = "none";
-        pickingMode = true;
-        showMapScreen("Pointer le lieu sur la carte", false);
-        document.getElementById("status-bar").innerText = "👆 Cliquez sur la carte à l'endroit exact du lieu manquant";
-
-        if (!map) {
-            initMap(50.55, 5.45);
-            map.setZoom(10);
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        if (pickingMode) {
-                            initMap(pos.coords.latitude, pos.coords.longitude);
-                        }
-                    },
-                    () => {},
-                    { timeout: 4000 }
-                );
-            }
-        } else {
-            setTimeout(() => map.invalidateSize(), 200);
-        }
-        document.getElementById("map").style.cursor = "crosshair";
-    };
-
-    // Génération du mailto
-    btnSendMail.onclick = () => {
-        if (!selectedCoords) return;
-
-        const type = document.getElementById("poiType").value;
-        const nom = document.getElementById("poiName").value.trim() || "Non précisé";
-        const osmLink = `https://www.openstreetmap.org/?mlat=${selectedCoords.lat}&mlon=${selectedCoords.lon}#map=18/${selectedCoords.lat}/${selectedCoords.lon}`;
-
-        const subject = encodeURIComponent(`[Tovoz] Ajout d'un point manquant : ${type}`);
-        const body = encodeURIComponent(
-            `Bonjour,\n\n` +
-            `Je désire vous proposer l'ajout de ce point manquant sur la carte :\n\n` +
-            `- Type de point : ${type}\n` +
-            `- Nom / Remarque : ${nom}\n` +
-            `- Coordonnées : ${selectedCoords.lat}, ${selectedCoords.lon}\n\n` +
-            `📸 Vous pouvez joindre une photo à cet e-mail si possible.\n\n` +
-            `Lien direct pour l'ajouter sur OpenStreetMap :\n${osmLink}\n`
-        );
-
-        window.location.href = `mailto:${MON_EMAIL}?subject=${subject}&body=${body}`;
-        modal.style.display = "none";
-    };
-</script>
-
-<footer class="footer-credit">
-  Création RDcréa
-</footer>
-<script data-goatcounter="https://tovoz.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<!-- Fenêtre modale sélecteur Chasses Benelux -->
-<div id="modal-chasse" class="tovoz-modal" onclick="if(event.target === this) fermerModalChasse()">
-  <div class="tovoz-modal-card">
-    <div class="tovoz-modal-header">
-      <div>
-        <h3 id="m-chasse-title">Chasses &amp; Bois fermés</h3>
-        <p class="tovoz-modal-sub" id="m-chasse-sub">Choisissez la région de votre sortie</p>
-      </div>
-      <button type="button" class="tovoz-modal-close" onclick="fermerModalChasse()" aria-label="Fermer">✕</button>
-    </div>
-
-    <div class="tovoz-modal-info" id="m-chasse-info">
-      Période principale des battues : <strong>1er oct. au 31 janv.</strong>
-    </div>
-
-    <div class="tovoz-modal-list">
-      <a href="https://chasseonweb.be" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
-        <span class="tovoz-region-title">🇧🇪 Wallonie</span>
-        <span class="tovoz-region-desc" id="m-chasse-wal">Carte officielle des battues (ChasseOnWeb)</span>
-      </a>
-
-      <a href="https://battues.bambi.lu/battues/" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
-        <span class="tovoz-region-title">🇱🇺 Luxembourg (Grand-Duché)</span>
-        <span class="tovoz-region-desc" id="m-chasse-lux">Carte des battues (battues.bambi.lu)</span>
-      </a>
-
-      <a href="https://hvv.be/kaarten/jachtplannen/" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
-        <span class="tovoz-region-title">🇧🇪 Flandre</span>
-        <span class="tovoz-region-desc" id="m-chasse-vla">Plans de chasse (Hubertus Vereniging)</span>
-      </a>
-
-      <a href="https://www.staatsbosbeheer.nl/wat-we-doen/werk-in-uitvoering" target="_blank" rel="noopener noreferrer" class="tovoz-region-btn">
-  <span class="tovoz-region-title">🇳🇱 Pays-Bas</span>
-  <span class="tovoz-region-desc" id="m-chasse-nl">Bois &amp; sentiers fermés (Staatsbosbeheer)</span>
-</a>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI /
