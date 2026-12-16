@@ -1538,34 +1538,34 @@ function launchRadar() {
             radarLayers.forEach(item => map.removeLayer(item.layer));
             radarLayers = [];
 
-            radarLayers = allFrames.map(frame => {
-                const layer = L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-                    opacity: 0,
-                    zIndex: 500,
-                    maxNativeZoom: 7,
-                    maxZoom: 18
-                }).addTo(map);
-                return { layer, time: frame.time, isForecast: frame.time > past[past.length - 1].time };
-            });
+radarLayers = allFrames.map(frame => {
+    const layer = L.tileLayer(`${data.host}${frame.path}/256/{z}/{x}/{y}/4/1_1.png`, {
+        opacity: 0,
+        zIndex: 500,
+        maxNativeZoom: 7,
+        maxZoom: 18
+    }).addTo(map);
+    return { layer, time: frame.time, isForecast: frame.time > past[past.length - 1].time };
+});
 
-            let index = 0;
-            const updateFrame = () => {
-                radarLayers.forEach((item, i) => {
-                    item.layer.setOpacity(i === index ? 0.65 : 0);
-                });
+let index = 0;
+const updateFrame = () => {
+    radarLayers.forEach((item, i) => {
+        item.layer.setOpacity(i === index ? 0.85 : 0);
+    });
 
-                const current = radarLayers[index];
-                const date = new Date(current.time * 1000);
-                const heure = date.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
-                const label = current.isForecast ? t('radarForecast') : t('radarPast');
-                
-                document.getElementById('status-bar').innerText = `Radar : ${heure} (${label})`;
+    const current = radarLayers[index];
+    const date = new Date(current.time * 1000);
+    const heure = date.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
+    const label = current.isForecast ? t('radarForecast') : t('radarPast');
+    
+    document.getElementById('status-bar').innerText = `Radar : ${heure} (${label})`;
 
-                index = (index + 1) % radarLayers.length;
-            };
+    index = (index + 1) % radarLayers.length;
+};
 
-            updateFrame();
-            radarTimer = setInterval(updateFrame, 600);
+updateFrame();
+radarTimer = setInterval(updateFrame, 600);
 
         } catch (err) {
             document.getElementById('status-bar').innerText = t('radarError');
